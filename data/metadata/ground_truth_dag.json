@@ -1,0 +1,444 @@
+{
+  "name": "causaltwin-compressor-cooling-loop",
+  "version": 1,
+  "warning": "EVALUATION ONLY. This ground-truth graph is known because the data are synthetic. It must not be used as an input, prior or constraint by causal-discovery algorithms; use it only to score their output and to validate intervention semantics.",
+  "time_resolution": "1 timestep = 1 minute",
+  "edge_semantics": "source[t - lag] -> target[t]; lag 0 = contemporaneous, lag 1 = previous step",
+  "nodes": [
+    {
+      "name": "ambient_temperature",
+      "unit": "degC",
+      "role": "environment",
+      "subsystem": "environment"
+    },
+    {
+      "name": "operating_load",
+      "unit": "fraction of rated",
+      "role": "control",
+      "subsystem": "environment"
+    },
+    {
+      "name": "coolant_command",
+      "unit": "fraction",
+      "role": "control",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "pump_efficiency",
+      "unit": "fraction",
+      "role": "health_state",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "blockage_index",
+      "unit": "fraction",
+      "role": "health_state",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "bearing_wear",
+      "unit": "fraction",
+      "role": "health_state",
+      "subsystem": "mechanical"
+    },
+    {
+      "name": "inlet_temperature",
+      "unit": "degC",
+      "role": "process",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "motor_current",
+      "unit": "A",
+      "role": "process",
+      "subsystem": "mechanical"
+    },
+    {
+      "name": "heat_generation",
+      "unit": "kW",
+      "role": "process",
+      "subsystem": "thermal"
+    },
+    {
+      "name": "effective_coolant_flow",
+      "unit": "L/min",
+      "role": "process",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "coolant_pressure",
+      "unit": "bar",
+      "role": "process",
+      "subsystem": "cooling"
+    },
+    {
+      "name": "outlet_temperature",
+      "unit": "degC",
+      "role": "process",
+      "subsystem": "thermal"
+    },
+    {
+      "name": "vibration",
+      "unit": "mm/s",
+      "role": "process",
+      "subsystem": "mechanical"
+    },
+    {
+      "name": "bearing_temperature",
+      "unit": "degC",
+      "role": "process",
+      "subsystem": "mechanical"
+    },
+    {
+      "name": "failure_risk",
+      "unit": "probability",
+      "role": "outcome",
+      "subsystem": "outcome"
+    },
+    {
+      "name": "failure_event",
+      "unit": "binary",
+      "role": "outcome",
+      "subsystem": "outcome"
+    }
+  ],
+  "contemporaneous_edges": [
+    {
+      "source": "ambient_temperature",
+      "target": "inlet_temperature",
+      "lag": 0
+    },
+    {
+      "source": "operating_load",
+      "target": "motor_current",
+      "lag": 0
+    },
+    {
+      "source": "bearing_wear",
+      "target": "motor_current",
+      "lag": 0
+    },
+    {
+      "source": "motor_current",
+      "target": "heat_generation",
+      "lag": 0
+    },
+    {
+      "source": "operating_load",
+      "target": "heat_generation",
+      "lag": 0
+    },
+    {
+      "source": "coolant_command",
+      "target": "effective_coolant_flow",
+      "lag": 0
+    },
+    {
+      "source": "pump_efficiency",
+      "target": "effective_coolant_flow",
+      "lag": 0
+    },
+    {
+      "source": "blockage_index",
+      "target": "effective_coolant_flow",
+      "lag": 0
+    },
+    {
+      "source": "coolant_command",
+      "target": "coolant_pressure",
+      "lag": 0
+    },
+    {
+      "source": "pump_efficiency",
+      "target": "coolant_pressure",
+      "lag": 0
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "coolant_pressure",
+      "lag": 0
+    },
+    {
+      "source": "inlet_temperature",
+      "target": "outlet_temperature",
+      "lag": 0
+    },
+    {
+      "source": "heat_generation",
+      "target": "outlet_temperature",
+      "lag": 0
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "outlet_temperature",
+      "lag": 0
+    },
+    {
+      "source": "operating_load",
+      "target": "vibration",
+      "lag": 0
+    },
+    {
+      "source": "bearing_wear",
+      "target": "vibration",
+      "lag": 0
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "bearing_temperature",
+      "lag": 0
+    },
+    {
+      "source": "bearing_wear",
+      "target": "bearing_temperature",
+      "lag": 0
+    },
+    {
+      "source": "operating_load",
+      "target": "bearing_temperature",
+      "lag": 0
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "bearing_temperature",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "vibration",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "motor_current",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "coolant_pressure",
+      "target": "failure_risk",
+      "lag": 0
+    },
+    {
+      "source": "failure_risk",
+      "target": "failure_event",
+      "lag": 0
+    }
+  ],
+  "lagged_edges": [
+    {
+      "source": "ambient_temperature",
+      "target": "ambient_temperature",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "operating_load",
+      "target": "operating_load",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "pump_efficiency",
+      "target": "pump_efficiency",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "blockage_index",
+      "target": "blockage_index",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "bearing_wear",
+      "target": "bearing_wear",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "operating_load",
+      "target": "bearing_wear",
+      "lag": 1,
+      "autoregressive": false
+    },
+    {
+      "source": "coolant_command",
+      "target": "coolant_command",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "coolant_command",
+      "lag": 1,
+      "autoregressive": false
+    },
+    {
+      "source": "inlet_temperature",
+      "target": "inlet_temperature",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "outlet_temperature",
+      "lag": 1,
+      "autoregressive": true
+    },
+    {
+      "source": "bearing_temperature",
+      "target": "bearing_temperature",
+      "lag": 1,
+      "autoregressive": true
+    }
+  ],
+  "summary_graph_edges": [
+    {
+      "source": "operating_load",
+      "target": "bearing_wear"
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "coolant_command"
+    },
+    {
+      "source": "ambient_temperature",
+      "target": "inlet_temperature"
+    },
+    {
+      "source": "operating_load",
+      "target": "motor_current"
+    },
+    {
+      "source": "bearing_wear",
+      "target": "motor_current"
+    },
+    {
+      "source": "motor_current",
+      "target": "heat_generation"
+    },
+    {
+      "source": "operating_load",
+      "target": "heat_generation"
+    },
+    {
+      "source": "coolant_command",
+      "target": "effective_coolant_flow"
+    },
+    {
+      "source": "pump_efficiency",
+      "target": "effective_coolant_flow"
+    },
+    {
+      "source": "blockage_index",
+      "target": "effective_coolant_flow"
+    },
+    {
+      "source": "coolant_command",
+      "target": "coolant_pressure"
+    },
+    {
+      "source": "pump_efficiency",
+      "target": "coolant_pressure"
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "coolant_pressure"
+    },
+    {
+      "source": "inlet_temperature",
+      "target": "outlet_temperature"
+    },
+    {
+      "source": "heat_generation",
+      "target": "outlet_temperature"
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "outlet_temperature"
+    },
+    {
+      "source": "operating_load",
+      "target": "vibration"
+    },
+    {
+      "source": "bearing_wear",
+      "target": "vibration"
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "bearing_temperature"
+    },
+    {
+      "source": "bearing_wear",
+      "target": "bearing_temperature"
+    },
+    {
+      "source": "operating_load",
+      "target": "bearing_temperature"
+    },
+    {
+      "source": "outlet_temperature",
+      "target": "failure_risk"
+    },
+    {
+      "source": "bearing_temperature",
+      "target": "failure_risk"
+    },
+    {
+      "source": "vibration",
+      "target": "failure_risk"
+    },
+    {
+      "source": "motor_current",
+      "target": "failure_risk"
+    },
+    {
+      "source": "effective_coolant_flow",
+      "target": "failure_risk"
+    },
+    {
+      "source": "coolant_pressure",
+      "target": "failure_risk"
+    },
+    {
+      "source": "failure_risk",
+      "target": "failure_event"
+    }
+  ],
+  "exogenous_context_inputs": {
+    "ambient_temperature": [
+      "ambient_target"
+    ],
+    "operating_load": [
+      "load_setpoint"
+    ],
+    "pump_efficiency": [
+      "pump_degradation_rate"
+    ],
+    "blockage_index": [
+      "blockage_growth_rate"
+    ],
+    "bearing_wear": [
+      "wear_rate"
+    ]
+  },
+  "properties": {
+    "contemporaneous_graph_acyclic": true,
+    "variables_on_summary_feedback_cycles": [
+      "coolant_command",
+      "effective_coolant_flow",
+      "outlet_temperature"
+    ]
+  }
+}
