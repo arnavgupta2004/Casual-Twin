@@ -1,269 +1,217 @@
 # CausalTwin — SNH'26 presentation: slide content
 
-The on-slide text of `CausalTwin_SNH26_Presentation.pptx`, extracted from the built file (speaker notes are in `presenter_notes.md`). Section order follows the official template: 01 Basic Information, 02 Problem & Context, 03 Solution Overview, 04 Track-Specific Guidance (AI), 05 Impact & Demo Summary, then the AI Track Checklist (A–J).
+The on-slide text of `CausalTwin_SNH26_Presentation.pptx` (version 2), extracted from the built file with the speaker notes removed (they are in `presenter_notes.md`). Section order follows the official template: 01 Basic Information, 02 Problem & Context, 03 Solution Overview, 04 Track-Specific Guidance (AI), 05 Impact & Demo Summary, then the AI Track Checklist (A–J).
 
-Text in a slide appears in reading-tree order, so side-by-side columns may interleave.
+Text in a slide appears in reading-tree order, so side-by-side columns may interleave. Version 1 is kept in `archive/presentation_v1/` at the repository root.
 
 <!-- Slide number: 1 -->
 01  BASIC INFORMATION
 SNH'26  —  BUILD. BREAK. INNOVATE.
-CausalTwin
 FULL NAME
+CausalTwin
 Arnav Gupta
 TRACK NAME
-Causal Intelligence Console
 AI
-Don't just predict the failure. Understand what changes it.
-PROJECT ID
-[PROJECT ID — TO BE FILLED]
-Registration ID on the SNH confirmation: SNH-6LB9DYSW
+Causal Intelligence Console
+PROJECT / REGISTRATION ID
+SNH-6LB9DYSW
+Don't just predict the failure.
+Understand what changes it.
+Registration ID from the official SNH confirmation, which lists no separate Project ID.
 PROJECT TITLE
 CausalTwin — Causal Intelligence Console
 +0.422
 −0.214
 MAPPED PROBLEM STATEMENT
+SNH-AI-01
 Clean the heat exchanger
-conditional recommendation
 Force coolant to 100%
-rejected as harmful
-SNH-AI-01 — CausalTwin: AI That Discovers Why a System Is Failing
-Absolute reduction in modelled failure risk (probability units) under cooling blockage, 400 paired episodes. Synthetic model.
-Live: causal-twin.onrender.com
+CausalTwin: AI That Discovers Why a System Is Failing
+Change in modelled failure risk (probability units) under cooling blockage, 400 paired episodes. Synthetic model.
+Live   causal-twin.onrender.com
 
-Code: github.com/arnavgupta2004/Casual-Twin
+Code  github.com/arnavgupta2004/Casual-Twin
 CausalTwin  ·  SNH'26  ·  Track: AI  ·  SNH-AI-01
 
 <!-- Slide number: 2 -->
 02  PROBLEM & CONTEXT
-Prediction flags failure. It cannot say which fix works
-THE WRONG FIX, IN THE MODEL
+The obvious fix can make the system worse
+Cooling blockage
+Force coolant to 100%
 OFFICIAL PROBLEM STATEMENT  ·  SNH-AI-01
-Cooling blockage. The outlet runs hot, so the obvious response is to force the coolant command to 100%.
 "Industrial systems generate large volumes of multivariate time-series and operational event data. Conventional predictive maintenance systems can identify abnormal patterns and estimate equipment failure probabilities, but often struggle to distinguish correlation from causation. Consequently, they cannot reliably determine which operational variables are responsible for failures or which interventions would actually mitigate them. There is a need for an intelligent causal diagnosis system that discovers potential causal relationships, evaluates intervention effects and recommends evidence-supported actions to prevent or reduce system failures."
 OUTLET TEMPERATURE
-55.4  →  51.2 °C
-cooler
+↓ falls
+55.4 → 51.2 °C
 COOLANT PRESSURE
-2.91  →  4.28 bar
-above the 3.0 bar model reference
-FAILURE RISK (MODEL)
-0.433  →  0.647
-risk rises by 0.214
-Why it matters  An action can treat the symptom while worsening the mechanism. That wastes maintenance effort and can push a system further toward failure.
-Window means over 400 paired episodes, do(coolant_command = 1.0) vs no intervention. The 3.0 bar line is a synthetic-model reference, not a certified safety limit.
+↑ above 3.0 bar
+2.91 → 4.28 bar
+FAILURE RISK
+↑ rises by 0.214
+0.433 → 0.647
+Window means, 400 paired episodes. 3.0 bar is a synthetic-model reference, not a certified safety limit.
 2
 
 <!-- Slide number: 3 -->
 02  PROBLEM & CONTEXT
-Built for the people who must choose the intervention
-TARGET USERS / STAKEHOLDERS
-MAPPED HACKATHON CHALLENGE
+Built for the people who choose the intervention
 Reliability engineers
-SNH-AI-01
 1
-Which variables drive the failure, and how sure is that?
-CausalTwin: AI That Discovers Why a System Is Failing
+MAPPED HACKATHON CHALLENGE
+What is driving this failure?
+SNH-AI-01
 Predictive maintenance engineers
 2
-Move from an anomaly score to the effect of a specific action.
-Discovers potential causal relationships
-→  PCMCI+ on telemetry, scored against the model's known graph
+CausalTwin: AI That Discovers Why a System Is Failing
+What will this action actually change?
 Plant operations teams
 3
-Is this action safe in the condition the plant is in now?
-Evaluates intervention effects
+Discover
+Is this action safe in today's condition?
+PCMCI+ causal discovery
+Evaluate
 Maintenance planners
-→  Paired do() experiments with shared noise and bootstrap intervals
 4
-Compare corrective actions before committing crews and parts.
-Recommends evidence-supported actions
+Paired do() experiments
+Which corrective action comes first?
+Recommend
 Industrial AI and monitoring teams
-→  Scenario-aware ranking on conservative decision bounds
 5
-Evidence that is auditable, uncertainty-aware and reproducible.
+Scenario-aware decisions
+Is the evidence auditable?
 3
 
 <!-- Slide number: 4 -->
 03  SOLUTION OVERVIEW
-Five phases: from structural model to decision console
+Five phases, one causal pipeline
 PHASE 1
 PHASE 2
 PHASE 3
 PHASE 4
 PHASE 5
-Structural causal digital twin
-Observational causal discovery
-Interventional causal evidence
-Scenario-aware optimization
-Causal Intelligence Console
-INPUT
-INPUT
-INPUT
-INPUT
-INPUT
-16 variables · 5 scenario contexts
-Observed telemetry only (14 variables)
-Simulator + Phase 2 candidate edges
-7 action templates + no intervention
-FastAPI responses
-METHOD
-METHOD
-METHOD
-METHOD
-METHOD
-Nonlinear structural equations, lag-1 dynamics, feedback controller, do() operator
-PCMCI+ with ParCorr; GPDC diagnostic; PC and GES baselines; BH-FDR
-Paired do() pulses and actions, shared exogenous noise, episode bootstrap
-Screening → independent confirmation, envelopes, reliability rules
-React/TypeScript rendering; computes no effects itself
-OUTPUT
-OUTPUT
-OUTPUT
-OUTPUT
-OUTPUT
-Telemetry; ground-truth graph kept for evaluation only
-Candidate graph, scored offline against ground truth
-Total effects, edge audit, correlation vs intervention
-Evidence package; known, robust and weighted decisions
-Rankings, evidence, warnings, traces, policy sandbox
-OFFLINE  ·  Python CLI
-RUNTIME  ·  FastAPI on Render
-BROWSER  ·  React console
-Phases 2–4 experiments run as scripts and write versioned artifacts to the repository
-Simulator generates telemetry; the decision engine answers requests from the saved Phase 4 package
-Calls the API and shows only what it returns: no mock data, no client-side effect estimates
+Structural causal twin
+Causal discovery
+Interventional evidence
+Optimization
+Console
+16 variables, 5 scenarios
+Nonlinear equations and feedback
+Paired intervention foundation
+Observed telemetry
+PCMCI+ and baselines
+Candidate causal graph
+Paired do() experiments
+Shared exogenous noise
+Total effects and uncertainty
+Seven tested actions
+Independent confirmation
+Scenario-aware decisions
+FastAPI
+React / TypeScript
+Evidence and explanations
+The system under study
+Hypotheses from data
+What actions really do
+Cautious decisions
+Inspectable evidence
+Phases 2–4 run offline and save an evidence package. The API serves decisions from it; the console only displays them.
 4
 
 <!-- Slide number: 5 -->
 03  SOLUTION OVERVIEW
-Built: a tested engine, an API and a deployed console
-KEY TECHNOLOGIES (VERIFIED IN THE REPOSITORY)
-BUILT DURING THE HACKATHON
+What was built, and how it is verified
+TECHNOLOGY
+IMPLEMENTATION IN NUMBERS
+16
+180,000
 Simulation & statistics
-Simulator
-16-variable SCM, 5 scenarios, do() operator; ground truth generated from the code
-Python
-NumPy
-pandas
-SciPy
-Discovery benchmark
-250 episodes · 180,000 time points, scored against the known graph
+Python · NumPy · pandas · SciPy
+variables in the structural causal model
+time points, 250 episodes for discovery
 Causal discovery
-Tigramite (PCMCI+, ParCorr, GPDC)
-causal-learn (PC, GES)
-scikit-learn
-dcor
-Causal-evidence pipeline
-7,280-cell response matrix per view; 96 candidate edges audited
-API
-Optimizer
-35 scenario × action cells; 33 re-run on 400 new episodes
-FastAPI
-Pydantic
-Uvicorn
-Console
-API + console
-5 endpoints; 5 screens incl. policy sandbox and telemetry
-React 19
-TypeScript
-Vite
-Tailwind CSS
-Recharts
-Quality & deployment
-Verification
-302 backend + 53 frontend tests; live smoke test 8/8
-pytest
-Vitest
-Render
-Test counts are software-engineering evidence, not model accuracy.
+7,280
+33 / 35
+Tigramite (PCMCI+) · causal-learn · scikit-learn · dcor
+intervention-response cells per view
+optimizer cells confirmed on new episodes
+Backend & decision engine
+302
+53
+FastAPI · Pydantic · Uvicorn · pytest
+backend tests
+frontend tests
+Frontend & deployment
+8 / 8
+Test counts are software evidence, not model accuracy.
+React 19 · TypeScript · Vite · Tailwind CSS · Recharts · Vitest · Render
+checks pass on the live deployment
 5
 
 <!-- Slide number: 6 -->
 04  TRACK-SPECIFIC GUIDANCE  ·  AI
-Algorithmic causal AI: observe, then intervene
-Structural causal modelling
-01
-coolant_command  and  outlet_temperature
-Explicit equations define how each variable is produced
+Correlation does not tell us what an intervention will do
 OBSERVED
-INTERVENED
-Time-series causal discovery
-02
+THE FEEDBACK LOOP
 ρ = +0.98
+Spearman, pooled telemetry: they rise together
+more coolant → cooler
+coolant_command
+outlet_temperature
+INTERVENED  ·  DO(COOLANT_COMMAND)
+hotter → controller raises the command
 −22.4 °C
-PCMCI+ with conditional-independence tests (ParCorr)
-Spearman correlation, pooled telemetry
-per unit do(coolant_command), 95% CI [−23.1, −21.6]
-Paired do-interventions
-03
-Replace an equation, keep the noise, compare outcomes
-Opposite signs. The feedback controller raises the command because the temperature has already risen. Observation suggests "more coolant goes with hotter"; forcing the command shows "more coolant makes it cooler".
-Episode-bootstrap uncertainty
-04
-Intervals from resampling whole simulated episodes
-Scenario-aware optimization
-05
-So correlation alone cannot say what an intervention will do. CausalTwin estimates it directly.
-Rank actions on conservative bounds; reject harm
-Not GenAI: no LLM, RAG, agents, NLP, speech or vision, and no neural-network training.
+per unit forced. Opposite sign: it cools.
+In observed data the loop makes both rise together.
+95% CI [−23.1, −21.6] · sustained effect, 30 paired episodes
+Structural model
+Discovery
+Intervention
+Uncertainty
+Optimization
 6
 
 <!-- Slide number: 7 -->
 04  TRACK-SPECIFIC GUIDANCE  ·  AI
-Six AI components, each backed by measured results
-1  Synthetic SCM
+Six AI components, each with a measured result
+1  Structural causal model
 2  Observational discovery
 3  Interventional response
 The system under study
-Hypotheses, not proof
+Hypotheses from telemetry
 What forcing a variable does
-16
-5
+16 · 5
 0.55 / 0.89
-0.19 / 0.91
 7,280
-1,000
-variables
-scenarios
-lag-0 P / R
-lag-1 P / R
-cells per view
-bootstrap reps
-Lagged dynamics and a feedback controller; baseline and intervention arms are bit-identical before onset.
-TP 17 · FP 14 · FN 2 at lag 0; TP 10 · FP 42 · FN 1 at lag 1; SHD 71. 5 of 17 found adjacencies correctly oriented.
-14 sources × 15 responses × 7 horizons × 5 scenarios; total effects with episode-bootstrap intervals.
+variables · scenarios
+lag-0 precision / recall · SHD 71
+response cells per view
+Ground truth used only to evaluate
+Hypotheses, not proof
+Total effects, 1,000 bootstrap reps
 4  Intervention edge audit
 5  Reliability-aware engine
-6  Scenario-aware recommender
-Testing discovered edges
-Conservative by design
-Known, robust, weighted
-96
-22 / 49
+6  Optimizer
+Tests each discovered edge
+Screen, then confirm
+Known, robust or weighted
+43 / 131
 33 / 35
-4 / 4
 16 / 16
-0.0007
-candidates
-support via indirect paths
-re-run on 400 new
-harm confirmed
-beneficial in reference
-max regret
-Interventional support for a candidate is not proof of a direct edge; the audit reports which is which.
-Screening on 100 episodes, independent confirmation; bounds widened 2× when reliability is reduced.
-Checked against an independent 1,000-episode reference that never feeds back into decisions.
+tests supported · 96 candidates
+cells confirmed on 400 new episodes
+beneficial in reference · regret ≤ 0.0007
+Support is not proof of a direct edge
+Confirmation uses independent episodes
+Validated against the synthetic model
 7
 
 <!-- Slide number: 8 -->
 05  IMPACT & DEMO SUMMARY
-Same symptom, opposite outcomes: +0.422 versus −0.214
+Same symptom, opposite outcomes
+All seven tested actions under cooling blockage
 CLEAN_EXCHANGER
-Estimated ARR under cooling blockage, all tested actions
 +0.422
-Absolute reduction in modelled failure probability; positive is beneficial. 400 paired confirmation episodes each.
-decision lower bound +0.385
-CONDITIONAL (reliability reduced)
+ARR (probability units) · 400 paired confirmation episodes each
 
 ### Chart
 
@@ -277,70 +225,62 @@ CONDITIONAL (reliability reduced)
 | Reduce load to 50% +0.069 | 0.0687 | 0.0 |
 | Clean heat exchanger +0.422 | 0.4216 | 0.0 |
 
+decision lower bound +0.385
+CONDITIONAL_RECOMMENDATION
 COOLANT_COMMAND_100
 −0.214
 pressure 2.91 → 4.28 bar
 REJECTED_HARMFUL
-EXPECTED VALUE
-Evaluate interventions, not only predict faults
-Compare alternatives and reject condition-specific harm
-Make uncertainty and evidence visible and auditable
-Model-based values; no plant costs or field outcomes were measured, so no savings are claimed.
+Synthetic-model results; no savings are claimed.
 8
 
 <!-- Slide number: 9 -->
 05  IMPACT & DEMO SUMMARY
 What sets it apart, and what it does not claim
-KEY DIFFERENTIATORS
+IMPLEMENTED DIFFERENTIATORS
 HONEST LIMITS
-Explicit structural causal model with known ground truth
-Discovery from multivariate telemetry, scored honestly
-The structural causal model is synthetic
-No real compressor field validation yet
-Scenario diagnosis is not automated
-Scenario probabilities are operator-supplied
-Seven action templates; the action space is not exhaustive
+Synthetic model; no plant validation
+01
+02
 No real costs or certified safety limits supplied
-Intervals reflect episode variability, not all model uncertainty
-The 2× reliability widening is a heuristic, not a guarantee
-Discovery has false positives and unresolved orientation
-Correlation separated from interventional effect
-Paired, common-random-number experiments
-Independent screening and confirmation seeds
-Reliability-aware, conditional recommendations
-Robust (maximin) and probability-weighted modes
-Harmful actions rejected, not averaged away
-Auditable reasoning trace for every decision
-Live, publicly deployed application
-Still valuable: every number is reproducible from the repository and checked against a known ground truth. That makes it a sound base for validation on real telemetry.
+Structural causal modelling
+Intervention-based evidence
+Operator-supplied scenario probabilities
+Scenario diagnosis is not automated
+A known ground truth to test against
+Paired do() experiments, not correlation
+Seven tested actions, not exhaustive
+Best of the tested templates, not globally optimal
+03
+04
+Uncertainty only partly captured
+Uncertainty-aware optimization
+Auditable recommendations
+Intervals miss some model uncertainty; 2× widening is heuristic; discovery has false positives
+Conservative bounds; harm is rejected
+A reasoning trace for every decision
+NOT YET IMPLEMENTED  ·  FUTURE WORK
+Real-telemetry validation · automated diagnosis · costs
 9
 
 <!-- Slide number: 10 -->
 05  IMPACT & DEMO SUMMARY
-Demo: nine steps through the live console
-*Image:* ![Live console ranked alternatives table: clean heat exchanger selected, forced coolant 90% and 100% rejected as harmful](Image 0)
-Open causal-twin.onrender.com
+Demo: four steps in the live console
+![Live console ranked alternatives table: clean heat exchanger selected; forced coolant 90% and 100% rejected as harmful in cooling blockage](Image 0)
+Select cooling blockage
 1
-Decision Console → Known scenario → Cooling blockage
+Run the causal recommendation
 2
-Run recommendation
+Compare beneficial and harmful interventions
 3
-CLEAN_EXCHANGER is selected (conditional)
+Inspect the evidence and uncertainty
 4
-Check ARR +0.4216, lower bound +0.3851, n = 400, seed 9191
-5
-Open the ranked alternatives table
-6
-Forced coolant 90% and 100% are rejected as harmful
-7
-Switch to Robust or Probability-weighted mode
-8
-Open the reasoning trace and the warnings panel
-9
-Live: https://causal-twin.onrender.com
+SELECTED IN THE LIVE CONSOLE
+CLEAN_EXCHANGER · +0.4216 · LB +0.3851
+Live  https://causal-twin.onrender.com
 
-Code: https://github.com/arnavgupta2004/Casual-Twin
-Steps 4–7: ranked alternatives in the live console (screenshot, columns cropped)
+Code  https://github.com/arnavgupta2004/Casual-Twin
+Screenshot of the live console (ranked alternatives, cropped)
 10
 
 <!-- Slide number: 11 -->
@@ -349,13 +289,13 @@ Models, provider, data and training
 
 | Item | Status | Details |
 | --- | --- | --- |
-| A Models used | Implemented | Model: structural causal model (16 equations). Algorithm: PCMCI+. CI tests: ParCorr (primary), GPDC (nonlinear diagnostic). Baselines: PC, GES. Estimators: paired intervention contrasts, episode bootstrap. Decision policy: scenario-aware optimizer (known / robust maximin / weighted). None of these is a trained neural model. |
-| B Model / provider | None used | No foundation LLM and no external generative-AI API in the runtime scientific pipeline. All computation is in-repository Python. |
-| C Dataset(s) | Synthetic | Generated by the SCM; no real plant data. Discovery: 250 episodes, 180,000 time points. Interventional evidence: 50 paired pulse + 30 paired action episodes per scenario, 400-episode coverage reference. Optimization: 100 screening episodes per cell (35 cells), 400 confirmation episodes (33 cells), 1,000-episode offline reference. |
-| D Fine-tuning | Not applicable | No neural foundation model or pretrained generative model was fine-tuned. |
-| E Training time | Not applicable | No neural training. Experiment execution times (local CPU, not training): optimizer 15.3 s, offline validation 24.5 s, Phase 3 evidence run 37.3 s. |
+| A Models used | Implemented | Structural causal model · PCMCI+ with ParCorr and GPDC · PC / GES baselines · paired intervention estimators · scenario-aware optimizer. No trained neural model. |
+| B Model / provider | None | No foundation LLM or external generative-AI provider in the runtime pipeline. |
+| C Dataset(s) | Synthetic | Synthetic industrial telemetry from the model; no real plant data. Discovery: 250 episodes, 180,000 time points. |
+| D Fine-tuning | Not applicable | Nothing was fine-tuned. |
+| E Training time | Not applicable | No neural model training. Experiment runtimes (local CPU): Phase 3 37.3 s · optimizer 15.3 s · validation 24.5 s. |
 
-Dataset sizes are listed per experiment and are not summed: each phase draws its own episodes with its own seeds.
+Each phase draws its own episodes; sizes are per experiment and not summed (full breakdown in the speaker notes).
 11
 
 <!-- Slide number: 12 -->
@@ -364,17 +304,16 @@ Tokens, latency, hardware and pipeline type
 
 | Item | Status | Details |
 | --- | --- | --- |
-| F Token usage | Not applicable | No LLM inference calls. Known-scenario, robust and weighted recommendations each use 0 LLM tokens; the decision engine evaluates stored evidence cells. |
-| G End-to-end latency | Observed | Single smoke-test runs against the public deployment; see the table below. Not a benchmark, average, p95 or SLA. The free Render backend can cold-start after inactivity (about a minute). |
-| H GPU + memory | CPU only | GPU: none. VRAM: not applicable. About 157 MB peak API process RSS in a local macOS smoke sequence (not a Render production figure); optimizer run peak 579 MB locally. |
-| I Embeddings / vector DB | Not applicable | No embedding pipeline or vector database is implemented. |
-| J RAG / agent / multimodal | Not applicable | No RAG, agent orchestration or multimodal pipeline. CausalTwin is an algorithmic causal-AI system. |
+| F Token usage | Not applicable | No LLM inference: 0 tokens per recommendation. |
+| G End-to-end latency | Observed | Single-request timings from two smoke-test runs (below). Not a benchmark or guarantee. |
+| H GPU + memory | CPU only | No GPU or VRAM. ~157 MB peak API memory (measured locally). |
+| I Embeddings / vector DB | Not implemented | No embedding pipeline or vector database. |
+| J RAG / agent / multimodal | Not implemented | No RAG, agents or multimodal pipeline. |
 
-| Request | Health | Scenarios | Actions | Known | Robust | Weighted | Telemetry |
+| Request time (s) | Health | Scenarios | Actions | Known | Robust | Weighted | Telemetry |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Earlier run (s) | 0.91 | 0.50 | 0.54 | 0.96 | 1.03 | 0.48 | 2.36 |
-| Re-run, 5 Dec 2026 (s) | 3.05 | 0.97 | 4.42 | 1.33 | 0.71 | 1.00 | 4.96 |
+| Earlier run | 0.91 | 0.50 | 0.54 | 0.96 | 1.03 | 0.48 | 2.36 |
+| Re-run, 5 Dec 2026 | 3.05 | 0.97 | 4.42 | 1.33 | 0.71 | 1.00 | 4.96 |
 
-Each value is one request, client-side, including network time. Both runs passed all 8 checks.
+One request each, client-side, incl. network. Free Render tier: about 1 min cold start after inactivity.
 12
-
