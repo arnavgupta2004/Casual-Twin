@@ -84,28 +84,25 @@ const LIVE = 'https://causal-twin.onrender.com', CODE = 'https://github.com/arna
   box(s, M + cw + 0.25, 4.45, cw, 1.6, { fill: RED_BG, line: RED_LN })
   T(s, '−0.214', { x: M + cw + 0.5, y: 4.58, w: cw - 0.4, h: 0.8, fontSize: 46, bold: true, color: RED, mono: true })
   T(s, 'Force coolant to 100%', { x: M + cw + 0.5, y: 5.45, w: cw - 0.4, h: 0.4, fontSize: 16, color: TEXT })
-  T(s, 'Change in modelled failure risk (probability units) under cooling blockage, 400 paired episodes. Synthetic model.', { x: M, y: 6.2, w: 6.45, h: 0.5, fontSize: 12, color: MUTED })
+  T(s, 'Absolute reduction in modelled failure risk (ARR; probability units). Positive = risk reduction. Cooling blockage, 400 paired episodes, synthetic model.', { x: M, y: 6.2, w: 6.45, h: 0.6, fontSize: 12, color: MUTED })
   // official fields
   const X = 7.25, Wc = W - X - M, tx = X + 0.35, tw = Wc - 0.7
-  box(s, X, 1.2, Wc, 5.15)
-  let y = 1.36
+  box(s, X, 1.2, Wc, 4.75)
+  let y = 1.5
   const field = (k, v, o = {}) => {
     label(s, k, tx, y, tw, MUTED, { size: 12 })
     T(s, v, { x: tx, y: y + 0.28, w: tw, h: o.h ?? 0.38, fontSize: o.size ?? 20, color: o.color ?? TEXT, bold: true, mono: o.mono })
-    y += 0.28 + (o.h ?? 0.38) + (o.gap ?? 0.1)
+    y += 0.28 + (o.h ?? 0.38) + (o.gap ?? 0.3)
   }
   field('Full name', 'Arnav Gupta')
   field('Track name', 'AI')
-  field('Project / Registration ID', 'SNH-6LB9DYSW', { mono: true, gap: 0.02 })
-  T(s, 'Registration ID from the official SNH confirmation, which lists no separate Project ID.', { x: tx, y, w: tw, h: 0.4, fontSize: 12, color: MUTED })
-  y += 0.52
   field('Project title', 'CausalTwin — Causal Intelligence Console', { size: 17, h: 0.62 })
   field('Mapped problem statement', 'SNH-AI-01', { mono: true, color: CYAN, gap: 0.0 })
   T(s, 'CausalTwin: AI That Discovers Why a System Is Failing', { x: tx, y: y + 0.02, w: tw, h: 0.48, fontSize: 14, color: SOFT })
   T(s, [
     { text: 'Live   ', options: { color: MUTED } }, { text: 'causal-twin.onrender.com', options: { color: CYAN, hyperlink: { url: LIVE } } }, { text: '\n', options: { breakLine: true } },
     { text: 'Code  ', options: { color: MUTED } }, { text: 'github.com/arnavgupta2004/Casual-Twin', options: { color: CYAN, hyperlink: { url: CODE } } },
-  ], { x: X, y: 6.4, w: Wc, h: 0.56, fontSize: 13, lineSpacingMultiple: 1.05 })
+  ], { x: X, y: 6.15, w: Wc, h: 0.56, fontSize: 13, lineSpacingMultiple: 1.05 })
   T(s, FOOT, { x: M, y: 7.02, w: 6, h: 0.3, fontSize: 11, color: MUTED, valign: 'middle' })
   notes(s)
 }

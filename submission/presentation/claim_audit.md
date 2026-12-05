@@ -6,9 +6,8 @@ All results are from a synthetic structural causal model. This qualification app
 
 | Slide | Claim | Value | Source path | Qualification |
 |---|---|---|---|---|
-| 1 | Name, track, title, problem statement | Arnav Gupta · AI · CausalTwin — Causal Intelligence Console · SNH-AI-01 | Project owner's brief; SNH problem statement text | — |
-| 1 | Project / Registration ID | SNH-6LB9DYSW | Official SNH confirmation PDF ("REGISTRATION ID SNH-6LB9DYSW", Track AI, issued 13 Oct 2026) | It is a registration ID. The confirmation lists no separate Project ID, so the field is labelled "Project / Registration ID" and a note on the slide says so. No placeholder remains |
-| 1, 8 | Clean exchanger benefit under blockage | ARR +0.422 (0.4216), decision LB +0.385 (0.3851) | `docs/optimization_results.md`; `docs/optimization_artifacts/action_effects_confirmatory.csv`; live console | 400 paired confirmation episodes, seed 9191; CONDITIONAL, reliability reduced |
+| 1 | Name, track, title, problem statement (no ID field: not required) | Arnav Gupta · AI · CausalTwin — Causal Intelligence Console · SNH-AI-01 | Project owner's brief; SNH problem statement text | — |
+| 1, 8 | Clean exchanger benefit under blockage | ARR +0.422 (0.4216), decision LB +0.385 (0.3851) | `docs/optimization_results.md`; `docs/optimization_artifacts/action_effects_confirmatory.csv`; live console | ARR: positive = risk reduction (stated on slide 1). 400 paired confirmation episodes, seed 9191; CONDITIONAL, reliability reduced |
 | 1, 8 | Forced coolant 100% under blockage | ARR −0.214 (−0.2137), REJECTED_HARMFUL | `docs/optimization_results.md`; `action_effects_confirmatory.csv`; live console | Harm confirmed by the 1,000-episode offline reference (−0.2172) |
 | 2 | Official problem statement | Quoted verbatim | SNH'26 problem statement SNH-AI-01 | — |
 | 2 | Wrong-fix flow | Cooling blockage → force coolant to 100% | `docs/optimization_results.md` | Scenario and action from the confirmatory study |
@@ -62,4 +61,4 @@ The deck makes none of these claims: real-world deployment, safety improvements,
 
 ## Version 1
 
-The first deck (with the `[PROJECT ID — TO BE FILLED]` placeholder) is kept unchanged in `archive/presentation_v1/` at the repository root, outside the submission folder. No result changed between versions; version 2 only moved detail from the slides into the speaker notes and resolved the ID field.
+The first deck (with the `[PROJECT ID — TO BE FILLED]` placeholder) is kept unchanged in `archive/presentation_v1/` at the repository root, outside the submission folder. No result changed between versions; version 2 moved detail from the slides into the speaker notes and removed the ID field, which is not required.

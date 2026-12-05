@@ -28,7 +28,7 @@ The deck follows the official order:
 
 Each part is a named section in PowerPoint (View → Sections), so the order can be checked in the slide sorter.
 
-**Project ID.** The official SNH confirmation PDF was checked again. Its only identifier is "REGISTRATION ID SNH-6LB9DYSW" (Track AI, issued 13 Oct 2026, "Your seat is locked under SNH-6LB9DYSW"); it lists no separate Project ID. Slide 1 therefore labels the field **Project / Registration ID**, shows SNH-6LB9DYSW, and adds the note "Registration ID from the official SNH confirmation, which lists no separate Project ID." No placeholder remains. If SNH later issues a distinct Project ID, change the `field(...)` call for slide 1 in `build_deck.js` and rebuild.
+**Project ID.** Not required for this submission, so slide 1 has no ID field. (Version 1 had a `[PROJECT ID — TO BE FILLED]` placeholder.)
 
 ## Version 2: refinement
 
@@ -39,7 +39,7 @@ Version 2 rewrites every slide for a five-second read: about 70% visual and 30% 
 
 | Slide | Version 2 change |
 |---|---|
-| 1 | Project / Registration ID resolved (see above); two hero numbers, +0.422 and −0.214; official fields in one panel; live and code links |
+| 1 | ID field removed (not required); two hero numbers, +0.422 and −0.214, with the footnote "Absolute reduction in modelled failure risk (ARR; probability units). Positive = risk reduction." so the sign convention is explicit; official fields in one panel; live and code links |
 | 2 | Verbatim problem statement beside a wrong-fix flow (cooling blockage → force coolant to 100%) and three before/after tiles: temperature falls, pressure rises above 3.0 bar, risk rises by 0.214 |
 | 3 | Five stakeholder cards, one short question each; SNH-AI-01 mapped to discover / evaluate / recommend |
 | 4 | Five-phase pipeline, three items per phase plus one italic line |

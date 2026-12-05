@@ -7,30 +7,27 @@ Text in a slide appears in reading-tree order, so side-by-side columns may inter
 <!-- Slide number: 1 -->
 01  BASIC INFORMATION
 SNH'26  —  BUILD. BREAK. INNOVATE.
-FULL NAME
 CausalTwin
+FULL NAME
 Arnav Gupta
 TRACK NAME
-AI
 Causal Intelligence Console
-PROJECT / REGISTRATION ID
-SNH-6LB9DYSW
+AI
 Don't just predict the failure.
 Understand what changes it.
-Registration ID from the official SNH confirmation, which lists no separate Project ID.
 PROJECT TITLE
 CausalTwin — Causal Intelligence Console
 +0.422
 −0.214
 MAPPED PROBLEM STATEMENT
 SNH-AI-01
+CausalTwin: AI That Discovers Why a System Is Failing
 Clean the heat exchanger
 Force coolant to 100%
-CausalTwin: AI That Discovers Why a System Is Failing
-Change in modelled failure risk (probability units) under cooling blockage, 400 paired episodes. Synthetic model.
 Live   causal-twin.onrender.com
 
 Code  github.com/arnavgupta2004/Casual-Twin
+Absolute reduction in modelled failure risk (ARR; probability units). Positive = risk reduction. Cooling blockage, 400 paired episodes, synthetic model.
 CausalTwin  ·  SNH'26  ·  Track: AI  ·  SNH-AI-01
 
 <!-- Slide number: 2 -->

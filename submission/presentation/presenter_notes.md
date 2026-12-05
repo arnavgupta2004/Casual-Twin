@@ -12,9 +12,7 @@ Speak every risk number as a probability difference ("zero point four two two"),
 
 **Technical detail.**
 
-Both numbers are absolute risk reductions (ARR): differences in the model's failure probability between the intervention and no intervention, averaged over 400 paired confirmation episodes (seed 9191). +0.422 is 0.4216 rounded; −0.214 is −0.2137. They are probability differences, not percentages, and they describe the synthetic structural causal model, not a real machine.
-
-The ID shown is SNH-6LB9DYSW. It is the registration ID on the official SNH confirmation (issued 13 Oct 2026). That confirmation lists no separate Project ID, so the field is labelled "Project / Registration ID" rather than presenting it as something else.
+Both numbers are absolute risk reductions (ARR): differences in the model's failure probability between the intervention and no intervention, averaged over 400 paired confirmation episodes (seed 9191). The sign convention is that positive means the risk goes down: +0.422 is a reduction, and −0.214 means the risk rises by 0.214. +0.422 is 0.4216 rounded; −0.214 is −0.2137. They are probability differences, not percentages, and they describe the synthetic structural causal model, not a real machine.
 
 The live console is at causal-twin.onrender.com and the code at github.com/arnavgupta2004/Casual-Twin.
 
