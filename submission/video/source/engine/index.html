@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CausalTwin — The Wrong Fix (engine)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+'use strict'
+const TL = window.__TL, MT = window.__MT, ART = window.__ART
+const ctx = document.getElementById('c').getContext('2d', { alpha: false })
+initData()
+async function drawScene(sc, t, alpha, kind, u) {
+  ctx.save(); ctx.globalAlpha = alpha
+  if (kind === 'whip') { ctx.translate((1 - eio(u)) * W * 0.22, 0) }
+  await SCENES[sc.id](ctx, t - sc.start, sc)
+  ctx.restore()
+}
+window.renderFrame = async (i) => {
+  const t = i / FPS
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H)
+  const act = TL.scenes.filter((s) => t >= s.start && t < s.start + s.dur)
+  if (!act.length) act.push(TL.scenes[TL.scenes.length - 1])
+  for (let k = 0; k < act.length; k++) {
+    const sc = act[k]
+    if (k === 0) { await drawScene(sc, t, 1); continue }
+    const x = sc.xfade, u = x.dur > 0 ? clamp((t - sc.start) / x.dur) : 1
+    await drawScene(sc, t, x.kind === 'cut' ? 1 : eio(u), x.kind, u)
+  }
+  drawCaption(ctx, t, TL.captions)
+  const fin = 1 - eout(prog(t, 0, 0.6)), fout = eio(prog(t, TL.duration - 1.0, TL.duration))
+  const k = Math.max(fin, fout)
+  if (k > 0) { ctx.fillStyle = `rgba(0,0,0,${k})`; ctx.fillRect(0, 0, W, H) }
+  return true
+}
+window.getCues = () => TL.scenes.flatMap((sc) => (SCENES[sc.id].cues ? SCENES[sc.id].cues(sc) : []).map((c) => ({ ...c, t: +(sc.start + c.t).toFixed(3), scene: sc.id })))
+window.engineReady = true
+</script></body></html>

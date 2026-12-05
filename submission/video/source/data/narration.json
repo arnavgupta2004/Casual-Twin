@@ -1,0 +1,63 @@
+{
+  "_note": "Single source of truth for narration. 'text' is the subtitle/script wording; 'tts' is what is sent to the TTS engine (spelled-out numbers, pronunciation hints in Kokoro/misaki [word](/phonemes/) syntax). Each scene may have several lines; each line is synthesised separately for timing control.",
+  "scenes": [
+    {"id": "s01_hook", "title": "The Hook", "lines": [
+      {"text": "The compressor is overheating.", "tts": "The compressor is overheating."},
+      {"text": "The obvious response: increase the coolant.", "tts": "The obvious response... increase the coolant."},
+      {"text": "But under a cooling blockage, that intervention can make the system more dangerous.", "tts": "But under a cooling blockage, that intervention can make the system more dangerous."}
+    ]},
+    {"id": "s02_problem", "title": "The Problem", "lines": [
+      {"text": "Most monitoring systems focus on predicting that something is going wrong.", "tts": "Most monitoring systems focus on predicting that something is going wrong."},
+      {"text": "But prediction alone does not tell an engineer which intervention will actually improve the situation.", "tts": "But prediction alone does not tell an engineer which intervention will actually improve the situation."},
+      {"text": "Correlation can be misleading, especially when a system contains feedback.", "tts": "Correlation can be misleading, especially when a system contains feedback."}
+    ]},
+    {"id": "s03_intro", "title": "Introducing CausalTwin", "lines": [
+      {"text": "CausalTwin is a causal digital twin of an industrial compressor cooling loop.", "tts": "[CausalTwin](/kˈɔzəl twˈɪn/) is a causal digital twin of an industrial compressor cooling loop."},
+      {"text": "It models sixteen variables across five operating scenarios, using explicit nonlinear structural equations, lagged dynamics and a feedback controller.", "tts": "It models sixteen variables across five operating scenarios, using explicit nonlinear structural equations, lagged dynamics, and a feedback controller."},
+      {"text": "Everything you will see is synthetic: a model built to be tested against a known ground truth.", "tts": "Everything you will see is synthetic: a model built to be tested against a known ground truth."}
+    ]},
+    {"id": "s04_discovery", "title": "From Observation to Causal Discovery", "lines": [
+      {"text": "First, the twin generates structured telemetry.", "tts": "First, the twin generates structured telemetry."},
+      {"text": "PCMCI+ then searches it for lagged and contemporaneous relationships.", "tts": "P C M C I plus then searches it for lagged and contemporaneous relationships."},
+      {"text": "But discovered relationships are not automatically accepted as causal truth.", "tts": "But discovered relationships are not automatically accepted as causal truth."},
+      {"text": "Scored against the model's known graph, the benchmark finds most true links, and also exposes false positives and orientation uncertainty.", "tts": "Scored against the model's known graph, the benchmark finds most true links, and also exposes false positives, and orientation uncertainty."}
+    ]},
+    {"id": "s05_turn", "title": "The Causal Turn", "lines": [
+      {"text": "One result shows why causal reasoning matters.", "tts": "One result shows why causal reasoning matters."},
+      {"text": "Coolant command and outlet temperature are strongly positively correlated: a Spearman coefficient near plus 0.98.", "tts": "Coolant command and outlet temperature are strongly positively correlated: a Spearman coefficient near plus zero point nine eight."},
+      {"text": "Yet the controller raises the command because temperature has already risen.", "tts": "Yet the controller raises the command, because temperature has already risen."},
+      {"text": "So CausalTwin stops observing, and intervenes. The do-operator replaces the controller's equation and forces the command.", "tts": "So [CausalTwin](/kˈɔzəl twˈɪn/) stops observing, and intervenes. The [do](/dˈu/) operator replaces the controller's equation, and forces the command."}
+    ]},
+    {"id": "s06_evidence", "title": "Intervention Evidence", "lines": [
+      {"text": "Each experiment is paired.", "tts": "Each experiment is paired."},
+      {"text": "Baseline and intervention share the same random disturbances, so the difference is the effect of the action itself.", "tts": "Baseline and intervention share the same random disturbances, so the difference is the effect of the action itself."},
+      {"text": "CausalTwin estimates total effects, quantifies their uncertainty, audits candidate edges, and compares actions by their measured effect on the model's failure risk.", "tts": "[CausalTwin](/kˈɔzəl twˈɪn/) estimates total effects, quantifies their uncertainty, audits candidate edges, and compares actions by their measured effect on the model's failure risk."}
+    ]},
+    {"id": "s07_demo", "title": "Real Product Demonstration", "lines": [
+      {"text": "Now the decision reaches the operator.", "tts": "Now the decision reaches the operator."},
+      {"text": "Under cooling blockage, CausalTwin selects cleaning the heat exchanger.", "tts": "Under cooling blockage, [CausalTwin](/kˈɔzəl twˈɪn/) selects cleaning the heat exchanger."},
+      {"text": "Across 400 independent confirmation episodes, the estimated absolute risk reduction is 0.422, with a decision lower bound of 0.385.", "tts": "Across four hundred independent confirmation episodes, the estimated absolute risk reduction is zero point four two two, with a decision lower bound of zero point three eight five."},
+      {"text": "The recommendation remains conditional, because its reliability diagnostics are reduced, and the console says so.", "tts": "The recommendation remains conditional, because its reliability diagnostics are reduced... and the console says so."}
+    ]},
+    {"id": "s08_wrongfix", "title": "The Wrong Fix Revealed", "lines": [
+      {"text": "And here is the twist.", "tts": "And here is the twist."},
+      {"text": "Forcing the coolant command to 100% does cool the outlet.", "tts": "Forcing the coolant command to one hundred percent does cool the outlet."},
+      {"text": "But the blocked exchanger pushes coolant pressure above the model's 3-bar reference, and failure risk rises by about 0.21.", "tts": "But the blocked exchanger pushes coolant pressure above the model's three bar reference, and failure risk rises by about zero point two one."},
+      {"text": "CausalTwin rejects it as harmful, and points to the intervention that addresses the underlying fault.", "tts": "[CausalTwin](/kˈɔzəl twˈɪn/) rejects it as harmful, and points to the intervention that addresses the underlying fault."}
+    ]},
+    {"id": "s09_scenarios", "title": "Scenario-Aware Decisions", "lines": [
+      {"text": "The right decision also depends on context.", "tts": "The right decision also depends on context."},
+      {"text": "Robust mode protects against the weakest plausible scenario.", "tts": "Robust mode protects against the weakest plausible scenario."},
+      {"text": "Weighted mode uses probabilities supplied by the operator: here, an illustrative sixty-forty.", "tts": "Weighted mode uses probabilities supplied by the operator. Here, an illustrative sixty, forty."},
+      {"text": "And when no action has a material benefit, as in normal operation, CausalTwin recommends nothing at all.", "tts": "And when no action has a material benefit, as in normal operation, [CausalTwin](/kˈɔzəl twˈɪn/) recommends nothing at all."}
+    ]},
+    {"id": "s10_proof", "title": "Proof of Execution", "lines": [
+      {"text": "It is built on a tested Python and FastAPI backend and a React and TypeScript console, and it is publicly deployed.", "tts": "It is built on a tested Python and Fast A P I backend, and a React and TypeScript console, and it is publicly deployed."},
+      {"text": "Every recommendation arrives with its evidence and its limitations.", "tts": "Every recommendation arrives with its evidence, and its limitations."}
+    ]},
+    {"id": "s11_close", "title": "Closing", "lines": [
+      {"text": "CausalTwin.", "tts": "[CausalTwin](/kˈɔzəl twˈɪn/)."},
+      {"text": "Don't just predict the failure. Understand what changes it.", "tts": "Don't just predict the failure... Understand what changes it."}
+    ]}
+  ]
+}

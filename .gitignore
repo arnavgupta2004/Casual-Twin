@@ -21,3 +21,7 @@ data/generated/*
 .DS_Store
 .idea/
 .vscode/
+
+# film production: intermediate media and tooling are regenerated from source/
+submission/video/build/
+submission/video/source/recorder/node_modules/
