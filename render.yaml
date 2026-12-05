@@ -1,0 +1,39 @@
+# Render Blueprint for CausalTwin (hackathon demo, $0/month).
+# Spec: https://render.com/docs/blueprint-spec
+#
+# Defines the FastAPI backend only, on the Free plan. The React console is a free Render
+# Static Site created from the dashboard (see docs/deployment_render.md), because its
+# VITE_API_BASE_URL must be set to this service's URL before it is built.
+#
+# Python is pinned by the repository-root .python-version file (3.12.11). Do not add a
+# PYTHON_VERSION env var unless you intend to override it (it takes precedence).
+#
+# CAUSALTWIN_CORS_ORIGINS is deliberately not set here: the static site's URL is only known
+# after it is created. Set it in the dashboard afterwards as a JSON array, e.g.
+#   ["https://YOUR-FRONTEND.onrender.com","http://localhost:5173"]
+services:
+  - type: web
+    name: causaltwin-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt && pip install -e backend --no-deps
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: CAUSALTWIN_ENVIRONMENT
+        value: production
+      - key: CAUSALTWIN_LOG_LEVEL
+        value: INFO
+      - key: CAUSALTWIN_LOG_JSON
+        value: "true"
+      # committed Phase 4 evidence package; resolved against the repository root
+      - key: CAUSALTWIN_OPTIMIZATION_PACKAGE_DIR
+        value: docs/optimization_artifacts
+      # public-demo request limits (the console's telemetry request is 1 episode x 720 steps)
+      - key: CAUSALTWIN_MAX_EPISODES
+        value: "10"
+      - key: CAUSALTWIN_MAX_STEPS
+        value: "840"
+      - key: CAUSALTWIN_MAX_TELEMETRY_ROWS
+        value: "10000"

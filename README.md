@@ -509,6 +509,29 @@ Architecture, screens, tests and limitations: [`docs/phase5_frontend.md`](docs/p
 
 ---
 
+## Deployment (Render, $0/month)
+
+The demo can be hosted for free on Render:
+
+- the API runs as a **Free web service**, defined by [`render.yaml`](render.yaml)
+  (Python 3.12.11, pinned by [`.python-version`](.python-version));
+- the console runs as a free **Static Site** (`frontend/`, `npm ci && npm run build`, publish
+  `dist`, `VITE_API_BASE_URL` set to the API URL).
+
+The API serves the committed evidence package. No database, disk or worker is needed. Measured peak
+memory is about 157 MB against the 512 MB limit. A Free service sleeps after 15 minutes idle and
+takes about a minute to wake.
+
+The full guide is [`docs/deployment_render.md`](docs/deployment_render.md). It covers dashboard
+steps, the order in which to set the two URLs, CORS (`CAUSALTWIN_CORS_ORIGINS` as a JSON array),
+the public-demo request limits, and troubleshooting. Check any deployment with:
+
+```bash
+python scripts/smoke_test_deployment.py https://YOUR-API.onrender.com --origin https://YOUR-FRONTEND.onrender.com
+```
+
+---
+
 ## Repository layout
 
 ```
@@ -522,7 +545,8 @@ backend/tests/        pytest suite
 frontend/             Phase 5 console (React + TypeScript + Vite + Tailwind); src/{api,domain,hooks,components,features}
 scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py,
                       run_causal_evidence.py, run_cmiknn_pilot.py, regenerate_scenario_graphs.py,
-                      run_optimizer.py, validate_optimizer.py, run_demo.sh (API + console)
+                      run_optimizer.py, validate_optimizer.py, run_demo.sh (API + console),
+                      smoke_test_deployment.py (checks a local or Render deployment)
 data/samples/         committed demo telemetry (observed + latent + contexts + metadata)
 data/metadata/        ground_truth_dag.json (evaluation only)
 data/generated/       large generated datasets, validation and discovery outputs (git-ignored)
@@ -532,6 +556,7 @@ docs/optimization_artifacts/  committed Phase 4 evidence package (served by the 
 docs/examples/        null-valued cost-profile and hard-limit templates (no invented values)
 docs/screenshots/     Phase 5 console screenshots
 docs/                 model_specification.md, data_dictionary.md, architecture.md, validation_report.md
+render.yaml           Render Blueprint (free API web service); see docs/deployment_render.md
 ```
 
 Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no secrets are needed.
