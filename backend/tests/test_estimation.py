@@ -300,8 +300,26 @@ def test_candidate_selection_cannot_see_ground_truth(tmp_path, monkeypatch) -> N
     stab["in_ground_truth"] = ~stab["in_ground_truth"].astype(bool)
     stab["true_direction"] = "reverse"
     stab.to_csv(tmp_path / "edge_stability.csv", index=False)
-    pd.testing.assert_frame_equal(base, load_candidates(tmp_path))
+    pd.testing.assert_frame_equal(base, load_candidates(tmp_path, scenario_graph_dir=PHASE2 / "scenario_graphs"))
     assert not any("ground_truth" in c or c.startswith(("reference", "true_")) for c in base.columns)
+
+
+def test_scenario_votes_count_reproducing_graphs_only(tmp_path) -> None:
+    base = load_candidates(PHASE2, scenario_graph_dir=tmp_path / "missing")
+    assert base.scenario_vote_count.isna().all() and not base.scenario_votes_available.any()
+    known = base[base.pooled_discovery].iloc[0]
+    edge = {"source": known.pooled_source, "target": known.pooled_target, "lag": int(known.original_lag)}
+    new = {"source": "ambient_temperature", "target": "failure_risk_never_a_candidate", "lag": 1}
+    for name, edges, ok in (("A", [edge, new], True), ("B", [edge], True), ("C", [edge, new], False)):
+        write_json({"scenario": name, "reproduces_phase2_metrics": ok, "graph": {"edges": edges}},
+                   tmp_path / f"{name}.json")
+    votes = load_candidates(PHASE2, scenario_graph_dir=tmp_path)
+    assert votes.scenario_votes_available.all()
+    row = votes[votes.candidate_id == known.candidate_id].iloc[0]
+    assert row.scenario_vote_count == 2 and row.scenarios_discovered == "A;B"  # C did not reproduce
+    added = votes[votes.node_b == "failure_risk_never_a_candidate"]
+    assert len(added) == 1 and added.iloc[0].priority == "low (per-scenario only)"
+    assert len(votes) == len(base) + 1 and (votes.scenario_vote_count >= 0).all()
 
 
 # ---------------------------------------------------------------- 14-16: audit

@@ -25,7 +25,7 @@ actually reduce failure risk.
   evaluation only.
 * A real **do-operator**: interventions replace structural equations; baseline and intervened runs
   share every exogenous noise draw, so their difference is the intervention's effect on that exact episode.
-* A **FastAPI** service and **218 automated tests** that check scientific properties rather than
+* A **FastAPI** service and **219 automated tests** that check scientific properties rather than
   only checking that functions run.
 
 > All effects reported here are exact *for the synthetic twin*. They are not claims about any real
@@ -322,6 +322,12 @@ python scripts/run_cmiknn_pilot.py             # optional nonlinear CI-test diag
   No test classed as supported lacks a directed path. 22 of the 49 supported tests are indirect
   paths, though, so interventional support is **not** evidence of a direct edge.
 * **Orientation.** All 18 true contemporaneous adjacencies are oriented correctly by intervention.
+* **Per-scenario votes** come from the regenerated Phase 2 scenario graphs, which reproduce the
+  stored metrics exactly. Agreement across scenarios is a strong prior but not proof: 25 of 33
+  unanimous candidates are true adjacencies, and 0 of the 66 candidates found in two or fewer
+  scenarios are.
+* **CMIknn pilot.** On 1,200 points CMIknn is more conservative than ParCorr (1 false edge against 6,
+  10 true edges against 16) and about 4,900× slower.
 * **Each fault has a matching action, and it removes 76–97% of the risk.** But **raising the coolant
   command to 100% increases risk in COOLING_BLOCKAGE** by 0.22 [0.19, 0.25]. It cools the plant but
   over-pressurises the blocked exchanger. It helps in the pump and bearing scenarios.

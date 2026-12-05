@@ -1,0 +1,671 @@
+{
+  "scenario": "NORMAL_OPERATION",
+  "seed": 42,
+  "episodes": 50,
+  "pc_alpha": 0.005,
+  "fdr_method": "fdr_bh",
+  "reproduces_phase2_metrics": true,
+  "graph": {
+    "kind": "time_series",
+    "var_names": [
+      "ambient_temperature",
+      "operating_load",
+      "coolant_command",
+      "pump_efficiency",
+      "blockage_index",
+      "bearing_wear",
+      "inlet_temperature",
+      "motor_current",
+      "heat_generation",
+      "effective_coolant_flow",
+      "coolant_pressure",
+      "outlet_temperature",
+      "vibration",
+      "bearing_temperature"
+    ],
+    "tau_min": 0,
+    "tau_max": 1,
+    "edge_semantics": "source[t - lag] -> target[t]; non-directed lag-0 edges carry no direction",
+    "counts": {
+      "total": 63,
+      "lag0": 25,
+      "lag0_directed": 18,
+      "lag0_unoriented": 2,
+      "lag0_conflicting": 5,
+      "lag1": 38,
+      "lag1_directed": 38
+    },
+    "edges": [
+      {
+        "source": "ambient_temperature",
+        "target": "ambient_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.4899711047458758,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "ambient_temperature",
+        "target": "inlet_temperature",
+        "lag": 0,
+        "edge_type": "unoriented",
+        "mark": "o-o",
+        "statistic": 0.11249273128292944,
+        "p_value": 2.0646980477281325e-101,
+        "q_value": 2.96284169848987e-100
+      },
+      {
+        "source": "ambient_temperature",
+        "target": "inlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.042318892765603244,
+        "p_value": 1.0513923257104965e-15,
+        "q_value": 7.359746279973477e-15
+      },
+      {
+        "source": "operating_load",
+        "target": "operating_load",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.3671427256825759,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "operating_load",
+        "target": "motor_current",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.2421920939397351,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "operating_load",
+        "target": "motor_current",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.04219591614896108,
+        "p_value": 1.2732750969866854e-15,
+        "q_value": 8.70071316274235e-15
+      },
+      {
+        "source": "operating_load",
+        "target": "heat_generation",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.3940166370000914,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "operating_load",
+        "target": "heat_generation",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.04491050826502229,
+        "p_value": 1.7110232897013344e-17,
+        "q_value": 1.2276592103607075e-16
+      },
+      {
+        "source": "operating_load",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.0342579359331377,
+        "p_value": 8.485764958353517e-11,
+        "q_value": 5.181733070313743e-10
+      },
+      {
+        "source": "operating_load",
+        "target": "outlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.01836399781744614,
+        "p_value": 0.0005032453558009344,
+        "q_value": 0.0023677281494240685
+      },
+      {
+        "source": "operating_load",
+        "target": "vibration",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.06599818761110501,
+        "p_value": 6.050620033192049e-36,
+        "q_value": 5.988027412159028e-35
+      },
+      {
+        "source": "coolant_command",
+        "target": "coolant_command",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.5095001167281509,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "coolant_command",
+        "target": "effective_coolant_flow",
+        "lag": 0,
+        "edge_type": "conflicting",
+        "mark": "x-x",
+        "statistic": 0.6726362364121945,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "coolant_command",
+        "target": "coolant_pressure",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.6067346442904027,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "coolant_command",
+        "target": "coolant_pressure",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.058181507780970365,
+        "p_value": 2.710172334080908e-28,
+        "q_value": 2.287704293768296e-27
+      },
+      {
+        "source": "pump_efficiency",
+        "target": "pump_efficiency",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.4485312352439476,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "pump_efficiency",
+        "target": "effective_coolant_flow",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.05836794815688108,
+        "p_value": 1.8175361974591515e-28,
+        "q_value": 1.5807057232447773e-27
+      },
+      {
+        "source": "pump_efficiency",
+        "target": "coolant_pressure",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.11593663602845894,
+        "p_value": 1.2709958992416493e-107,
+        "q_value": 1.9198727530650176e-106
+      },
+      {
+        "source": "pump_efficiency",
+        "target": "coolant_pressure",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.05904302484258796,
+        "p_value": 4.3429779614739465e-29,
+        "q_value": 4.0207570159452343e-28
+      },
+      {
+        "source": "pump_efficiency",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.03389729617466621,
+        "p_value": 1.33544385533343e-10,
+        "q_value": 7.821885438381518e-10
+      },
+      {
+        "source": "blockage_index",
+        "target": "blockage_index",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.31639576473069775,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "blockage_index",
+        "target": "effective_coolant_flow",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.14517025634125746,
+        "p_value": 2.918100031457386e-168,
+        "q_value": 5.234341931426686e-167
+      },
+      {
+        "source": "blockage_index",
+        "target": "effective_coolant_flow",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.08654766071469294,
+        "p_value": 1.2423309740553992e-60,
+        "q_value": 1.5502129980604329e-59
+      },
+      {
+        "source": "blockage_index",
+        "target": "coolant_pressure",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.08809361411499883,
+        "p_value": 9.221295112810315e-63,
+        "q_value": 1.2029598624438912e-61
+      },
+      {
+        "source": "blockage_index",
+        "target": "coolant_pressure",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.05138118068535684,
+        "p_value": 2.0447848070471946e-22,
+        "q_value": 1.5860898368176888e-21
+      },
+      {
+        "source": "bearing_wear",
+        "target": "bearing_wear",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.4469768216881983,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "bearing_wear",
+        "target": "motor_current",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03391376811451379,
+        "p_value": 1.305230449591933e-10,
+        "q_value": 7.804190396518432e-10
+      },
+      {
+        "source": "bearing_wear",
+        "target": "motor_current",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.021261912993342687,
+        "p_value": 5.6192320083894184e-05,
+        "q_value": 0.0002879856404299577
+      },
+      {
+        "source": "bearing_wear",
+        "target": "vibration",
+        "lag": 0,
+        "edge_type": "unoriented",
+        "mark": "o-o",
+        "statistic": 0.05291110751393585,
+        "p_value": 1.1178495643999475e-23,
+        "q_value": 9.166366428079568e-23
+      },
+      {
+        "source": "bearing_wear",
+        "target": "vibration",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.029327439455670914,
+        "p_value": 2.745972110780536e-08,
+        "q_value": 1.486969803384932e-07
+      },
+      {
+        "source": "bearing_wear",
+        "target": "bearing_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.07188715780664812,
+        "p_value": 2.4353030772042306e-42,
+        "q_value": 2.5886369746578303e-41
+      },
+      {
+        "source": "bearing_wear",
+        "target": "bearing_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03555633229133562,
+        "p_value": 1.606691954716239e-11,
+        "q_value": 1.0247124244523569e-10
+      },
+      {
+        "source": "inlet_temperature",
+        "target": "ambient_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.038103493259735895,
+        "p_value": 5.151249522395935e-13,
+        "q_value": 3.3600195748355302e-12
+      },
+      {
+        "source": "inlet_temperature",
+        "target": "inlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.37961799044117306,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "inlet_temperature",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.07359023803502703,
+        "p_value": 2.7247252984870465e-44,
+        "q_value": 3.0076775410222396e-43
+      },
+      {
+        "source": "inlet_temperature",
+        "target": "outlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.040908569129072786,
+        "p_value": 8.992560807585362e-15,
+        "q_value": 6.002011515760463e-14
+      },
+      {
+        "source": "motor_current",
+        "target": "operating_load",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.045549950314058986,
+        "p_value": 5.958516890393945e-18,
+        "q_value": 4.384857301392467e-17
+      },
+      {
+        "source": "motor_current",
+        "target": "bearing_wear",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.018396966493837378,
+        "p_value": 0.0004915515901876368,
+        "q_value": 0.0023512551063975297
+      },
+      {
+        "source": "motor_current",
+        "target": "heat_generation",
+        "lag": 0,
+        "edge_type": "conflicting",
+        "mark": "x-x",
+        "statistic": 0.3507814833710173,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "motor_current",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "conflicting",
+        "mark": "x-x",
+        "statistic": 0.020945302154720475,
+        "p_value": 7.243373986110865e-05,
+        "q_value": 0.0003529662759171687
+      },
+      {
+        "source": "heat_generation",
+        "target": "operating_load",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.058507107725383596,
+        "p_value": 1.3599772210397184e-28,
+        "q_value": 1.2197295701199974e-27
+      },
+      {
+        "source": "heat_generation",
+        "target": "heat_generation",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.050101301876728524,
+        "p_value": 2.170813662666583e-21,
+        "q_value": 1.6395355820666035e-20
+      },
+      {
+        "source": "heat_generation",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03262299375498398,
+        "p_value": 6.35704800329307e-10,
+        "q_value": 3.5773976018531593e-09
+      },
+      {
+        "source": "heat_generation",
+        "target": "vibration",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.022154829944479655,
+        "p_value": 2.7012626468515506e-05,
+        "q_value": 0.00014095679629934455
+      },
+      {
+        "source": "effective_coolant_flow",
+        "target": "blockage_index",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.07380228079574047,
+        "p_value": 1.5501578450852572e-44,
+        "q_value": 1.7795812061578753e-43
+      },
+      {
+        "source": "effective_coolant_flow",
+        "target": "effective_coolant_flow",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.11671208442379843,
+        "p_value": 4.809227087563643e-109,
+        "q_value": 7.668045411837587e-108
+      },
+      {
+        "source": "effective_coolant_flow",
+        "target": "coolant_pressure",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": -0.1610531337682901,
+        "p_value": 4.1125727778374316e-207,
+        "q_value": 7.868722581595618e-206
+      },
+      {
+        "source": "effective_coolant_flow",
+        "target": "coolant_pressure",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.025689073818066614,
+        "p_value": 1.1318773375158399e-06,
+        "q_value": 6.015718441982334e-06
+      },
+      {
+        "source": "effective_coolant_flow",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "conflicting",
+        "mark": "x-x",
+        "statistic": -0.07576592934583473,
+        "p_value": 7.649461179416896e-47,
+        "q_value": 9.147480660386038e-46
+      },
+      {
+        "source": "coolant_pressure",
+        "target": "pump_efficiency",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.06779753267744201,
+        "p_value": 7.773779080421598e-38,
+        "q_value": 7.968123557432139e-37
+      },
+      {
+        "source": "coolant_pressure",
+        "target": "blockage_index",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.065578544176087,
+        "p_value": 1.657858437656586e-35,
+        "q_value": 1.586017905358134e-34
+      },
+      {
+        "source": "coolant_pressure",
+        "target": "coolant_pressure",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.09905641622045175,
+        "p_value": 6.25971687399612e-79,
+        "q_value": 8.554946394461364e-78
+      },
+      {
+        "source": "coolant_pressure",
+        "target": "outlet_temperature",
+        "lag": 0,
+        "edge_type": "conflicting",
+        "mark": "x-x",
+        "statistic": 0.017519156580223922,
+        "p_value": 0.0009035843170754486,
+        "q_value": 0.004182720951623448
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "coolant_command",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.13366455460614474,
+        "p_value": 1.0184905112606114e-142,
+        "q_value": 1.719451627834091e-141
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "blockage_index",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.020942802022793076,
+        "p_value": 7.256101142548066e-05,
+        "q_value": 0.0003529662759171687
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "inlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.017351127472061183,
+        "p_value": 0.0010117298520341208,
+        "q_value": 0.004608991548155439
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "outlet_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.37842650571405145,
+        "p_value": 0.0,
+        "q_value": 0.0
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "bearing_temperature",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.05161983362021175,
+        "p_value": 1.3133489720745772e-22,
+        "q_value": 1.0470309860705657e-21
+      },
+      {
+        "source": "outlet_temperature",
+        "target": "bearing_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03320894161048485,
+        "p_value": 3.122459426674195e-10,
+        "q_value": 1.792291710910988e-09
+      },
+      {
+        "source": "vibration",
+        "target": "heat_generation",
+        "lag": 0,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03131496693785335,
+        "p_value": 2.9577396426608653e-09,
+        "q_value": 1.632444764314747e-08
+      },
+      {
+        "source": "vibration",
+        "target": "heat_generation",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.020971978597172543,
+        "p_value": 7.09129372613641e-05,
+        "q_value": 0.0003529662759171687
+      },
+      {
+        "source": "bearing_temperature",
+        "target": "bearing_wear",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.03450638278429308,
+        "p_value": 6.203763930914664e-11,
+        "q_value": 3.8706092351576273e-10
+      },
+      {
+        "source": "bearing_temperature",
+        "target": "bearing_temperature",
+        "lag": 1,
+        "edge_type": "directed",
+        "mark": "-->",
+        "statistic": 0.424563799519055,
+        "p_value": 0.0,
+        "q_value": 0.0
+      }
+    ]
+  }
+}

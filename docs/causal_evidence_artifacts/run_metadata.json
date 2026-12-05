@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-05T06:06:42+00:00",
-  "finished_at": "2026-12-05T06:07:19+00:00",
+  "started_at": "2026-12-05T06:19:06+00:00",
+  "finished_at": "2026-12-05T06:19:43+00:00",
   "arguments": {
     "scenarios": [
       "NORMAL_OPERATION",
@@ -677,7 +677,7 @@
   "input_data_provenance": {
     "simulator": "causaltwin.simulator (Phase 1 SCM), generated in this run",
     "phase2_candidates": "docs/discovery_artifacts/benchmark_seed42_e50",
-    "scenario_votes_available": false
+    "scenario_votes_available": true
   },
   "model_specification": {
     "causaltwin_version": "0.1.0",
@@ -701,16 +701,16 @@
     }
   },
   "runtime_seconds": {
-    "pulse_simulation_s": 7.7551368749991525,
-    "pulse_total_s": 9.596233290998498,
-    "actions_s": 4.032808375020977,
-    "sample_size_s": 1.832057583000278,
-    "audit_s": 0.27141029099584557,
-    "association_s": 6.2479637500073295,
-    "evaluation_s": 13.96767362501123,
-    "total_s": 36.89067779100151
+    "pulse_simulation_s": 7.840944291994674,
+    "pulse_total_s": 9.658821457996964,
+    "actions_s": 4.003528041008394,
+    "sample_size_s": 1.8345858749817125,
+    "audit_s": 0.335919000004651,
+    "association_s": 6.164623207994737,
+    "evaluation_s": 13.547098624985665,
+    "total_s": 36.5352140829782
   },
-  "peak_rss_mb": 869.4,
+  "peak_rss_mb": 869.6,
   "plots": [
     "plot_response_heatmap.png",
     "plot_action_effects.png",

@@ -30,7 +30,7 @@ Methods are in [causal_effect_methodology.md](causal_effect_methodology.md). Com
 | Pairing check | maximum pre-onset difference between arms = 0.0 (bit-identical) |
 | Sources skipped | none (14 of 14 pulsed; `failure_risk` and `failure_event` are never sources) |
 | Bootstrap reproducibility | same seed: max difference 0.0. Different seed: max difference 0.0093, median interval-width change 2.8% |
-| Tests | 218 passed (183 from Phases 1–2, 35 new) |
+| Tests | 219 passed (183 from Phases 1–2, 36 new) |
 
 ## 2. Intervention-response matrix
 
@@ -187,9 +187,10 @@ relative risk reductions, is `action_effects.csv`.
 
 ## 6. Audit of the Phase 2 candidate edges
 
-There are 96 candidates from the stored Phase 2 benchmark artifacts: the pooled PCMCI+ graph plus the
-resampling-stability edges. Lag-0 candidates are tested in both directions, which gives 131 tests.
-Each is tested at h = lag.
+The core audit covers 96 candidates from the stored Phase 2 benchmark artifacts: the pooled PCMCI+
+graph plus the resampling-stability edges. Lag-0 candidates are tested in both directions, which
+gives 131 tests. Each is tested at h = lag. The tables in this section use these 131 tests. The 25
+extra candidates that appear only in per-scenario graphs (32 tests) are covered in §6.1.
 
 | Classification | Tests |
 |---|---:|
@@ -235,9 +236,52 @@ Each is tested at h = lag.
   horizon. An example is `inlet_temperature → coolant_command` at lag 0, which only responds after
   the controller's lag. The reference relation is evaluated at the tested lag, which is why 9 of
   these show NO_DIRECTED_PATH.
-* **Scenario votes are unavailable.** `scenario_vote_count` is NaN. The Phase 2 scenario cells did
-  not save their edge lists. Regenerating them (`scripts/regenerate_scenario_graphs.py`) is optional
-  and was not run here.
+
+### 6.1 Per-scenario votes
+
+The five per-scenario Phase 2 graphs were regenerated with `scripts/regenerate_scenario_graphs.py`.
+Each reproduces the stored Phase 2 metrics exactly. `scenario_vote_count` is the number of scenarios
+(0–5) whose graph contains the candidate.
+
+**Votes against the reference (evaluation only, 121 candidates):**
+
+| Scenarios voting | Candidates | True adjacencies |
+|---:|---:|---:|
+| 0 | 29 | 0 |
+| 1 | 24 | 0 |
+| 2 | 13 | 0 |
+| 3 | 8 | 2 |
+| 4 | 14 | 2 |
+| 5 | 33 | 25 |
+
+* **Agreement across scenarios is a strong prior, but not proof.** 25 of the 29 true adjacencies are
+  found in all five scenarios. None of the 66 candidates with two or fewer votes is a true adjacency.
+* **Unanimous edges can still be false.** 8 of the 33 unanimous candidates are false, so consensus
+  ranks experiments; it does not establish causality. The 8 are:
+  * 1 at lag 0: `operating_load — outlet_temperature`;
+  * 7 at lag 1:
+    * three self-lags (`coolant_pressure`, `effective_coolant_flow`, `heat_generation`);
+    * `motor_current → operating_load`;
+    * `operating_load → heat_generation`;
+    * `ambient_temperature ↔ inlet_temperature` in both directions.
+
+  Spurious lag-1 links like these are consistent with the measurement-noise mechanism found in
+  Phase 2.
+
+**The 25 per-scenario-only candidates (32 tests):**
+
+| Classification | Tests |
+|---|---:|
+| No influence detected (no directed path) | 16 |
+| Supported, indirect path only | 10 |
+| Supported, true direct edge | 1 |
+| Scenario dependent (indirect) | 2 |
+| Temporally misaligned | 3 |
+
+The one true direct edge is the controller link `outlet_temperature → coolant_command` at lag 1. It
+is missing from the pooled graph but found in 4 of 5 scenarios, and the intervention confirms it.
+Adding the per-scenario edges therefore recovers one real controller edge, at the price of 31
+further tests that are mostly non-causal or indirect.
 
 ## 7. Correlation versus intervention
 
@@ -262,7 +306,27 @@ Of the 10 directed pairs, 6 have strong association but no or opposite intervent
 
 ## 8. CMIknn pilot (diagnostic)
 
-<!-- CMIKNN_RESULTS -->
+This is a diagnostic only; ParCorr remains the primary test. Both methods ran PCMCI+ on the same
+subset: 1 episode per scenario, steps [300, 540), 1,200 observed points, α = 0.005, BH pruning. The
+script is `scripts/run_cmiknn_pilot.py`; outputs are in `docs/causal_evidence_artifacts/cmiknn_pilot/`.
+
+| Test | Runtime | Peak RSS | SHD | Contemp. TP / FP / FN | Lag-1 TP / FP / FN |
+|---|---:|---:|---:|---|---|
+| ParCorr | 0.3 s | 139 MB | 25 | 6 / 1 / 13 | 10 / 5 / 1 |
+| CMIknn (normal null fit) | 1,443 s | 269 MB | 24 | 4 / 0 / 15 | 6 / 1 / 5 |
+
+* **CMIknn is more conservative.** It found fewer false positives, 1 against 6, but also fewer true
+  edges, 10 against 16. The SHD is almost the same.
+* **CMIknn is about 4,900× slower.** It used 96% of the 1,500 s limit at only 1,200 points. For the
+  last few minutes it also shared the CPU with another job, so the runtime is an upper bound.
+* **At 1,200 points neither method recovers the contemporaneous structure well.** Recall is 6 or 4
+  out of 19, so this subset cannot show whether CMIknn's nonlinearity helps at realistic sample
+  sizes.
+* **Conclusion:** no evidence that CMIknn would fix the Phase 2 false-positive problem at an
+  affordable cost. The intervention audit (§6) is a much cheaper filter for those false positives.
+* **Invalid first run.** A first run used empirical shuffle p-values. With 100 shuffles the smallest
+  attainable p-value is 0.0099, which is above α = 0.005, so that run found 0 edges. It is not
+  reported as a result. The code now refuses that configuration (methodology §11).
 
 ## 9. Plots
 
@@ -283,4 +347,3 @@ Of the 10 directed pairs, 6 have strong association but no or opposite intervent
   transfer to field data.
 * **Total effects only.** Direct-edge status comes only from the offline reference evaluation.
 * **No costs.** The action study does not model the cost or downtime of an action.
-* **Scenario votes** are unavailable (§6).

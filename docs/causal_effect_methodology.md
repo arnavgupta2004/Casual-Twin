@@ -171,13 +171,20 @@ episodes, horizons and threshold. It is never presented as proof of zero effect.
 * the 20-resample stability table (`edge_stability.csv`), discovery columns only.
 
 **Per-scenario graphs.** The Phase 2 benchmark scored its per-scenario cells but did not save their
-edge lists. `scenario_vote_count` is therefore empty, and `scenario_votes_available = false`.
-`scripts/regenerate_scenario_graphs.py` can recreate the five graphs: it reruns only those five cells
-with the original configuration, about 20 minutes. The audit picks them up automatically if they are
-present. It was not run here, because the brief asked not to rerun Phase 2 scenario benchmarks.
+edge lists.
+* `scripts/regenerate_scenario_graphs.py` recreates them. It reruns only those five cells, with the
+  original configuration, seed, α and episodes, and saves them to
+  `docs/discovery_artifacts/benchmark_seed42_e50/scenario_graphs/`. The full benchmark is not rerun.
+* Each regenerated graph is checked against the stored Phase 2 metrics: SHD, TP/FP/FN at lag 0 and
+  lag 1, orientation counts.
+* The audit uses a graph only if it reproduces those metrics exactly. All five do, as recorded in
+  `reproduction_check.json`. The rerun took about 7 minutes with 5 workers.
+* If the directory is absent, `scenario_vote_count` stays empty and
+  `scenario_votes_available = false`.
 
-**Candidates.** The union of pooled edges and every edge seen in any resample: stable, unstable or
-rare. Unstable and rare edges are kept. Each candidate carries:
+**Candidates.** The union of the pooled edges, every edge seen in any resample (stable, unstable or
+rare), and every edge found in any per-scenario graph. Unstable, rare and per-scenario-only edges are
+kept; the last group gets priority `low (per-scenario only)`. Each candidate carries:
 * `pooled_discovery`, `edge_type`, `original_orientation` (mark) and `original_lag`;
 * `stability_frequency` with forward / backward / unoriented / conflicting frequencies;
 * `scenario_vote_count`;
@@ -334,4 +341,3 @@ is nonlinear.
 * **Uncertainty is Monte Carlo only** (§5).
 * **Exact pairing** makes non-descendant responses exactly zero. On a real plant there would be no
   shared noise, and paired contrasts would be far noisier.
-* **Scenario votes** are unavailable, as explained in §7.

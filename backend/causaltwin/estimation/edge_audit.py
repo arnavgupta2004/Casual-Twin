@@ -61,7 +61,8 @@ def load_scenario_graphs(directory: Path) -> dict[str, list[dict[str, object]]] 
     graphs = {}
     for path in sorted(directory.glob("*.json")):
         doc = json.loads(path.read_text())
-        if "graph" in doc and "scenario" in doc:
+        # a regenerated graph is used only if it reproduced the stored Phase 2 metrics exactly
+        if "graph" in doc and "scenario" in doc and doc.get("reproduces_phase2_metrics", True):
             graphs[str(doc["scenario"])] = list(doc["graph"]["edges"])
     return graphs or None
 
@@ -122,8 +123,10 @@ def load_candidates(phase2_dir: Path, scenario_graph_dir: Path | None = None) ->
     frame["scenario_votes_available"] = scen is not None
     frame["candidate_id"] = [f"L{r.original_lag}:{r.node_a}|{r.node_b}" for r in frame.itertuples()]
     frame["priority"] = np.select(
-        [frame["stability_class"].eq("stable"), frame["stability_class"].eq("unstable"), frame["pooled_discovery"]],
-        ["high (stable)", "medium (unstable)", "medium (pooled, rare in resamples)"], default="low (rare)")
+        [frame["stability_class"].eq("stable"), frame["stability_class"].eq("unstable"), frame["pooled_discovery"],
+         frame["provenance"].eq("per_scenario_pcmciplus")],
+        ["high (stable)", "medium (unstable)", "medium (pooled, rare in resamples)", "low (per-scenario only)"],
+        default="low (rare)")
     return frame.sort_values(["original_lag", "node_a", "node_b"]).reset_index(drop=True)
 
 

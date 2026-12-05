@@ -1,0 +1,27 @@
+{
+  "NORMAL_OPERATION": {
+    "reproduces_phase2_metrics": true,
+    "mismatches": {},
+    "discovery_runtime_s": 349.55
+  },
+  "COOLING_BLOCKAGE": {
+    "reproduces_phase2_metrics": true,
+    "mismatches": {},
+    "discovery_runtime_s": 71.55
+  },
+  "PUMP_DEGRADATION": {
+    "reproduces_phase2_metrics": true,
+    "mismatches": {},
+    "discovery_runtime_s": 147.563
+  },
+  "BEARING_WEAR": {
+    "reproduces_phase2_metrics": true,
+    "mismatches": {},
+    "discovery_runtime_s": 135.989
+  },
+  "OVERLOAD_CONDITION": {
+    "reproduces_phase2_metrics": true,
+    "mismatches": {},
+    "discovery_runtime_s": 409.916
+  }
+}

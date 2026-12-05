@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "seed": 42,
+    "window": [
+      300,
+      540
+    ],
+    "pc_alpha": 0.005,
+    "sig_samples": 100,
+    "shuffle_neighbors": 5,
+    "knn": 0.1,
+    "null_fit": "normal",
+    "time_limit": 1500.0,
+    "out_dir": "data/generated/causal_evidence/cmiknn_pilot"
+  },
+  "samples": 1200,
+  "cmiknn": {
+    "knn": 0.1,
+    "shuffle_neighbors": 5,
+    "sig_samples": 100,
+    "significance": "shuffle_test",
+    "transform": "ranks",
+    "workers": 1,
+    "null_fit": "normal",
+    "sig_blocklength": 10
+  },
+  "environment": {
+    "python": "3.12.11",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "tigramite": "5.2.10.1",
+      "causal-learn": "0.1.4.8",
+      "scikit-learn": "1.9.1",
+      "dcor": "0.7",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

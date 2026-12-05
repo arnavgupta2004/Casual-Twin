@@ -3,47 +3,47 @@
     "contemporaneous_true_adjacencies_orientation_by_intervention": {
       "true_orientation_only": 18
     },
-    "n_tests": 131,
-    "n_candidates": 96,
+    "n_tests": 163,
+    "n_candidates": 121,
     "classification_by_reference_relation": {
       "INTERVENTIONAL_INFLUENCE_SUPPORTED": {
-        "INDIRECT_PATH_ONLY": 18,
+        "INDIRECT_PATH_ONLY": 28,
         "NO_DIRECTED_PATH": 0,
-        "TRUE_DIRECT_EDGE": 25
+        "TRUE_DIRECT_EDGE": 26
       },
       "NO_INFLUENCE_DETECTED": {
         "INDIRECT_PATH_ONLY": 0,
-        "NO_DIRECTED_PATH": 70,
+        "NO_DIRECTED_PATH": 86,
         "TRUE_DIRECT_EDGE": 1
       },
       "SCENARIO_DEPENDENT": {
-        "INDIRECT_PATH_ONLY": 4,
+        "INDIRECT_PATH_ONLY": 6,
         "NO_DIRECTED_PATH": 0,
         "TRUE_DIRECT_EDGE": 2
       },
       "TEMPORALLY_MISALIGNED": {
-        "INDIRECT_PATH_ONLY": 2,
-        "NO_DIRECTED_PATH": 9,
+        "INDIRECT_PATH_ONLY": 3,
+        "NO_DIRECTED_PATH": 11,
         "TRUE_DIRECT_EDGE": 0
       }
     },
-    "supported_tests": 49,
-    "supported_with_true_direct_edge": 27,
-    "supported_via_indirect_path_only": 22,
+    "supported_tests": 62,
+    "supported_with_true_direct_edge": 28,
+    "supported_via_indirect_path_only": 34,
     "supported_but_no_directed_path": 0,
-    "phase2_false_positive_tests": 85,
+    "phase2_false_positive_tests": 116,
     "phase2_false_positive_tests_by_classification": {
-      "NO_INFLUENCE_DETECTED": 54,
-      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 18,
-      "TEMPORALLY_MISALIGNED": 9,
-      "SCENARIO_DEPENDENT": 4
+      "NO_INFLUENCE_DETECTED": 70,
+      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 28,
+      "TEMPORALLY_MISALIGNED": 12,
+      "SCENARIO_DEPENDENT": 6
     },
     "phase2_false_positive_tests_by_reference_relation": {
-      "NO_DIRECTED_PATH": 61,
-      "INDIRECT_PATH_ONLY": 24
+      "NO_DIRECTED_PATH": 79,
+      "INDIRECT_PATH_ONLY": 37
     },
     "phase2_true_positive_tests_by_classification": {
-      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 25,
+      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 26,
       "NO_INFLUENCE_DETECTED": 17,
       "SCENARIO_DEPENDENT": 2,
       "TEMPORALLY_MISALIGNED": 2

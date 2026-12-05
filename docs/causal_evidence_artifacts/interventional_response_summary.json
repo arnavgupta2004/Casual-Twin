@@ -128,10 +128,10 @@
   "pairing_max_pre_onset_difference": 0.0,
   "skipped_sources": [],
   "candidate_classifications": {
-    "NO_INFLUENCE_DETECTED": 71,
-    "INTERVENTIONAL_INFLUENCE_SUPPORTED": 43,
-    "TEMPORALLY_MISALIGNED": 11,
-    "SCENARIO_DEPENDENT": 6
+    "NO_INFLUENCE_DETECTED": 87,
+    "INTERVENTIONAL_INFLUENCE_SUPPORTED": 54,
+    "TEMPORALLY_MISALIGNED": 14,
+    "SCENARIO_DEPENDENT": 8
   },
   "action_heterogeneity": [
     {
