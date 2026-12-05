@@ -7,6 +7,26 @@ CausalTwin goes beyond failure prediction: it is built to discover causal struct
 apart from interventional causality, simulate what-if interventions and recommend the ones that
 actually reduce failure risk.
 
+## Live Demo
+
+### ▶ [Open the live CausalTwin console: causal-twin.onrender.com](https://causal-twin.onrender.com)
+
+| | |
+|---|---|
+| **Live Application** | <https://causal-twin.onrender.com> |
+| **Backend API** | <https://causaltwin-api-tpmw.onrender.com> |
+| **API Health** | <https://causaltwin-api-tpmw.onrender.com/health> |
+| **Optimizer Evidence Package** | <https://causaltwin-api-tpmw.onrender.com/api/v1/optimizer/actions> |
+
+CausalTwin is deployed on Render's free tier. The application uses a precomputed synthetic-model
+evidence package and exposes live synthetic telemetry generation. The free backend may sleep after
+inactivity, so its first request can take approximately one minute to wake.
+
+The public deployment smoke test ([`scripts/smoke_test_deployment.py`](scripts/smoke_test_deployment.py))
+passed all 8 checks against these URLs, including the CORS check for the live frontend. This is a
+hackathon demonstration on a synthetic model, not industrial production infrastructure. Deployment
+details: [`docs/deployment_render.md`](docs/deployment_render.md).
+
 **This repository currently contains Phases 1–5.**
 * **Phase 1** is the ground-truth engine that the rest of the product is evaluated against.
 * **Phase 2** is a causal-discovery engine that learns a graph from *observed* telemetry only, plus a
@@ -511,7 +531,7 @@ Architecture, screens, tests and limitations: [`docs/phase5_frontend.md`](docs/p
 
 ## Deployment (Render, $0/month)
 
-The demo can be hosted for free on Render:
+The demo is live on Render's free tier at **<https://causal-twin.onrender.com>** (API: <https://causaltwin-api-tpmw.onrender.com>). Setup:
 
 - the API runs as a **Free web service**, defined by [`render.yaml`](render.yaml)
   (Python 3.12.11, pinned by [`.python-version`](.python-version));
@@ -524,10 +544,10 @@ takes about a minute to wake.
 
 The full guide is [`docs/deployment_render.md`](docs/deployment_render.md). It covers dashboard
 steps, the order in which to set the two URLs, CORS (`CAUSALTWIN_CORS_ORIGINS` as a JSON array),
-the public-demo request limits, and troubleshooting. Check any deployment with:
+the public-demo request limits, and troubleshooting. Verify the live deployment with:
 
 ```bash
-python scripts/smoke_test_deployment.py https://YOUR-API.onrender.com --origin https://YOUR-FRONTEND.onrender.com
+python scripts/smoke_test_deployment.py https://causaltwin-api-tpmw.onrender.com --origin https://causal-twin.onrender.com
 ```
 
 ---

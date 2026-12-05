@@ -8,6 +8,8 @@ fallback, no chatbot and no generated explanations.
 > All intervention effects shown are conditional on the synthetic structural causal model. They are
 > not real-equipment safety certifications.
 
+**Live console:** <https://causal-twin.onrender.com> ([public deployment](#7-public-deployment)).
+
 ![Decision console, known scenario](screenshots/02_console_known_blockage.jpg)
 
 ---
@@ -248,7 +250,31 @@ cd frontend && npm ci && npm run dev
 Production build: `cd frontend && npm run build`. This writes `frontend/dist/`, a static bundle that
 is git-ignored.
 
-## 7. Limitations
+## 7. Public deployment
+
+The console is publicly deployed on Render's free tier:
+
+* **Live console:** <https://causal-twin.onrender.com>
+* **Backend API:** <https://causaltwin-api-tpmw.onrender.com>
+* **Health:** <https://causaltwin-api-tpmw.onrender.com/health>
+* **Optimizer evidence:** <https://causaltwin-api-tpmw.onrender.com/api/v1/optimizer/actions>
+
+The console is a Render Static Site (the `npm run build` bundle, served from Render's CDN). It was
+built with `VITE_API_BASE_URL=https://causaltwin-api-tpmw.onrender.com`, so it talks directly to the deployed FastAPI backend, a Render
+Free web service. The backend allows the console's origin through CORS. The header shows
+**API online** and **Evidence package loaded** when the connection works. After inactivity the free
+backend sleeps, and the first request can take about a minute; until then the header shows
+**Checking API…** or **API unreachable**.
+
+* **Recommendations come from the committed synthetic evidence package** (`docs/optimization_artifacts/`).
+  The deployment runs no new experiments.
+* **Telemetry is generated on request by the synthetic simulator.** It is not sensor data.
+* **This is a demonstration.** It is not a real industrial control or safety system.
+
+Setup, configuration and troubleshooting: [`deployment_render.md`](deployment_render.md). Local
+development is unchanged: the console still defaults to `http://localhost:8000` (section 6).
+
+## 8. Limitations
 
 * **No scenario diagnosis.** The operator chooses the scenario or the probabilities; the console
   never infers them.

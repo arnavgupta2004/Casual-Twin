@@ -1,6 +1,7 @@
 # Deploying CausalTwin on Render ($0/month)
 
-This guide puts the CausalTwin demo on Render's free tier:
+CausalTwin is live at **<https://causal-twin.onrender.com>** (see [Current live deployment](#current-live-deployment)).
+This guide documents how it is deployed on Render's free tier, and how to reproduce it:
 
 - the FastAPI backend runs as a **Free web service**, defined in [`render.yaml`](../render.yaml);
 - the React console runs as a **Static Site**, which Render offers free.
@@ -9,10 +10,48 @@ Nothing here creates a database, a persistent disk, a background worker or a pai
 none of them are needed. The setup is for a public **demo**. It is not a production control system
 (see [E](#e-cold-starts-and-limitations)).
 
-Contents: [A. Architecture](#a-architecture) · [B. Backend](#b-backend-blueprint) ·
+Contents: [Current live deployment](#current-live-deployment) · [A. Architecture](#a-architecture) · [B. Backend](#b-backend-blueprint) ·
 [C. Frontend](#c-frontend-static-site) · [D. CORS](#d-cors) ·
 [E. Cold starts and limitations](#e-cold-starts-and-limitations) ·
 [F. Troubleshooting](#f-troubleshooting) · [Smoke test](#smoke-test)
+
+---
+
+## Current live deployment
+
+CausalTwin is deployed and publicly reachable:
+
+| Component | Public URL |
+|---|---|
+| Frontend (Render Static Site) | <https://causal-twin.onrender.com> |
+| Backend (Render Free web service `causaltwin-api`) | <https://causaltwin-api-tpmw.onrender.com> |
+| Health | <https://causaltwin-api-tpmw.onrender.com/health> |
+| Optimizer actions (evidence package) | <https://causaltwin-api-tpmw.onrender.com/api/v1/optimizer/actions> |
+
+Production configuration actually in use:
+
+| Service | Setting |
+|---|---|
+| Frontend | `VITE_API_BASE_URL=https://causaltwin-api-tpmw.onrender.com` |
+| Backend | `CAUSALTWIN_CORS_ORIGINS=["https://causal-twin.onrender.com"]` |
+| Backend | everything else exactly as in [`render.yaml`](../render.yaml) |
+
+The deployment smoke test passed **8/8 checks** against these URLs: health, five scenarios and 16
+variables, evidence package availability, the known, robust and weighted recommendations, synthetic
+telemetry generation, and the CORS preflight for the live frontend origin. The live console's header
+reports **API online**. Reproduce the check (read-only, no credentials):
+
+```bash
+python scripts/smoke_test_deployment.py \
+  https://causaltwin-api-tpmw.onrender.com \
+  --origin https://causal-twin.onrender.com
+```
+
+If the backend has been idle it may take about a minute to wake; the script waits for that.
+
+**The rest of this guide is reusable setup instructions.** In it, `YOUR-API`, `YOUR-FRONTEND` and
+`…-xxxx.onrender.com` are placeholders for the URLs Render assigns to *your* services. For the live
+deployment those are `https://causaltwin-api-tpmw.onrender.com` and `https://causal-twin.onrender.com`.
 
 ---
 
@@ -272,11 +311,13 @@ pauses between them. The script exits non-zero on the first failure.
 ```bash
 python scripts/smoke_test_deployment.py http://localhost:8000            # local API
 python scripts/smoke_test_deployment.py https://YOUR-API.onrender.com \
-    --origin https://YOUR-FRONTEND.onrender.com                         # deployed
+    --origin https://YOUR-FRONTEND.onrender.com                         # your own deployment
+python scripts/smoke_test_deployment.py https://causaltwin-api-tpmw.onrender.com \
+    --origin https://causal-twin.onrender.com                            # the live deployment
 ```
 
-Result against the API started exactly as Render would (clean venv, repository root, production
-limits):
+Result against the API started locally exactly as Render would (clean venv, repository root,
+production limits), before deployment:
 
 ```
 PASS  GET  /health  CausalTwin API v0.1.0
@@ -290,4 +331,5 @@ PASS  CORS for frontend origin  https://causaltwin-console.example.test allowed
 All 8 checks passed.
 ```
 
-The public deployment counts as verified only once this passes against the real Render URLs.
+Against the live deployment (`https://causaltwin-api-tpmw.onrender.com`, origin `https://causal-twin.onrender.com`) the same 8 checks pass, with the
+same decisions, bounds and evidence-package run id (`20261205T072859Z`).
