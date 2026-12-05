@@ -25,3 +25,7 @@ data/generated/*
 # film production: intermediate media and tooling are regenerated from source/
 submission/video/build/
 submission/video/source/recorder/node_modules/
+submission/presentation/source/node_modules/
+submission/presentation/build/*
+!submission/presentation/build/contact_sheet.png
+~$*
