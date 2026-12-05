@@ -194,6 +194,8 @@ def recommend(pkg: OptimizationPackage, request: DecisionRequest, policy: Decisi
         "evidence": ev,
         "alternatives": [_alternative(a) for a in ranked],
         "ranking": [{"rank": i + 1, **_alternative(a)} for i, a in enumerate(ranked)],
+        # per-action, per-scenario evidence cells behind every ranked alternative (display/audit only)
+        "action_cells": {a: [c.as_dict() for c in cells[a]] for a in actions},
         "no_intervention": {"status": BASELINE, "risk_reduction": 0.0, "per_scenario": baseline},
         "selected_aggregate": agg_sel,
         "risk_only_selection": risk_choice.action_id if risk_choice else None,

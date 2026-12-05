@@ -101,3 +101,11 @@ docs/                               specification, data dictionary, validation r
   and no intervention from a validated evidence package (see `docs/optimization_methodology.md`).
   A continuous search over `ACTIONABLE_VARIABLES`, or a learned model for real data, remains future work.
 * Soft/shift interventions can be added in `do_operator.py` without touching the equations.
+
+## Phase 5: operator console
+
+`frontend/` is a React + TypeScript single-page application. It talks to the FastAPI service only
+through `frontend/src/api/` and never reads files from the repository. Its layers are
+`features → components → hooks → domain/api`. The domain layer holds request construction,
+validation, trace grouping and the sensitivity comparison as pure, unit-tested functions. Full
+description: [`phase5_frontend.md`](phase5_frontend.md).

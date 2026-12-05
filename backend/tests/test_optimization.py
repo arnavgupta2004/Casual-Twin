@@ -786,3 +786,14 @@ def test_committed_package_reproduces_saved_decisions() -> None:
     meta = json.loads((COMMITTED / "run_metadata.json").read_text())
     assert "/Users/" not in json.dumps(meta)
     assert {meta["seeds"]["screening"], meta["seeds"]["confirmation"]}.isdisjoint({7001, 2026, 3030, 5050, 6060, 4040})
+
+
+def test_api_exposes_per_action_cells_and_all_warnings(api) -> None:
+    j = api.post("/api/v1/optimizer/recommend", json={"mode": "robust", "scenarios": [BLOCK, PUMP]}).json()
+    assert set(j["action_cells"]) == set(ACTION_IDS)
+    cell = j["action_cells"]["COOLANT_COMMAND_100"]
+    assert {c["scenario"] for c in cell} == {BLOCK, PUMP}
+    assert {"reliability", "reliability_flags", "n_episodes", "seed", "evidence_stage", "decision_lower"} <= set(cell[0])
+    assert j["alternatives"][0]["action_id"] == j["selected_action"]
+    k = api.post("/api/v1/optimizer/recommend", json={"mode": "known", "scenario": BLOCK}).json()
+    assert [w["code"] for w in k["all_model_warnings"]] == ["MODEL_PRESSURE_REFERENCE_EXCEEDED"]

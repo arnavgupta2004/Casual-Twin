@@ -7,7 +7,7 @@ CausalTwin goes beyond failure prediction: it is built to discover causal struct
 apart from interventional causality, simulate what-if interventions and recommend the ones that
 actually reduce failure risk.
 
-**This repository currently contains Phases 1–4.**
+**This repository currently contains Phases 1–5.**
 * **Phase 1** is the ground-truth engine that the rest of the product is evaluated against.
 * **Phase 2** is a causal-discovery engine that learns a graph from *observed* telemetry only, plus a
   benchmark that scores it against the Phase 1 ground truth
@@ -21,6 +21,10 @@ actually reduce failure risk.
   *no intervention*, or abstains. It uses independent confirmatory experiments, conservative
   uncertainty bounds and a full evidence trace
   (see [Phase 4](#phase-4-scenario-aware-intervention-recommendation)).
+* **Phase 5** is the **Causal Intelligence Console**, a React operator interface over the API. It
+  covers decision configuration, the evidence behind each recommendation, warnings, a policy
+  sensitivity sandbox, synthetic telemetry and the methodology
+  (see [Phase 5](#phase-5-causal-intelligence-console)).
 
 * A **structural causal model (SCM)** of a compressor with its cooling loop: 16 variables, explicit
   nonlinear structural equations, lagged thermal/mechanical dynamics and a feedback controller.
@@ -30,8 +34,8 @@ actually reduce failure risk.
   evaluation only.
 * A real **do-operator**: interventions replace structural equations; baseline and intervened runs
   share every exogenous noise draw, so their difference is the intervention's effect on that exact episode.
-* A **FastAPI** service and **301 automated tests** that check scientific properties rather than
-  only checking that functions run.
+* A **FastAPI** service and **302 automated backend tests** that check scientific properties rather
+  than only checking that functions run, plus 53 frontend tests and a live API contract smoke test.
 
 > All effects reported here are exact *for the synthetic twin*. They are not claims about any real
 > compressor.
@@ -119,6 +123,23 @@ Interactive docs: <http://localhost:8000/docs> (Swagger) and <http://localhost:8
 curl -s -X POST localhost:8000/api/v1/optimizer/recommend -H 'content-type: application/json' -d '{"mode":"robust","scenarios":["COOLING_BLOCKAGE","PUMP_DEGRADATION"]}'
 curl -s -X POST localhost:8000/api/v1/simulator/intervene -H 'content-type: application/json' -d '{"scenario":"COOLING_BLOCKAGE","interventions":[{"variable":"blockage_index","value":0.03,"start_step":360}],"n_episodes":10}'
 ```
+
+### Start the console (Phase 5)
+
+Requires Node.js ≥ 20. With the API running on port 8000:
+
+```bash
+cd frontend && npm ci && npm run dev
+```
+
+Open <http://localhost:5173>. To start both servers with one command:
+
+```bash
+scripts/run_demo.sh
+```
+
+The console reads `VITE_API_BASE_URL`, which defaults to `http://localhost:8000` (see
+`frontend/.env.example`).
 
 ### Use the engine from Python
 
@@ -421,6 +442,73 @@ Method: [`docs/optimization_methodology.md`](docs/optimization_methodology.md). 
 
 ---
 
+## Phase 5: Causal Intelligence Console
+
+![CausalTwin console: known-scenario decision for cooling blockage](docs/screenshots/02_console_known_blockage.jpg)
+
+`frontend/` is a React 19 + TypeScript + Vite + Tailwind application. Its job is to make one idea
+obvious: CausalTwin does not stop at predicting that a compressor is at risk. It investigates the
+mechanisms, tests interventions, measures how uncertain each effect is, and explains which action is
+defensible under the stated operating conditions.
+
+* **Everything shown comes from the API.**
+  * The pages use `/health`, `/simulator/scenarios`, `/simulator/generate`, `/optimizer/actions`
+    and `/optimizer/recommend`.
+  * There is no mock data, cached fallback, invented KPI, chatbot or generated explanation.
+  * HTTP 422 reasons, 503 (no evidence package) and an unreachable API are each rendered
+    explicitly, and a failed request clears the previous result.
+* **Decision console.**
+  * **Modes:** known scenario (exactly one), robust maximin (two or more) and probability-weighted.
+    Weighted mode takes operator percentages with a live total; submission is blocked until the
+    total is exactly 100% and a source is given, and equal weights are never filled in.
+  * **Results:**
+    * a decision summary that keeps the point estimate, the conservative envelope and the decision
+      lower bound visually distinct;
+    * a baseline-vs-intervened risk chart;
+    * a sortable ranking of all seven actions plus *no intervention*;
+    * a warnings panel that separates statistical flags, model-reference warnings and operator
+      hard limits;
+    * the backend's reasoning trace, verbatim, with the structured evidence behind each stage.
+* **Policy sandbox.** Runs the same configuration with the default and a modified decision policy
+  (materiality threshold, reduced-reliability inflation) and reports what changes. It is labelled a
+  policy experiment, not evidence.
+* **Overview, telemetry and methodology.**
+  * An overview with a cooling-loop diagram of the *designed* mechanisms.
+  * Synthetic telemetry charts generated on request.
+  * A static methodology page that works offline, including *What CausalTwin Does Not Claim*.
+* **Small additive API change.** `RecommendResponse` now also returns:
+  * `action_cells`, the per-scenario evidence behind every ranked action;
+  * `all_model_warnings`.
+
+  No decision rule, equation, action or committed result changed.
+
+| | |
+|---|---|
+| ![Ranked alternatives](docs/screenshots/03_alternatives.jpg) | ![Warnings](docs/screenshots/04_warnings.jpg) |
+| ![Robust maximin](docs/screenshots/07_console_robust.jpg) | ![Policy sandbox](docs/screenshots/09_policy_sandbox.jpg) |
+| ![Overview](docs/screenshots/06_overview_decision.jpg) | ![Telemetry](docs/screenshots/10_telemetry.jpg) |
+
+```bash
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build
+cd frontend && npm run test:e2e     # contract smoke test, needs the API on :8000
+```
+
+**Demo workflow:**
+1. Run `scripts/run_demo.sh` and open <http://localhost:5173>.
+2. In the Decision Console, choose *Known scenario → Cooling blockage* and run it. Clean heat
+   exchanger is a conditional recommendation, and forcing the coolant command is rejected as
+   harmful.
+3. Switch to *Robust* with blockage + pump. The worst case is pump degradation, with a lower bound
+   of +0.0025.
+4. Switch to *Weighted* at 60/40, with a source.
+5. In the Policy Sandbox, choose *Known → Pump degradation* and raise materiality to 0.05. The
+   decision changes to ABSTAIN.
+6. Generate a blockage episode on the Telemetry page.
+
+Architecture, screens, tests and limitations: [`docs/phase5_frontend.md`](docs/phase5_frontend.md).
+
+---
+
 ## Repository layout
 
 ```
@@ -431,9 +519,10 @@ backend/causaltwin/optimization/  Phase 4 recommendation engine (no ground-truth
 backend/causaltwin/evaluation/  scoring against the ground truth (Phases 2–4), benchmark runner
 backend/app/          FastAPI service (thin adapter)
 backend/tests/        pytest suite
+frontend/             Phase 5 console (React + TypeScript + Vite + Tailwind); src/{api,domain,hooks,components,features}
 scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py,
                       run_causal_evidence.py, run_cmiknn_pilot.py, regenerate_scenario_graphs.py,
-                      run_optimizer.py, validate_optimizer.py
+                      run_optimizer.py, validate_optimizer.py, run_demo.sh (API + console)
 data/samples/         committed demo telemetry (observed + latent + contexts + metadata)
 data/metadata/        ground_truth_dag.json (evaluation only)
 data/generated/       large generated datasets, validation and discovery outputs (git-ignored)
@@ -441,6 +530,7 @@ docs/discovery_artifacts/  committed compact Phase 2 benchmark outputs
 docs/causal_evidence_artifacts/  committed compact Phase 3 outputs and plots
 docs/optimization_artifacts/  committed Phase 4 evidence package (served by the API), traces, plots
 docs/examples/        null-valued cost-profile and hard-limit templates (no invented values)
+docs/screenshots/     Phase 5 console screenshots
 docs/                 model_specification.md, data_dictionary.md, architecture.md, validation_report.md
 ```
 
@@ -466,6 +556,9 @@ Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no sec
 * **Some effects are hard to detect.** Several risk edges have small effects within typical operating
   ranges because the logistic model is flat there. Discovery methods may miss them from
   observational data; this is a property of the data, not a bug.
+* **The console does not diagnose.** The operator chooses the scenario or supplies the
+  probabilities. The interface does not yet expose cost profiles or hard limits, and its process
+  diagram shows the designed mechanisms, not the discovered graph.
 * **Pump degradation is a mild fault** (≈ 6× normal late-episode risk versus 30–70× for the others),
   because the loop keeps cooling margin.
 
@@ -479,4 +572,7 @@ Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no sec
   experiments, reliability diagnostics, known / robust / weighted objectives, abstention, hard
   limits, model-alarm warnings, operator cost and Pareto analysis, decision traces and API; see the
   Phase 4 section.
-* **Next:** a frontend, scenario diagnosis from telemetry, and soft or continuous interventions.
+* **Phase 5 (done):** the Causal Intelligence Console: decision configuration, evidence-backed
+  results, warnings, policy sensitivity, telemetry and methodology; see the Phase 5 section.
+* **Next:** scenario diagnosis from telemetry, operator cost/limit entry in the console, and soft or
+  continuous interventions.

@@ -88,8 +88,13 @@ class RecommendResponse(BaseModel):
     cost_optimization_available: bool
     hard_constraints_satisfied: bool
     model_warnings: list[dict[str, Any]]
+    all_model_warnings: list[dict[str, Any]] = Field(
+        default_factory=list, description="Model-alarm warnings for every evaluated action in the requested scenarios")
     evidence: list[dict[str, Any]]
-    alternatives: list[dict[str, Any]]
+    alternatives: list[dict[str, Any]] = Field(description="All tested actions in rank order (best first)")
+    action_cells: dict[str, list[dict[str, Any]]] = Field(
+        default_factory=dict, description="Per-action, per-scenario evidence cells (estimate, envelope, decision "
+                                          "bounds, reliability, flags, n, stage, seed, status)")
     no_intervention: dict[str, Any]
     cost: dict[str, Any]
     utility: list[dict[str, Any]] | None

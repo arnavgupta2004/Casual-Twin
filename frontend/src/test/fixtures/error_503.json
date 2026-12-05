@@ -1,0 +1,1 @@
+{"detail":"optimization package not found: /nonexistent/optimization_artifacts (run scripts/run_optimizer.py)","type":"optimizer_unavailable"}
