@@ -1,0 +1,199 @@
+{
+  "response_matrix": {
+    "latent": {
+      "view": "latent",
+      "cells": 7280,
+      "status_by_horizon": [
+        {
+          "horizon": 0,
+          "DETECTED": 160,
+          "EXACT_ZERO": 730,
+          "INCONCLUSIVE": 2,
+          "NEGLIGIBLE": 88
+        },
+        {
+          "horizon": 1,
+          "DETECTED": 281,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 8,
+          "NEGLIGIBLE": 121
+        },
+        {
+          "horizon": 2,
+          "DETECTED": 310,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 3,
+          "NEGLIGIBLE": 97
+        },
+        {
+          "horizon": 5,
+          "DETECTED": 334,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 4,
+          "NEGLIGIBLE": 72
+        },
+        {
+          "horizon": 15,
+          "DETECTED": 272,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 6,
+          "NEGLIGIBLE": 132
+        },
+        {
+          "horizon": 30,
+          "DETECTED": 224,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 2,
+          "NEGLIGIBLE": 184
+        },
+        {
+          "horizon": 60,
+          "DETECTED": 144,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 5,
+          "NEGLIGIBLE": 261
+        }
+      ],
+      "cells_with_ci_including_zero_not_exact_zero": 77,
+      "same_step_detected_pairs": 42,
+      "first_detected_at_horizon_1_pairs": 33,
+      "first_detected_after_horizon_1_pairs": 9,
+      "pairs_never_detected": 126,
+      "scenario_dependent_pair_horizons": 163,
+      "note": "Detected = total interventional response, not a direct edge. Not detected = not detected under this experiment (pulse size, episodes, horizons), not proof of zero effect."
+    },
+    "observed": {
+      "view": "observed",
+      "cells": 7280,
+      "status_by_horizon": [
+        {
+          "horizon": 0,
+          "DETECTED": 160,
+          "EXACT_ZERO": 730,
+          "INCONCLUSIVE": 2,
+          "NEGLIGIBLE": 88
+        },
+        {
+          "horizon": 1,
+          "DETECTED": 281,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 8,
+          "NEGLIGIBLE": 121
+        },
+        {
+          "horizon": 2,
+          "DETECTED": 310,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 3,
+          "NEGLIGIBLE": 97
+        },
+        {
+          "horizon": 5,
+          "DETECTED": 334,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 4,
+          "NEGLIGIBLE": 72
+        },
+        {
+          "horizon": 15,
+          "DETECTED": 272,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 6,
+          "NEGLIGIBLE": 132
+        },
+        {
+          "horizon": 30,
+          "DETECTED": 224,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 2,
+          "NEGLIGIBLE": 184
+        },
+        {
+          "horizon": 60,
+          "DETECTED": 144,
+          "EXACT_ZERO": 640,
+          "INCONCLUSIVE": 5,
+          "NEGLIGIBLE": 261
+        }
+      ],
+      "cells_with_ci_including_zero_not_exact_zero": 77,
+      "same_step_detected_pairs": 42,
+      "first_detected_at_horizon_1_pairs": 33,
+      "first_detected_after_horizon_1_pairs": 9,
+      "pairs_never_detected": 126,
+      "scenario_dependent_pair_horizons": 163,
+      "note": "Detected = total interventional response, not a direct edge. Not detected = not detected under this experiment (pulse size, episodes, horizons), not proof of zero effect."
+    }
+  },
+  "pairing_max_pre_onset_difference": 0.0,
+  "skipped_sources": [],
+  "candidate_classifications": {
+    "NO_INFLUENCE_DETECTED": 71,
+    "INTERVENTIONAL_INFLUENCE_SUPPORTED": 43,
+    "TEMPORALLY_MISALIGNED": 11,
+    "SCENARIO_DEPENDENT": 6
+  },
+  "action_heterogeneity": [
+    {
+      "action_id": "CLEAN_EXCHANGER",
+      "pooled_ate_risk_reduction": 0.07958665077377355,
+      "n_scenarios_helps": 5,
+      "n_scenarios_harms": 0,
+      "worst_case_scenario": "NORMAL_OPERATION",
+      "worst_case_risk_reduction": 0.0001146881631085822
+    },
+    {
+      "action_id": "REPLACE_PUMP",
+      "pooled_ate_risk_reduction": 0.0077099179167105895,
+      "n_scenarios_helps": 4,
+      "n_scenarios_harms": 0,
+      "worst_case_scenario": "COOLING_BLOCKAGE",
+      "worst_case_risk_reduction": -0.0004650133627396025
+    },
+    {
+      "action_id": "REPLACE_BEARING",
+      "pooled_ate_risk_reduction": 0.06307944697985184,
+      "n_scenarios_helps": 5,
+      "n_scenarios_harms": 0,
+      "worst_case_scenario": "NORMAL_OPERATION",
+      "worst_case_risk_reduction": 4.383212684238025e-05
+    },
+    {
+      "action_id": "REDUCE_LOAD_065",
+      "pooled_ate_risk_reduction": 0.0911557300341135,
+      "n_scenarios_helps": 3,
+      "n_scenarios_harms": 0,
+      "worst_case_scenario": "NORMAL_OPERATION",
+      "worst_case_risk_reduction": 0.00018770685354859915
+    },
+    {
+      "action_id": "REDUCE_LOAD_050",
+      "pooled_ate_risk_reduction": 0.11616901817550528,
+      "n_scenarios_helps": 3,
+      "n_scenarios_harms": 1,
+      "worst_case_scenario": "NORMAL_OPERATION",
+      "worst_case_risk_reduction": -0.0005045094909790023
+    },
+    {
+      "action_id": "COOLANT_COMMAND_090",
+      "pooled_ate_risk_reduction": -0.0015247652455358182,
+      "n_scenarios_helps": 4,
+      "n_scenarios_harms": 1,
+      "worst_case_scenario": "COOLING_BLOCKAGE",
+      "worst_case_risk_reduction": -0.06616671786157362
+    },
+    {
+      "action_id": "COOLANT_COMMAND_100",
+      "pooled_ate_risk_reduction": -0.03314735205930956,
+      "n_scenarios_helps": 2,
+      "n_scenarios_harms": 1,
+      "worst_case_scenario": "COOLING_BLOCKAGE",
+      "worst_case_risk_reduction": -0.2206414251568462
+    }
+  ],
+  "bootstrap_reproducibility": {
+    "same_seed_max_abs_difference": 0.0,
+    "different_seed_max_abs_difference": 0.009279489837162952,
+    "different_seed_median_rel_difference_of_width": 0.02763203886386234
+  }
+}

@@ -51,6 +51,10 @@ def build_ci_test(config: PCMCIPlusConfig) -> Any:
         from causaltwin.discovery.nonlinear import build_gpdc_test
 
         return build_gpdc_test(config)
+    if config.test == "cmiknn":
+        from causaltwin.discovery.nonlinear import build_cmiknn_test
+
+        return build_cmiknn_test(config)
     raise ValueError(f"unknown CI test {config.test!r}")
 
 
@@ -122,6 +126,11 @@ def run_pcmciplus(
         raise ValueError(
             f"GPDC on {prepared.total_samples} time points exceeds gpdc_max_samples="
             f"{config.gpdc_max_samples}; reduce episodes/window or raise the limit explicitly"
+        )
+    if config.test == "cmiknn" and prepared.total_samples > config.cmiknn_max_samples:
+        raise ValueError(
+            f"CMIknn on {prepared.total_samples} time points exceeds cmiknn_max_samples="
+            f"{config.cmiknn_max_samples}; this test is a small pilot diagnostic"
         )
     dataframe = build_tigramite_dataframe(prepared)
     ci_test = build_ci_test(config)

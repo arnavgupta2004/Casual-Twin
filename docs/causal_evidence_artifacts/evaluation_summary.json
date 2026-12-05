@@ -1,0 +1,189 @@
+{
+  "audit_vs_reference": {
+    "contemporaneous_true_adjacencies_orientation_by_intervention": {
+      "true_orientation_only": 18
+    },
+    "n_tests": 131,
+    "n_candidates": 96,
+    "classification_by_reference_relation": {
+      "INTERVENTIONAL_INFLUENCE_SUPPORTED": {
+        "INDIRECT_PATH_ONLY": 18,
+        "NO_DIRECTED_PATH": 0,
+        "TRUE_DIRECT_EDGE": 25
+      },
+      "NO_INFLUENCE_DETECTED": {
+        "INDIRECT_PATH_ONLY": 0,
+        "NO_DIRECTED_PATH": 70,
+        "TRUE_DIRECT_EDGE": 1
+      },
+      "SCENARIO_DEPENDENT": {
+        "INDIRECT_PATH_ONLY": 4,
+        "NO_DIRECTED_PATH": 0,
+        "TRUE_DIRECT_EDGE": 2
+      },
+      "TEMPORALLY_MISALIGNED": {
+        "INDIRECT_PATH_ONLY": 2,
+        "NO_DIRECTED_PATH": 9,
+        "TRUE_DIRECT_EDGE": 0
+      }
+    },
+    "supported_tests": 49,
+    "supported_with_true_direct_edge": 27,
+    "supported_via_indirect_path_only": 22,
+    "supported_but_no_directed_path": 0,
+    "phase2_false_positive_tests": 85,
+    "phase2_false_positive_tests_by_classification": {
+      "NO_INFLUENCE_DETECTED": 54,
+      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 18,
+      "TEMPORALLY_MISALIGNED": 9,
+      "SCENARIO_DEPENDENT": 4
+    },
+    "phase2_false_positive_tests_by_reference_relation": {
+      "NO_DIRECTED_PATH": 61,
+      "INDIRECT_PATH_ONLY": 24
+    },
+    "phase2_true_positive_tests_by_classification": {
+      "INTERVENTIONAL_INFLUENCE_SUPPORTED": 25,
+      "NO_INFLUENCE_DETECTED": 17,
+      "SCENARIO_DEPENDENT": 2,
+      "TEMPORALLY_MISALIGNED": 2
+    }
+  },
+  "tensor_reachability": {
+    "latent": {
+      "cells": 7280,
+      "path_and_nonzero": 2710,
+      "path_but_exact_zero": 0,
+      "no_path_but_nonzero": 0,
+      "no_path_and_exact_zero": 4570,
+      "detected_given_path": 1725,
+      "detected_without_path": 0,
+      "detection_rate_given_path": 0.6365313653136532
+    },
+    "observed": {
+      "cells": 7280,
+      "path_and_nonzero": 2710,
+      "path_but_exact_zero": 0,
+      "no_path_but_nonzero": 0,
+      "no_path_and_exact_zero": 4570,
+      "detected_given_path": 1725,
+      "detected_without_path": 0,
+      "detection_rate_given_path": 0.6365313653136532
+    }
+  },
+  "interval_coverage": {
+    "cells": 2710,
+    "episode_ratio_reference_to_main": 8.0,
+    "expected_coverage_if_calibrated": 0.9353791041301731,
+    "t_coverage": 0.8745387453874539,
+    "bootstrap_coverage": 0.8671586715867159,
+    "by_view": {
+      "latent": {
+        "cells": 2710,
+        "t_coverage": 0.8745387453874539,
+        "bootstrap_coverage": 0.8671586715867159
+      }
+    },
+    "by_interval_reliability_flag_from_main_run": {
+      "reduced: heavy-tailed or zero-inflated episode effects": {
+        "cells": 604,
+        "t_coverage": 0.7996688741721855,
+        "bootstrap_coverage": 0.7864238410596026
+      },
+      "standard": {
+        "cells": 2106,
+        "t_coverage": 0.896011396011396,
+        "bootstrap_coverage": 0.8903133903133903
+      }
+    },
+    "by_tail_behaviour_seen_in_reference_run": {
+      "reduced: heavy-tailed or zero-inflated episode effects": {
+        "cells": 1296,
+        "t_coverage": 0.8016975308641975,
+        "bootstrap_coverage": 0.7885802469135802
+      },
+      "standard": {
+        "cells": 1414,
+        "t_coverage": 0.9413012729844413,
+        "bootstrap_coverage": 0.9391796322489392
+      }
+    },
+    "by_scenario": {
+      "BEARING_WEAR": {
+        "cells": 542,
+        "t_coverage": 0.8856088560885609,
+        "bootstrap_coverage": 0.8653136531365314
+      },
+      "COOLING_BLOCKAGE": {
+        "cells": 542,
+        "t_coverage": 0.6955719557195572,
+        "bootstrap_coverage": 0.6881918819188192
+      },
+      "NORMAL_OPERATION": {
+        "cells": 542,
+        "t_coverage": 0.9464944649446494,
+        "bootstrap_coverage": 0.9372693726937269
+      },
+      "OVERLOAD_CONDITION": {
+        "cells": 542,
+        "t_coverage": 0.8837638376383764,
+        "bootstrap_coverage": 0.8856088560885609
+      },
+      "PUMP_DEGRADATION": {
+        "cells": 542,
+        "t_coverage": 0.9612546125461254,
+        "bootstrap_coverage": 0.959409594095941
+      }
+    },
+    "by_deterministic_response": {
+      "False": {
+        "cells": 2426,
+        "t_coverage": 0.8635614179719703,
+        "bootstrap_coverage": 0.8553173948887057
+      },
+      "True": {
+        "cells": 284,
+        "t_coverage": 0.9683098591549296,
+        "bootstrap_coverage": 0.9683098591549296
+      }
+    },
+    "by_horizon": {
+      "0": {
+        "cells": 250,
+        "t_coverage": 0.916,
+        "bootstrap_coverage": 0.912
+      },
+      "1": {
+        "cells": 410,
+        "t_coverage": 0.8731707317073171,
+        "bootstrap_coverage": 0.8634146341463415
+      },
+      "2": {
+        "cells": 410,
+        "t_coverage": 0.8853658536585366,
+        "bootstrap_coverage": 0.8804878048780488
+      },
+      "5": {
+        "cells": 410,
+        "t_coverage": 0.8975609756097561,
+        "bootstrap_coverage": 0.8804878048780488
+      },
+      "15": {
+        "cells": 410,
+        "t_coverage": 0.9,
+        "bootstrap_coverage": 0.8975609756097561
+      },
+      "30": {
+        "cells": 410,
+        "t_coverage": 0.8682926829268293,
+        "bootstrap_coverage": 0.8560975609756097
+      },
+      "60": {
+        "cells": 410,
+        "t_coverage": 0.7975609756097561,
+        "bootstrap_coverage": 0.7975609756097561
+      }
+    },
+    "note": "cells exactly zero in both runs excluded; reference = independent larger run"
+  }
+}

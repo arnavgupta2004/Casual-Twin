@@ -7,10 +7,15 @@ CausalTwin goes beyond failure prediction: it is built to discover causal struct
 apart from interventional causality, simulate what-if interventions and recommend the ones that
 actually reduce failure risk.
 
-**This repository currently contains Phase 1 and Phase 2.** Phase 1 is the ground-truth engine
-that the rest of the product is evaluated against. Phase 2 is a causal-discovery engine that learns a
-graph from *observed* telemetry only, plus a benchmark that scores it against the Phase 1 ground truth
-(see [Phase 2](#phase-2-causal-discovery)).
+**This repository currently contains Phases 1–3.**
+* **Phase 1** is the ground-truth engine that the rest of the product is evaluated against.
+* **Phase 2** is a causal-discovery engine that learns a graph from *observed* telemetry only, plus a
+  benchmark that scores it against the Phase 1 ground truth
+  (see [Phase 2](#phase-2-causal-discovery)).
+* **Phase 3** is an interventional evidence engine. It estimates *total* effects with paired `do()`
+  experiments, audits the Phase 2 candidate edges, contrasts correlation with intervention, and
+  estimates how much each maintenance action reduces risk in each scenario
+  (see [Phase 3](#phase-3-interventional-causal-evidence)).
 
 * A **structural causal model (SCM)** of a compressor with its cooling loop: 16 variables, explicit
   nonlinear structural equations, lagged thermal/mechanical dynamics and a feedback controller.
@@ -20,7 +25,7 @@ graph from *observed* telemetry only, plus a benchmark that scores it against th
   evaluation only.
 * A real **do-operator**: interventions replace structural equations; baseline and intervened runs
   share every exogenous noise draw, so their difference is the intervention's effect on that exact episode.
-* A **FastAPI** service and **101 automated tests** that check scientific properties rather than
+* A **FastAPI** service and **218 automated tests** that check scientific properties rather than
   only checking that functions run.
 
 > All effects reported here are exact *for the synthetic twin*. They are not claims about any real
@@ -101,6 +106,7 @@ Interactive docs: <http://localhost:8000/docs> (Swagger) and <http://localhost:8
 | POST | `/api/v1/simulator/generate` | generate telemetry (deterministic per seed) |
 | POST | `/api/v1/simulator/intervene` | paired baseline vs `do()` experiment |
 | POST | `/api/v1/simulator/compare` | rank candidate interventions on a shared baseline |
+| POST | `/api/v1/evidence/action-study` | Phase 3 paired action study (ARR with t and bootstrap CIs) |
 
 ```bash
 curl -s -X POST localhost:8000/api/v1/simulator/intervene -H 'content-type: application/json' -d '{"scenario":"COOLING_BLOCKAGE","interventions":[{"variable":"blockage_index","value":0.03,"start_step":360}],"n_episodes":10}'
@@ -265,19 +271,91 @@ benchmark outputs: [`docs/discovery_artifacts/benchmark_seed42_e50/`](docs/disco
 
 ---
 
+## Phase 3: interventional causal evidence
+
+The engine is `backend/causaltwin/estimation/`. It keeps three quantities apart and never mixes them:
+* **observational association:** correlation in factual telemetry;
+* **total interventional effect:** a paired `do()` contrast in the model;
+* **direct effect / edge:** known only from the reference graph, and used only offline in
+  `evaluation/`.
+
+The estimation package never imports the ground truth; a test enforces this.
+
+**What it does:**
+* **Pulse experiment.**
+  * Every one of the 14 variables is forced from its scenario-specific q20 to its q80 for one step at
+    t = 360.
+  * Low and high arms run on identical episodes (common random numbers; the pre-onset difference is
+    0).
+  * Responses are read at h ∈ {0, 1, 2, 5, 15, 30, 60} for 15 responses, 5 scenarios and 50 paired
+    episodes.
+  * Output: paired ATE, t- and bootstrap CIs (1,000 episode-level replicates), BH-adjusted q-values,
+    and standardized effects.
+* **Sustained action study.** Seven maintenance and operation templates (clean exchanger, replace
+  pump or bearing, reduce load, force the coolant command) run from step 360 to the episode end. Each
+  uses 30 paired episodes per scenario. Output: absolute risk reduction, scenario heterogeneity, and
+  sample-size sensitivity.
+* **Candidate edge audit.** The 96 Phase 2 candidates (pooled graph plus stability edges) are
+  re-tested by intervention at h = lag. Each test is classed SUPPORTED / SCENARIO_DEPENDENT /
+  TEMPORALLY_MISALIGNED / NO_INFLUENCE_DETECTED / INCONCLUSIVE.
+* **Correlation vs intervention** on five variable pairs, in both directions.
+
+```bash
+python scripts/run_causal_evidence.py          # ~40 s, outputs in data/generated/causal_evidence/
+python scripts/run_causal_evidence.py --smoke  # seconds, reduced sizes
+python scripts/run_cmiknn_pilot.py             # optional nonlinear CI-test diagnostic
+```
+
+### Headline results
+
+* **Matrix and reference graph agree.** Every non-zero response has a directed path in the reference
+  graph, and every cell without a path is exactly 0 (2,710 / 4,570 cells, no exceptions).
+* **Phase 2 false positives.**
+
+  | Outcome of the intervention | Tests |
+  |---|---:|
+  | No influence | 54 |
+  | Influence only at another lag | 9 |
+  | Real but indirect | 18 |
+  | Scenario dependent | 4 |
+
+  No test classed as supported lacks a directed path. 22 of the 49 supported tests are indirect
+  paths, though, so interventional support is **not** evidence of a direct edge.
+* **Orientation.** All 18 true contemporaneous adjacencies are oriented correctly by intervention.
+* **Each fault has a matching action, and it removes 76–97% of the risk.** But **raising the coolant
+  command to 100% increases risk in COOLING_BLOCKAGE** by 0.22 [0.19, 0.25]. It cools the plant but
+  over-pressurises the blocked exchanger. It helps in the pump and bearing scenarios.
+* **Strong correlations can have no causal effect, or the opposite sign.** For example,
+  coolant_command and outlet_temperature have Spearman ρ = +0.98, but the sustained do() effect is
+  −22.4 °C per unit (feedback control). Vibration and bearing temperature have ρ = +0.71, and the
+  effect is exactly 0 in both directions (a common cause).
+* **Calibration is honest but imperfect.** The 95% intervals cover a 400-episode reference at 0.94
+  where per-episode effects are well behaved (0.935 expected). Where they are heavy-tailed or
+  zero-inflated, coverage is only about 0.80, and it is 0.70 in COOLING_BLOCKAGE. Rows are flagged
+  with `interval_reliability`.
+
+Method: [`docs/causal_effect_methodology.md`](docs/causal_effect_methodology.md). Results:
+[`docs/causal_effect_results.md`](docs/causal_effect_results.md). Compact outputs and plots:
+[`docs/causal_evidence_artifacts/`](docs/causal_evidence_artifacts/).
+
+---
+
 ## Repository layout
 
 ```
 backend/causaltwin/   scientific engine (simulator/, data/, utils/)  — no web dependencies
 backend/causaltwin/discovery/   Phase 2 discovery (observed telemetry only)
-backend/causaltwin/evaluation/  Phase 2 scoring against the ground truth, benchmark runner
+backend/causaltwin/estimation/  Phase 3 interventional evidence (no ground-truth access)
+backend/causaltwin/evaluation/  scoring against the ground truth (Phases 2–3), benchmark runner
 backend/app/          FastAPI service (thin adapter)
 backend/tests/        pytest suite
-scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py
+scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py,
+                      run_causal_evidence.py, run_cmiknn_pilot.py, regenerate_scenario_graphs.py
 data/samples/         committed demo telemetry (observed + latent + contexts + metadata)
 data/metadata/        ground_truth_dag.json (evaluation only)
 data/generated/       large generated datasets, validation and discovery outputs (git-ignored)
 docs/discovery_artifacts/  committed compact Phase 2 benchmark outputs
+docs/causal_evidence_artifacts/  committed compact Phase 3 outputs and plots
 docs/                 model_specification.md, data_dictionary.md, architecture.md, validation_report.md
 ```
 
@@ -310,6 +388,6 @@ Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no sec
 
 * **Phase 2 (done):** causal discovery on observed telemetry with PCMCI+ (ParCorr, GPDC) and PC/GES
   baselines, benchmarked against the ground truth; see the Phase 2 section.
-* **Phase 3:** effect estimation from observational data, compared with simulator ground truth;
-  uncertainty quantification.
+* **Phase 3 (done):** interventional evidence: pulse response matrix, sustained action study,
+  Phase 2 candidate audit, correlation vs intervention, interval calibration; see the Phase 3 section.
 * **Phase 4:** intervention optimisation over actionable variables, evidence reporting, and a frontend.

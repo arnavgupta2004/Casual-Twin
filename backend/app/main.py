@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import __version__
-from app.api.routes import health_router, simulator_router
+from app.api.routes import evidence_router, health_router, simulator_router
 from app.core.config import get_settings
 from app.services.simulator_service import RequestTooLargeError
 from causaltwin.data.validation import DataValidationError
@@ -25,6 +25,9 @@ Phase 1 exposes the structural causal model: synthetic telemetry generation for 
 operating scenarios and paired `do()`-intervention experiments in which structural
 equations are replaced, not risk scores edited. All effects are properties of the
 synthetic model.
+
+Phase 3 adds `/api/v1/evidence/action-study`: a sustained synthetic action compared with its own
+paired baseline, with paired t and episode-bootstrap intervals (Monte Carlo variation only).
 """
 
 
@@ -53,12 +56,18 @@ def create_app() -> FastAPI:
         logger.error("generated data failed validation", extra={"error": str(exc)})
         return JSONResponse(status_code=500, content={"detail": str(exc), "type": "data_validation_failed"})
 
+    @app.exception_handler(KeyError)
+    async def _key_error(_: Request, exc: KeyError) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": str(exc.args[0]) if exc.args else str(exc),
+                                                      "type": "invalid_request"})
+
     @app.exception_handler(ValueError)
     async def _value_error(_: Request, exc: ValueError) -> JSONResponse:
         return JSONResponse(status_code=422, content={"detail": str(exc), "type": "invalid_request"})
 
     app.include_router(health_router)
     app.include_router(simulator_router)
+    app.include_router(evidence_router)
     logger.info("app created", extra={"environment": settings.environment})
     return app
 

@@ -1,0 +1,722 @@
+{
+  "started_at": "2026-12-05T06:06:42+00:00",
+  "finished_at": "2026-12-05T06:07:19+00:00",
+  "arguments": {
+    "scenarios": [
+      "NORMAL_OPERATION",
+      "COOLING_BLOCKAGE",
+      "PUMP_DEGRADATION",
+      "BEARING_WEAR",
+      "OVERLOAD_CONDITION"
+    ],
+    "episodes_per_scenario": 50,
+    "action_episodes": 30,
+    "association_episodes": 20,
+    "calibration_episodes": 20,
+    "bootstrap_replicates": 1000,
+    "pulse_seed": 2026,
+    "action_seed": 3030,
+    "calibration_seed": 7001,
+    "bootstrap_seed": 4040,
+    "materiality": 0.02,
+    "fdr_alpha": 0.05,
+    "sample_sizes": [
+      10,
+      20,
+      30,
+      50
+    ],
+    "reference_episodes": 400,
+    "phase2_dir": "docs/discovery_artifacts/benchmark_seed42_e50",
+    "out_dir": "data/generated/causal_evidence",
+    "no_plots": false,
+    "smoke": false
+  },
+  "seeds": {
+    "calibration": 7001,
+    "pulse": 2026,
+    "actions": 3030,
+    "association_observational": 5050,
+    "association_sustained": 6060,
+    "bootstrap": 4040,
+    "coverage_reference_pulse": 3026
+  },
+  "episodes_per_scenario": {
+    "pulse": 50,
+    "actions": 30,
+    "calibration": 20,
+    "association_observational": 20,
+    "association_sustained": 30,
+    "coverage_reference": 400
+  },
+  "episode_duration_steps": 720,
+  "step_minutes": 1,
+  "pulse": {
+    "onset": 360,
+    "duration_steps": 1,
+    "horizons": [
+      0,
+      1,
+      2,
+      5,
+      15,
+      30,
+      60
+    ],
+    "levels": "scenario-specific observed q0.2/q0.8 of calibration data"
+  },
+  "actions": {
+    "onset": 360,
+    "duration": "until episode end",
+    "evaluation_window": [
+      360,
+      720
+    ],
+    "templates": [
+      {
+        "action_id": "CLEAN_EXCHANGER",
+        "variable": "blockage_index",
+        "value": 0.03,
+        "semantics": "Replaces the fouling-progression equation by a constant: blockage stays at 0.03 for the rest of the episode (an idealised, instantaneous and permanent cleaning)."
+      },
+      {
+        "action_id": "REPLACE_PUMP",
+        "variable": "pump_efficiency",
+        "value": 0.95,
+        "semantics": "Replaces the pump-degradation equation by a constant 0.95 (an idealised pump swap with no further wear)."
+      },
+      {
+        "action_id": "REPLACE_BEARING",
+        "variable": "bearing_wear",
+        "value": 0.05,
+        "semantics": "Replaces the wear-progression equation by a constant 0.05 (an idealised bearing replacement with no further wear during the episode)."
+      },
+      {
+        "action_id": "REDUCE_LOAD_065",
+        "variable": "operating_load",
+        "value": 0.65,
+        "semantics": "Replaces the load-tracking equation by a constant 0.65. Production loss is not modelled."
+      },
+      {
+        "action_id": "REDUCE_LOAD_050",
+        "variable": "operating_load",
+        "value": 0.5,
+        "semantics": "Replaces the load-tracking equation by a constant 0.50. Production loss is not modelled."
+      },
+      {
+        "action_id": "COOLANT_COMMAND_090",
+        "variable": "coolant_command",
+        "value": 0.9,
+        "semantics": "Overrides the automatic cooling controller: the command is held at 0.90 and no longer responds to outlet temperature. This is NOT a change of the controller's setpoint."
+      },
+      {
+        "action_id": "COOLANT_COMMAND_100",
+        "variable": "coolant_command",
+        "value": 1.0,
+        "semantics": "Overrides the automatic cooling controller: the command is held at its maximum and no longer responds to outlet temperature. This is NOT a change of the controller's setpoint."
+      }
+    ]
+  },
+  "treatment_levels": [
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "ambient_temperature",
+      "low": 21.954789733439355,
+      "high": 29.24393784954781,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "operating_load",
+      "low": 0.5600047663007583,
+      "high": 0.715879986681078,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "coolant_command",
+      "low": 0.467604451874107,
+      "high": 0.5648445423199338,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "pump_efficiency",
+      "low": 0.9095134397225374,
+      "high": 0.9616170193000874,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "blockage_index",
+      "low": 0.030541568813294145,
+      "high": 0.07310742825742486,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "bearing_wear",
+      "low": 0.0561225204188645,
+      "high": 0.10529225899376188,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "inlet_temperature",
+      "low": 23.012822299055696,
+      "high": 26.569080582761444,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "motor_current",
+      "low": 61.81450182998206,
+      "high": 75.57081837949539,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "heat_generation",
+      "low": 23.68458684019877,
+      "high": 31.766656432640644,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "effective_coolant_flow",
+      "low": 29.72871484159095,
+      "high": 36.75075405006223,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "coolant_pressure",
+      "low": 1.3516681301751634,
+      "high": 1.5323567926387476,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "outlet_temperature",
+      "low": 34.192616246668806,
+      "high": 36.641958194190025,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "vibration",
+      "low": 1.7044869529618834,
+      "high": 2.082913047479554,
+      "status": "ok"
+    },
+    {
+      "scenario": "NORMAL_OPERATION",
+      "variable": "bearing_temperature",
+      "low": 46.609859961635635,
+      "high": 50.00037669144265,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "ambient_temperature",
+      "low": 21.330385066780003,
+      "high": 27.578795364576532,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "operating_load",
+      "low": 0.5759062869816747,
+      "high": 0.7177012406716319,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "coolant_command",
+      "low": 0.5369137474846294,
+      "high": 0.791569047685282,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "pump_efficiency",
+      "low": 0.9122788397666445,
+      "high": 0.9590466542362909,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "blockage_index",
+      "low": 0.08725823837623742,
+      "high": 0.684179628651758,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "bearing_wear",
+      "low": 0.05402731073807982,
+      "high": 0.10765013973712335,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "inlet_temperature",
+      "low": 22.696476585936338,
+      "high": 25.837146161684263,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "motor_current",
+      "low": 63.315815365347845,
+      "high": 75.64173267539023,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "heat_generation",
+      "low": 24.503421950138467,
+      "high": 31.820471580851194,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "effective_coolant_flow",
+      "low": 9.854749308797414,
+      "high": 32.04509459755449,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "coolant_pressure",
+      "low": 1.5501270921927466,
+      "high": 3.120070564325327,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "outlet_temperature",
+      "low": 35.92735564296304,
+      "high": 52.04455296686945,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "vibration",
+      "low": 1.7344373668458009,
+      "high": 2.0679367208728685,
+      "status": "ok"
+    },
+    {
+      "scenario": "COOLING_BLOCKAGE",
+      "variable": "bearing_temperature",
+      "low": 48.70570033495318,
+      "high": 63.66075132032721,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "ambient_temperature",
+      "low": 21.099261713974418,
+      "high": 27.477693160321657,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "operating_load",
+      "low": 0.5906748003493023,
+      "high": 0.7208397785511231,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "coolant_command",
+      "low": 0.5104088033127088,
+      "high": 0.7034924923605509,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "pump_efficiency",
+      "low": 0.44818650668463067,
+      "high": 0.90547361804586,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "blockage_index",
+      "low": 0.025545756244791856,
+      "high": 0.06312361340633241,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "bearing_wear",
+      "low": 0.059408767664971766,
+      "high": 0.1016090722634872,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "inlet_temperature",
+      "low": 22.56113625209448,
+      "high": 25.721437120131796,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "motor_current",
+      "low": 64.21224515104176,
+      "high": 76.21378277212705,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "heat_generation",
+      "low": 25.107215418318116,
+      "high": 32.09549052966254,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "effective_coolant_flow",
+      "low": 20.988696657588115,
+      "high": 32.79208187887744,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "coolant_pressure",
+      "low": 1.1640558397206617,
+      "high": 1.3969876952331022,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "outlet_temperature",
+      "low": 35.29721141148856,
+      "high": 40.104321033824064,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "vibration",
+      "low": 1.7304736972346313,
+      "high": 2.1004462922958247,
+      "status": "ok"
+    },
+    {
+      "scenario": "PUMP_DEGRADATION",
+      "variable": "bearing_temperature",
+      "low": 47.90302680334974,
+      "high": 53.31576214591437,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "ambient_temperature",
+      "low": 23.721038724475108,
+      "high": 30.905782510157334,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "operating_load",
+      "low": 0.5596094257012827,
+      "high": 0.7094102251709502,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "coolant_command",
+      "low": 0.5012340689703562,
+      "high": 0.5940853040822248,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "pump_efficiency",
+      "low": 0.9107037520406375,
+      "high": 0.9602546244264387,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "blockage_index",
+      "low": 0.02382128258889334,
+      "high": 0.06994022527009781,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "bearing_wear",
+      "low": 0.3400998605877543,
+      "high": 0.7300267454973188,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "inlet_temperature",
+      "low": 23.896463174889856,
+      "high": 27.47246772690097,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "motor_current",
+      "low": 66.05572317783167,
+      "high": 82.11533650784685,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "heat_generation",
+      "low": 24.678628619620333,
+      "high": 33.52937716252773,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "effective_coolant_flow",
+      "low": 32.73463278478193,
+      "high": 38.712743366726265,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "coolant_pressure",
+      "low": 1.3851162165444233,
+      "high": 1.5807693754061685,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "outlet_temperature",
+      "low": 35.05970601456194,
+      "high": 37.36337542781572,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "vibration",
+      "low": 2.8451950205807655,
+      "high": 6.6558836515327675,
+      "status": "ok"
+    },
+    {
+      "scenario": "BEARING_WEAR",
+      "variable": "bearing_temperature",
+      "low": 56.192185154596835,
+      "high": 76.07986231492242,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "ambient_temperature",
+      "low": 23.415388126534435,
+      "high": 28.964069234634003,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "operating_load",
+      "low": 0.7053490412390487,
+      "high": 1.2023748031445838,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "coolant_command",
+      "low": 0.5656035340211878,
+      "high": 0.7779063245804629,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "pump_efficiency",
+      "low": 0.8956939568475148,
+      "high": 0.9576858008922805,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "blockage_index",
+      "low": 0.022032549282621394,
+      "high": 0.0622799531317178,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "bearing_wear",
+      "low": 0.060491265625948934,
+      "high": 0.10873465183859854,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "inlet_temperature",
+      "low": 23.67565926295769,
+      "high": 26.47744638240458,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "motor_current",
+      "low": 74.73285737752221,
+      "high": 121.11914322403268,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "heat_generation",
+      "low": 31.220036368123306,
+      "high": 62.49961433412025,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "effective_coolant_flow",
+      "low": 37.16978947060205,
+      "high": 50.1055209931211,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "coolant_pressure",
+      "low": 1.4933862836940937,
+      "high": 1.9325199955104164,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "outlet_temperature",
+      "low": 36.72296726578056,
+      "high": 42.020811705949676,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "vibration",
+      "low": 2.040341718924246,
+      "high": 3.481557039944044,
+      "status": "ok"
+    },
+    {
+      "scenario": "OVERLOAD_CONDITION",
+      "variable": "bearing_temperature",
+      "low": 50.10118286316381,
+      "high": 59.071749784314655,
+      "status": "ok"
+    }
+  ],
+  "inference": {
+    "confidence": 0.95,
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 4040,
+    "fdr_alpha": 0.05,
+    "materiality_threshold": 0.02
+  },
+  "confidence_level": 0.95,
+  "bootstrap_replicates": 1000,
+  "response_horizons": [
+    0,
+    1,
+    2,
+    5,
+    15,
+    30,
+    60
+  ],
+  "source_variables": [
+    "ambient_temperature",
+    "operating_load",
+    "coolant_command",
+    "pump_efficiency",
+    "blockage_index",
+    "bearing_wear",
+    "inlet_temperature",
+    "motor_current",
+    "heat_generation",
+    "effective_coolant_flow",
+    "coolant_pressure",
+    "outlet_temperature",
+    "vibration",
+    "bearing_temperature"
+  ],
+  "response_variables": [
+    "ambient_temperature",
+    "operating_load",
+    "coolant_command",
+    "pump_efficiency",
+    "blockage_index",
+    "bearing_wear",
+    "inlet_temperature",
+    "motor_current",
+    "heat_generation",
+    "effective_coolant_flow",
+    "coolant_pressure",
+    "outlet_temperature",
+    "vibration",
+    "bearing_temperature",
+    "failure_risk"
+  ],
+  "scenarios": [
+    "NORMAL_OPERATION",
+    "COOLING_BLOCKAGE",
+    "PUMP_DEGRADATION",
+    "BEARING_WEAR",
+    "OVERLOAD_CONDITION"
+  ],
+  "data_views": {
+    "interventional_response_matrix.csv": "latent and observed rows, column 'view'",
+    "action_effects*.csv": "latent failure_risk",
+    "candidate_edge_audit.csv": "latent",
+    "association_vs_intervention.csv": "observational stats: observed; effects: latent",
+    "intervention_levels.csv": "observed calibration telemetry"
+  },
+  "input_data_provenance": {
+    "simulator": "causaltwin.simulator (Phase 1 SCM), generated in this run",
+    "phase2_candidates": "docs/discovery_artifacts/benchmark_seed42_e50",
+    "scenario_votes_available": false
+  },
+  "model_specification": {
+    "causaltwin_version": "0.1.0",
+    "simulation_parameters_sha256": "38d2c5e8b5bd9780"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "tigramite": "5.2.10.1",
+      "causal-learn": "0.1.4.8",
+      "scikit-learn": "1.9.1",
+      "dcor": "0.7",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "runtime_seconds": {
+    "pulse_simulation_s": 7.7551368749991525,
+    "pulse_total_s": 9.596233290998498,
+    "actions_s": 4.032808375020977,
+    "sample_size_s": 1.832057583000278,
+    "audit_s": 0.27141029099584557,
+    "association_s": 6.2479637500073295,
+    "evaluation_s": 13.96767362501123,
+    "total_s": 36.89067779100151
+  },
+  "peak_rss_mb": 869.4,
+  "plots": [
+    "plot_response_heatmap.png",
+    "plot_action_effects.png",
+    "plot_pulse_curves.png",
+    "plot_correlation_vs_intervention.png"
+  ],
+  "uncertainty_statement": "Intervals reflect Monte Carlo variation across simulated episodes only. They do not cover uncertainty in the structural equations, parameters, omitted variables or real-world model misspecification.",
+  "validity_statement": "All effects are properties of the synthetic structural causal model, not evidence about a physical compressor."
+}

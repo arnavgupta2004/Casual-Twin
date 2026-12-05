@@ -20,10 +20,12 @@ from app.schemas.simulator import (
     InterveneResponse,
     ScenariosResponse,
 )
-from app.services import simulator_service
+from app.schemas.evidence import ActionStudyRequest, ActionStudyResponse
+from app.services import evidence_service, simulator_service
 
 health_router = APIRouter(tags=["health"])
 simulator_router = APIRouter(prefix="/api/v1/simulator", tags=["simulator"])
+evidence_router = APIRouter(prefix="/api/v1/evidence", tags=["evidence"])
 
 
 @health_router.get("/health", response_model=HealthResponse, summary="Liveness check")
@@ -56,3 +58,11 @@ def intervene(request: InterveneRequest, settings: Settings = Depends(get_settin
 def compare(request: CompareRequest, settings: Settings = Depends(get_settings)) -> CompareResponse:
     """Evaluate candidate interventions on shared paired episodes and rank by risk reduction."""
     return simulator_service.compare(request, settings)
+
+
+@evidence_router.post(
+    "/action-study", response_model=ActionStudyResponse, summary="Sustained action vs paired baseline"
+)
+def action_study(request: ActionStudyRequest, settings: Settings = Depends(get_settings)) -> ActionStudyResponse:
+    """Run one synthetic action template from step 360 against its own paired baseline episodes."""
+    return evidence_service.action_study(request, settings)

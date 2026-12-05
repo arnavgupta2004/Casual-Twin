@@ -89,9 +89,11 @@ class PCMCIPlusConfig:
             resolution makes PCMCI+ order-independent.
         max_conds_dim: Optional cap on conditioning-set size (``None`` = no cap).
         gpdc_max_samples: Refuse GPDC runs larger than this many time points in total.
+        cmiknn_max_samples: Refuse CMIknn runs larger than this (pilot diagnostic only).
+        cmiknn_shuffle_neighbors / cmiknn_sig_samples / cmiknn_knn: CMIknn local-shuffle test settings.
     """
 
-    test: Literal["parcorr", "gpdc"] = "parcorr"
+    test: Literal["parcorr", "gpdc", "cmiknn"] = "parcorr"
     tau_min: int = 0
     tau_max: int = 1
     pc_alpha: float = 0.01
@@ -102,6 +104,12 @@ class PCMCIPlusConfig:
     max_conds_dim: int | None = None
     seed: int = 42
     gpdc_max_samples: int = 2500
+    cmiknn_max_samples: int = 1200
+    cmiknn_shuffle_neighbors: int = 5
+    cmiknn_sig_samples: int = 200
+    cmiknn_knn: float = 0.1
+    cmiknn_sig_blocklength: int = 10
+    cmiknn_null_fit: str | None = "normal"
 
     def __post_init__(self) -> None:
         if not 0 <= self.tau_min <= self.tau_max:
