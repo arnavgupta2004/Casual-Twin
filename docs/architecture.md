@@ -1,4 +1,4 @@
-# Architecture (Phase 1)
+# Architecture (Phases 1–2)
 
 ```
 backend/
@@ -18,6 +18,24 @@ backend/
 │   │   ├── generator.py            telemetry tables and CSV export
 │   │   ├── schemas.py              column schema
 │   │   └── validation.py           integrity checks + descriptive statistics
+│   ├── discovery/                  Phase 2: observational discovery (NEVER sees the ground truth)
+│   │   ├── config.py               14 discovery variables, exclusions, PCMCI+/static configs
+│   │   ├── data_adapter.py         telemetry -> validated per-episode arrays (EpisodeData)
+│   │   ├── preprocessing.py        pooled z-score, windows, first differences (sensitivity)
+│   │   ├── pcmci_plus.py           PCMCI+ via Tigramite (multiple-dataset mode), BH pruning, alpha selection
+│   │   ├── nonlinear.py            GPDC CI test (GP regression + distance correlation)
+│   │   ├── static_baselines.py     two-slice PC / GES via causal-learn
+│   │   ├── graph_parser.py         Tigramite / causal-learn output -> typed graphs (marks preserved)
+│   │   ├── result_schemas.py       TimeSeriesGraph, StaticGraph, DiscoveryResult, EdgeType
+│   │   ├── serialization.py        JSON/CSV output, package versions, environment
+│   │   └── base.py                 discover(): method dispatch
+│   ├── evaluation/                 Phase 2: scoring against ground truth (may read it)
+│   │   ├── ground_truth.py         induced 14-variable reference, 49-edge two-slice reference
+│   │   ├── graph_metrics.py        skeleton / lagged metrics, SHD, two-slice evaluation
+│   │   ├── orientation_metrics.py  orientation status, coverage vs accuracy
+│   │   ├── bootstrap.py            episode-level resampling, edge stability
+│   │   ├── sensitivity.py          data generation incl. noise scaling and latent ORACLE ablation
+│   │   └── benchmark.py            experiment cells, process-pool runner
 │   └── utils/logging.py            JSON-lines structured logging
 ├── app/                            FastAPI service (thin adapter over the engine)
 │   ├── main.py                     app factory, exception → HTTP mapping
@@ -26,7 +44,8 @@ backend/
 │   ├── services/simulator_service.py  request → engine translation, size limits
 │   └── core/config.py              environment-driven settings (CAUSALTWIN_*)
 └── tests/                          scientific + contract tests
-scripts/                            generate_dataset.py, validate_simulator.py
+scripts/                            generate_dataset.py, validate_simulator.py,
+                                    run_discovery.py, benchmark_discovery.py
 data/{samples,metadata,generated}   committed sample, ground-truth DAG, git-ignored large outputs
 docs/                               specification, data dictionary, validation report
 ```
@@ -57,11 +76,25 @@ docs/                               specification, data dictionary, validation r
    CPU-bound simulation in its threadpool.
 
 7. **Evaluation-only ground truth.** `graph.py` and `data/metadata/ground_truth_dag.json` are for
-   scoring and tests. Phase-2 discovery code must take only telemetry as input.
+   scoring and tests. Discovery code takes only telemetry as input.
+
+8. **Discovery/evaluation firewall (Phase 2).** `causaltwin.discovery` imports nothing from
+   `simulator`, `evaluation`, `data` or `app`. `tests/test_discovery_separation.py` enforces this
+   with three checks:
+   * a static AST check of every module;
+   * a subprocess check of which modules a real discovery run loads;
+   * a source-order check that the benchmark loads the reference graph only after `discover()`
+     returns.
+
+9. **Episodes are never concatenated.** Each episode is a separate Tigramite dataset
+   (`analysis_mode="multiple"`), and the two-slice baselines take one transition per episode.
+   Resampling is done over episodes, never over time rows.
+
+10. **Optional research extra.** Tigramite (GPL-3.0-or-later), causal-learn, scikit-learn and dcor
+    are a `discovery` extra and are not needed by the API runtime. See `THIRD_PARTY_NOTICES.md`.
 
 ## Extension points for later phases
 
-* `causaltwin/discovery/` — consume observed telemetry, emit a graph; score against `graph.py`.
 * `causaltwin/estimation/` — effect estimation from observational data, compared against the paired
   simulator effects from `interventions.py` (which serve as ground truth).
 * `causaltwin/optimization/` — search over `ACTIONABLE_VARIABLES` using `compare_interventions` as the

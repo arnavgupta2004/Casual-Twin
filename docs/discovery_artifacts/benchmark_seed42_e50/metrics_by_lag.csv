@@ -1,0 +1,2 @@
+lag,n_true,n_predicted,tp,fp,fn,precision,recall,f1,directed_errors,autoregressive_true,autoregressive_found,cross_true,cross_found,fp_autoregressive,fp_cross
+1,11,52,10,42,1,0.19230769230769232,0.9090909090909091,0.31746031746031744,43,9,9,2,1,5,37

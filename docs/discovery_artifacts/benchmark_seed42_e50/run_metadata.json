@@ -1,0 +1,3994 @@
+{
+  "started_at": "2026-12-04T14:56:58+00:00",
+  "finished_at": "2026-12-05T02:27:00+00:00",
+  "total_wall_time_seconds": 36336.703786917,
+  "arguments": {
+    "experiments": [
+      "alpha_select",
+      "primary",
+      "scenario",
+      "stability",
+      "sample_size",
+      "noise",
+      "window",
+      "alpha",
+      "difference",
+      "latent",
+      "gpdc",
+      "static"
+    ],
+    "episodes_per_scenario": 50,
+    "seed": 42,
+    "dev_seed": 1001,
+    "dev_episodes_per_scenario": 10,
+    "alpha_candidates": [
+      0.001,
+      0.005,
+      0.01,
+      0.05
+    ],
+    "pc_alpha": null,
+    "fdr_method": "fdr_bh",
+    "sample_sizes": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "sample_size_replicates": 2,
+    "noise_factors": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "stability_resamples": 20,
+    "stability_fraction": 0.5,
+    "gpdc_episodes_per_scenario": 1,
+    "gpdc_window": [
+      300,
+      500
+    ],
+    "gpdc_scenarios": [
+      "NORMAL_OPERATION",
+      "COOLING_BLOCKAGE",
+      "PUMP_DEGRADATION",
+      "BEARING_WEAR",
+      "OVERLOAD_CONDITION"
+    ],
+    "gpdc_replicates": 2,
+    "gpdc_max_samples": 2500,
+    "static_episodes": [
+      50,
+      200
+    ],
+    "transition_step": 360,
+    "static_alpha": 0.01,
+    "workers": 8,
+    "out_dir": "data/generated/discovery/benchmark_seed42_e50"
+  },
+  "primary_algorithm": "PCMCI+ (tigramite.pcmci.PCMCI.run_pcmciplus)",
+  "conditional_independence_test": "ParCorr (analytic t-test); GPDC in the gpdc experiment",
+  "pc_alpha": {
+    "selected_pc_alpha": 0.005,
+    "candidates": [
+      0.001,
+      0.005,
+      0.01,
+      0.05
+    ],
+    "criterion": "Tigramite PCMCI+ model selection (ParCorr: AIC of one DAG in the returned class)",
+    "dev_episodes": 50,
+    "dev_samples": 36000,
+    "dev_provenance": {
+      "source": "generate_telemetry",
+      "seed": 1001,
+      "episodes_per_scenario": 10,
+      "purpose": "pc_alpha selection (development data)",
+      "scaling": "pooled_zscore"
+    },
+    "runtime_seconds": 262.508137249999
+  },
+  "fdr_method": "fdr_bh",
+  "lag_configuration": {
+    "tau_min": 0,
+    "tau_max": 1
+  },
+  "variables": [
+    "ambient_temperature",
+    "operating_load",
+    "coolant_command",
+    "pump_efficiency",
+    "blockage_index",
+    "bearing_wear",
+    "inlet_temperature",
+    "motor_current",
+    "heat_generation",
+    "effective_coolant_flow",
+    "coolant_pressure",
+    "outlet_temperature",
+    "vibration",
+    "bearing_temperature"
+  ],
+  "excluded_columns": [
+    "failure_risk",
+    "failure_event",
+    "episode_id",
+    "scenario",
+    "timestep",
+    "time_minutes"
+  ],
+  "preprocessing": {
+    "scaling": "pooled_zscore",
+    "transform": "levels",
+    "expected_steps": 720,
+    "window": null
+  },
+  "seeds": {
+    "evaluation": 42,
+    "development": 1001,
+    "sample_size": "5000 + 100 * n + replicate",
+    "gpdc": "42 + replicate"
+  },
+  "time_steps_per_episode": 720,
+  "input_data_provenance": "simulated with causaltwin.evaluation.sensitivity.generate_telemetry (Phase 1 DigitalTwin, observed view unless stated)",
+  "environment": {
+    "python": "3.12.11",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "tigramite": "5.2.10.1",
+      "causal-learn": "0.1.4.8",
+      "scikit-learn": "1.9.1",
+      "dcor": "0.7",
+      "numba": "0.68.1"
+    }
+  },
+  "cells": [
+    {
+      "experiment": "primary",
+      "label": "pooled",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": true,
+      "status": "ok",
+      "wall_time_s": 8114.085,
+      "peak_rss_mb": 703.3
+    },
+    {
+      "experiment": "scenario",
+      "label": "NORMAL_OPERATION",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 893.891,
+      "peak_rss_mb": 318.0
+    },
+    {
+      "experiment": "scenario",
+      "label": "COOLING_BLOCKAGE",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 129.167,
+      "peak_rss_mb": 248.1
+    },
+    {
+      "experiment": "scenario",
+      "label": "PUMP_DEGRADATION",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 297.536,
+      "peak_rss_mb": 262.8
+    },
+    {
+      "experiment": "scenario",
+      "label": "BEARING_WEAR",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 265.705,
+      "peak_rss_mb": 285.1
+    },
+    {
+      "experiment": "scenario",
+      "label": "OVERLOAD_CONDITION",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1181.178,
+      "peak_rss_mb": 316.5
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n10_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 10,
+      "seed": 6000,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 118.891,
+      "peak_rss_mb": 243.5
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n10_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 10,
+      "seed": 6001,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 215.841,
+      "peak_rss_mb": 261.8
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n25_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 25,
+      "seed": 7500,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2149.064,
+      "peak_rss_mb": 440.5
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n25_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 25,
+      "seed": 7501,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1629.835,
+      "peak_rss_mb": 431.6
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n50_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 10000,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 4948.126,
+      "peak_rss_mb": 577.0
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n50_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 10001,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5352.099,
+      "peak_rss_mb": 649.8
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n100_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 100,
+      "seed": 15000,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 31162.921,
+      "peak_rss_mb": 1791.5
+    },
+    {
+      "experiment": "sample_size",
+      "label": "n100_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 100,
+      "seed": 15001,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 31680.596,
+      "peak_rss_mb": 1705.9
+    },
+    {
+      "experiment": "noise",
+      "label": "x1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 7568.641,
+      "peak_rss_mb": 785.2
+    },
+    {
+      "experiment": "noise",
+      "label": "x2",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 2.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 19969.124,
+      "peak_rss_mb": 871.0
+    },
+    {
+      "experiment": "noise",
+      "label": "x4",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 4.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 31118.576,
+      "peak_rss_mb": 1147.1
+    },
+    {
+      "experiment": "window",
+      "label": "early",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          0,
+          240
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5490.067,
+      "peak_rss_mb": 416.3
+    },
+    {
+      "experiment": "window",
+      "label": "middle",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          240,
+          480
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1014.457,
+      "peak_rss_mb": 393.6
+    },
+    {
+      "experiment": "window",
+      "label": "late",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          480,
+          720
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1891.02,
+      "peak_rss_mb": 389.1
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.001_fdr_bh",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.001,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3456.761,
+      "peak_rss_mb": 946.4
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.001_none",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.001,
+        "fdr_method": "none",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3342.275,
+      "peak_rss_mb": 798.8
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.005_fdr_bh",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5467.9,
+      "peak_rss_mb": 817.8
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.005_none",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "none",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5472.825,
+      "peak_rss_mb": 879.1
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.01_fdr_bh",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 6177.598,
+      "peak_rss_mb": 929.2
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.01_none",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "none",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 6188.438,
+      "peak_rss_mb": 769.9
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.05_fdr_bh",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.05,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 15082.978,
+      "peak_rss_mb": 1109.7
+    },
+    {
+      "experiment": "alpha",
+      "label": "alpha0.05_none",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.05,
+        "fdr_method": "none",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 14598.904,
+      "peak_rss_mb": 1005.1
+    },
+    {
+      "experiment": "difference",
+      "label": "first_difference",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "first_difference",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3640.159,
+      "peak_rss_mb": 667.9
+    },
+    {
+      "experiment": "latent_ablation",
+      "label": "ORACLE_NO_MEASUREMENT_NOISE",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "latent",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5393.715,
+      "peak_rss_mb": 664.6
+    },
+    {
+      "experiment": "gpdc",
+      "label": "gpdc_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 1,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "gpdc",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          300,
+          500
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1384.632,
+      "peak_rss_mb": 352.5
+    },
+    {
+      "experiment": "gpdc",
+      "label": "parcorr_matched_rep0",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 1,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          300,
+          500
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.668,
+      "peak_rss_mb": 138.6
+    },
+    {
+      "experiment": "gpdc",
+      "label": "gpdc_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 1,
+      "seed": 43,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "gpdc",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          300,
+          500
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1428.476,
+      "peak_rss_mb": 353.8
+    },
+    {
+      "experiment": "gpdc",
+      "label": "parcorr_matched_rep1",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 1,
+      "seed": 43,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": [
+          300,
+          500
+        ]
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.597,
+      "peak_rss_mb": 139.2
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_NORMAL_OPERATION_n50",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.945,
+      "peak_rss_mb": 247.0
+    },
+    {
+      "experiment": "static",
+      "label": "pc_NORMAL_OPERATION_n50",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.78,
+      "peak_rss_mb": 240.5
+    },
+    {
+      "experiment": "static",
+      "label": "ges_NORMAL_OPERATION_n50",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5.437,
+      "peak_rss_mb": 195.1
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_COOLING_BLOCKAGE_n50",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.728,
+      "peak_rss_mb": 244.5
+    },
+    {
+      "experiment": "static",
+      "label": "pc_COOLING_BLOCKAGE_n50",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.715,
+      "peak_rss_mb": 245.9
+    },
+    {
+      "experiment": "static",
+      "label": "ges_COOLING_BLOCKAGE_n50",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 4.319,
+      "peak_rss_mb": 196.0
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_PUMP_DEGRADATION_n50",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.764,
+      "peak_rss_mb": 243.9
+    },
+    {
+      "experiment": "static",
+      "label": "pc_PUMP_DEGRADATION_n50",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.772,
+      "peak_rss_mb": 239.8
+    },
+    {
+      "experiment": "static",
+      "label": "ges_PUMP_DEGRADATION_n50",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 4.136,
+      "peak_rss_mb": 193.8
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_BEARING_WEAR_n50",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.827,
+      "peak_rss_mb": 244.3
+    },
+    {
+      "experiment": "static",
+      "label": "pc_BEARING_WEAR_n50",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.861,
+      "peak_rss_mb": 241.4
+    },
+    {
+      "experiment": "static",
+      "label": "ges_BEARING_WEAR_n50",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.76,
+      "peak_rss_mb": 192.6
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_OVERLOAD_CONDITION_n50",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.863,
+      "peak_rss_mb": 245.1
+    },
+    {
+      "experiment": "static",
+      "label": "pc_OVERLOAD_CONDITION_n50",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1.852,
+      "peak_rss_mb": 243.2
+    },
+    {
+      "experiment": "static",
+      "label": "ges_OVERLOAD_CONDITION_n50",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 4.412,
+      "peak_rss_mb": 193.4
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_POOLED_n50",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3.518,
+      "peak_rss_mb": 318.9
+    },
+    {
+      "experiment": "static",
+      "label": "pc_POOLED_n50",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3.0,
+      "peak_rss_mb": 323.9
+    },
+    {
+      "experiment": "static",
+      "label": "ges_POOLED_n50",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 11.973,
+      "peak_rss_mb": 265.1
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_NORMAL_OPERATION_n200",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.528,
+      "peak_rss_mb": 380.3
+    },
+    {
+      "experiment": "static",
+      "label": "pc_NORMAL_OPERATION_n200",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.183,
+      "peak_rss_mb": 394.1
+    },
+    {
+      "experiment": "static",
+      "label": "ges_NORMAL_OPERATION_n200",
+      "scenarios": [
+        "NORMAL_OPERATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 5.492,
+      "peak_rss_mb": 346.3
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_COOLING_BLOCKAGE_n200",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.232,
+      "peak_rss_mb": 400.5
+    },
+    {
+      "experiment": "static",
+      "label": "pc_COOLING_BLOCKAGE_n200",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.296,
+      "peak_rss_mb": 393.3
+    },
+    {
+      "experiment": "static",
+      "label": "ges_COOLING_BLOCKAGE_n200",
+      "scenarios": [
+        "COOLING_BLOCKAGE"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 8.584,
+      "peak_rss_mb": 343.2
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_PUMP_DEGRADATION_n200",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.149,
+      "peak_rss_mb": 379.4
+    },
+    {
+      "experiment": "static",
+      "label": "pc_PUMP_DEGRADATION_n200",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.143,
+      "peak_rss_mb": 390.0
+    },
+    {
+      "experiment": "static",
+      "label": "ges_PUMP_DEGRADATION_n200",
+      "scenarios": [
+        "PUMP_DEGRADATION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 8.722,
+      "peak_rss_mb": 331.1
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_BEARING_WEAR_n200",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.111,
+      "peak_rss_mb": 396.7
+    },
+    {
+      "experiment": "static",
+      "label": "pc_BEARING_WEAR_n200",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.12,
+      "peak_rss_mb": 382.3
+    },
+    {
+      "experiment": "static",
+      "label": "ges_BEARING_WEAR_n200",
+      "scenarios": [
+        "BEARING_WEAR"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 3.389,
+      "peak_rss_mb": 332.1
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_OVERLOAD_CONDITION_n200",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.151,
+      "peak_rss_mb": 382.3
+    },
+    {
+      "experiment": "static",
+      "label": "pc_OVERLOAD_CONDITION_n200",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 2.007,
+      "peak_rss_mb": 382.9
+    },
+    {
+      "experiment": "static",
+      "label": "ges_OVERLOAD_CONDITION_n200",
+      "scenarios": [
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 6.44,
+      "peak_rss_mb": 333.6
+    },
+    {
+      "experiment": "static",
+      "label": "pc_tiers_POOLED_n200",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": true
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 6.655,
+      "peak_rss_mb": 624.9
+    },
+    {
+      "experiment": "static",
+      "label": "pc_POOLED_n200",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "pc",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "pc",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 6.612,
+      "peak_rss_mb": 605.6
+    },
+    {
+      "experiment": "static",
+      "label": "ges_POOLED_n200",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 200,
+      "seed": 42,
+      "method": "ges",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.01,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": {
+        "method": "ges",
+        "transition_step": 360,
+        "alpha": 0.01,
+        "temporal_tiers": false
+      },
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": null,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 94.968,
+      "peak_rss_mb": 624.1
+    },
+    {
+      "experiment": "stability",
+      "label": "resample00",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1272.962,
+      "peak_rss_mb": 477.9
+    },
+    {
+      "experiment": "stability",
+      "label": "resample01",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 977.078,
+      "peak_rss_mb": 497.4
+    },
+    {
+      "experiment": "stability",
+      "label": "resample02",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1226.737,
+      "peak_rss_mb": 456.0
+    },
+    {
+      "experiment": "stability",
+      "label": "resample03",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 990.236,
+      "peak_rss_mb": 502.1
+    },
+    {
+      "experiment": "stability",
+      "label": "resample04",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1199.632,
+      "peak_rss_mb": 500.2
+    },
+    {
+      "experiment": "stability",
+      "label": "resample05",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 795.878,
+      "peak_rss_mb": 399.5
+    },
+    {
+      "experiment": "stability",
+      "label": "resample06",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 932.236,
+      "peak_rss_mb": 416.7
+    },
+    {
+      "experiment": "stability",
+      "label": "resample07",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1210.45,
+      "peak_rss_mb": 453.5
+    },
+    {
+      "experiment": "stability",
+      "label": "resample08",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1156.561,
+      "peak_rss_mb": 502.9
+    },
+    {
+      "experiment": "stability",
+      "label": "resample09",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 991.676,
+      "peak_rss_mb": 465.9
+    },
+    {
+      "experiment": "stability",
+      "label": "resample10",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 999.743,
+      "peak_rss_mb": 403.8
+    },
+    {
+      "experiment": "stability",
+      "label": "resample11",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1128.383,
+      "peak_rss_mb": 495.5
+    },
+    {
+      "experiment": "stability",
+      "label": "resample12",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 677.403,
+      "peak_rss_mb": 456.9
+    },
+    {
+      "experiment": "stability",
+      "label": "resample13",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 918.074,
+      "peak_rss_mb": 536.7
+    },
+    {
+      "experiment": "stability",
+      "label": "resample14",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1019.146,
+      "peak_rss_mb": 497.8
+    },
+    {
+      "experiment": "stability",
+      "label": "resample15",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1139.195,
+      "peak_rss_mb": 415.8
+    },
+    {
+      "experiment": "stability",
+      "label": "resample16",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 760.495,
+      "peak_rss_mb": 355.4
+    },
+    {
+      "experiment": "stability",
+      "label": "resample17",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1045.438,
+      "peak_rss_mb": 436.4
+    },
+    {
+      "experiment": "stability",
+      "label": "resample18",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 1198.141,
+      "peak_rss_mb": 505.3
+    },
+    {
+      "experiment": "stability",
+      "label": "resample19",
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "episodes_per_scenario": 50,
+      "seed": 42,
+      "method": "pcmci-plus",
+      "pcmci": {
+        "test": "parcorr",
+        "tau_min": 0,
+        "tau_max": 1,
+        "pc_alpha": 0.005,
+        "fdr_method": "fdr_bh",
+        "fdr_alpha": null,
+        "contemp_collider_rule": "majority",
+        "conflict_resolution": true,
+        "max_conds_dim": null,
+        "seed": 42,
+        "gpdc_max_samples": 2500
+      },
+      "preprocessing": {
+        "scaling": "pooled_zscore",
+        "transform": "levels",
+        "expected_steps": 720,
+        "window": null
+      },
+      "static": null,
+      "noise_factor": 1.0,
+      "view": "observed",
+      "episode_indices": 125,
+      "n_steps": 720,
+      "keep_details": false,
+      "status": "ok",
+      "wall_time_s": 897.768,
+      "peak_rss_mb": 504.0
+    }
+  ],
+  "failed_cells": []
+}

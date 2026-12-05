@@ -1,0 +1,7 @@
+# Phase 2 causal-discovery dependencies (research extra; not needed by the API runtime).
+# Install on top of requirements.txt:  pip install -r backend/requirements-discovery.txt
+# Licenses: see THIRD_PARTY_NOTICES.md. tigramite is GPL-3.0-or-later.
+tigramite==5.2.10.1
+causal-learn==0.1.4.8
+scikit-learn==1.9.1
+dcor==0.7

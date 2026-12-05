@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "causaltwin"
 version = "0.1.0"
-description = "CausalTwin: industrial causal digital twin (Phase 1: simulator and ground-truth data engine)"
+description = "CausalTwin: industrial causal digital twin (simulator, ground truth, causal discovery benchmark)"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
@@ -19,6 +19,13 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "httpx>=0.27"]
+# Phase 2 research extra. tigramite is GPL-3.0-or-later: see THIRD_PARTY_NOTICES.md.
+discovery = [
+    "tigramite==5.2.10.1",
+    "causal-learn==0.1.4.8",
+    "scikit-learn>=1.4",
+    "dcor>=0.6",
+]
 
 [tool.setuptools.packages.find]
 include = ["causaltwin*", "app*"]

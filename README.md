@@ -7,8 +7,10 @@ CausalTwin goes beyond failure prediction: it is built to discover causal struct
 apart from interventional causality, simulate what-if interventions and recommend the ones that
 actually reduce failure risk.
 
-**This repository currently contains Phase 1:** the ground-truth engine that the rest of the product
-will be evaluated against.
+**This repository currently contains Phase 1 and Phase 2.** Phase 1 is the ground-truth engine
+that the rest of the product is evaluated against. Phase 2 is a causal-discovery engine that learns a
+graph from *observed* telemetry only, plus a benchmark that scores it against the Phase 1 ground truth
+(see [Phase 2](#phase-2-causal-discovery)).
 
 * A **structural causal model (SCM)** of a compressor with its cooling loop: 16 variables, explicit
   nonlinear structural equations, lagged thermal/mechanical dynamics and a feedback controller.
@@ -203,16 +205,79 @@ that intervention-based decision support exists to catch.
 
 ---
 
+## Phase 2: causal discovery
+
+Discovery (`backend/causaltwin/discovery/`) sees only the observed telemetry table: 14 variables,
+grouped by episode. It never imports the simulator or reads the ground-truth file; tests enforce this
+statically and at runtime. Scoring is done afterwards by `backend/causaltwin/evaluation/`.
+
+* **Primary method:** PCMCI+ (Tigramite) with the ParCorr test, `tau_max = 1`, episodes passed as
+  separate datasets (no lag pair crosses an episode boundary), Benjamini–Hochberg FDR over unique
+  link hypotheses, `pc_alpha` chosen on a separate development seed without ground truth.
+* **Nonlinear check:** PCMCI+ with GPDC on small windows, against ParCorr on the same data.
+* **Baselines:** PC (Fisher-z, with and without temporal tiers) and GES (BIC) on a two-slice
+  `(t-1, t)` sample, one transition per episode.
+* **Experiments:** per-scenario vs pooled, sample size, measurement-noise ×1/×2/×4, early/middle/late
+  windows, alpha/FDR, first differencing, a clearly labelled latent-state ORACLE ablation, and
+  episode-subsample edge stability.
+
+Install the optional extra (Tigramite is GPL-3.0; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
+
+```bash
+pip install -e "backend[discovery]"
+```
+
+Run one discovery experiment (outputs in `data/generated/discovery/`, git-ignored):
+
+```bash
+python scripts/run_discovery.py --method pcmci-plus --test parcorr --episodes-per-scenario 50 --seed 42 --tau-max 1
+```
+
+Run the full benchmark (several hours on a laptop; `--workers` sets the process count):
+
+```bash
+python scripts/benchmark_discovery.py --episodes-per-scenario 50 --seed 42
+```
+
+### Headline results (seed 42, 50 episodes/scenario, all 90 benchmark cells completed)
+
+| PCMCI+ ParCorr, pooled, 180,000 points | TP | FP | FN | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| Contemporaneous skeleton (19 true) | 17 | 14 | 2 | 0.55 | 0.89 |
+| Lag 1 (11 true) | 10 | 42 | 1 | 0.19 | 0.91 |
+
+* **SHD is 71.**
+* **Contemporaneous orientation:** 5 correct, 3 reversed and 9 unresolved, mostly `x-x`
+  conflicts in the near-deterministic thermal block.
+* **Recall is high, precision is poor.** The false positives are *systematic*:
+  * they grow with more data: SHD is 39–46 at 10 episodes/scenario and 80–84 at 100;
+  * they grow with more sensor noise: SHD 71, 86 and 100 at ×1, ×2 and ×4;
+  * 31 of the 57 edges that are stable across episode subsamples are false;
+  * removing measurement noise (a labelled ORACLE ablation) halves the lag-1 false positives.
+* **Two-slice PC with temporal tiers** is precise (0.68–0.91) but recovers only 24–41% of the
+  49-edge two-slice graph.
+* **GES** is denser and less precise.
+* **GPDC** helps slightly on small subsets, but is about 1,500× slower.
+
+Method and assumptions: [`docs/discovery_methodology.md`](docs/discovery_methodology.md).
+Full results with edge counts: [`docs/discovery_results.md`](docs/discovery_results.md). Raw
+benchmark outputs: [`docs/discovery_artifacts/benchmark_seed42_e50/`](docs/discovery_artifacts/benchmark_seed42_e50/).
+
+---
+
 ## Repository layout
 
 ```
 backend/causaltwin/   scientific engine (simulator/, data/, utils/)  — no web dependencies
+backend/causaltwin/discovery/   Phase 2 discovery (observed telemetry only)
+backend/causaltwin/evaluation/  Phase 2 scoring against the ground truth, benchmark runner
 backend/app/          FastAPI service (thin adapter)
 backend/tests/        pytest suite
-scripts/              generate_dataset.py, validate_simulator.py
+scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py
 data/samples/         committed demo telemetry (observed + latent + contexts + metadata)
 data/metadata/        ground_truth_dag.json (evaluation only)
-data/generated/       large generated datasets and validation outputs (git-ignored)
+data/generated/       large generated datasets, validation and discovery outputs (git-ignored)
+docs/discovery_artifacts/  committed compact Phase 2 benchmark outputs
 docs/                 model_specification.md, data_dictionary.md, architecture.md, validation_report.md
 ```
 
@@ -243,9 +308,8 @@ Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no sec
 
 ## Roadmap
 
-* **Phase 2:** causal discovery on observed telemetry (e.g. PCMCI-style time-series discovery and
-  constraint/score-based baselines), scored against the ground-truth DAG with SHD, precision and
-  recall, separately for contemporaneous and lagged edges, across scenario pooling and sample sizes.
+* **Phase 2 (done):** causal discovery on observed telemetry with PCMCI+ (ParCorr, GPDC) and PC/GES
+  baselines, benchmarked against the ground truth; see the Phase 2 section.
 * **Phase 3:** effect estimation from observational data, compared with simulator ground truth;
   uncertainty quantification.
 * **Phase 4:** intervention optimisation over actionable variables, evidence reporting, and a frontend.

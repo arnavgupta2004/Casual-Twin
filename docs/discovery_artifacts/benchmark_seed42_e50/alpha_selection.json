@@ -1,0 +1,20 @@
+{
+  "selected_pc_alpha": 0.005,
+  "candidates": [
+    0.001,
+    0.005,
+    0.01,
+    0.05
+  ],
+  "criterion": "Tigramite PCMCI+ model selection (ParCorr: AIC of one DAG in the returned class)",
+  "dev_episodes": 50,
+  "dev_samples": 36000,
+  "dev_provenance": {
+    "source": "generate_telemetry",
+    "seed": 1001,
+    "episodes_per_scenario": 10,
+    "purpose": "pc_alpha selection (development data)",
+    "scaling": "pooled_zscore"
+  },
+  "runtime_seconds": 262.508137249999
+}

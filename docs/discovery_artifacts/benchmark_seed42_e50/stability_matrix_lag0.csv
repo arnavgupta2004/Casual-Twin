@@ -1,0 +1,15 @@
+,ambient_temperature,operating_load,coolant_command,pump_efficiency,blockage_index,bearing_wear,inlet_temperature,motor_current,heat_generation,effective_coolant_flow,coolant_pressure,outlet_temperature,vibration,bearing_temperature
+ambient_temperature,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+operating_load,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0
+coolant_command,0.0,0.0,0.0,0.05,0.05,0.0,0.8,0.0,0.0,1.0,1.0,0.0,0.0,0.0
+pump_efficiency,0.0,0.0,0.05,0.0,1.0,0.0,0.0,0.0,0.5,1.0,1.0,0.0,0.0,0.0
+blockage_index,0.0,0.0,0.05,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0
+bearing_wear,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.05,1.0
+inlet_temperature,1.0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.0,0.9,0.05,0.0
+motor_current,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.5,0.0,1.0
+heat_generation,0.0,1.0,0.0,0.5,0.0,0.0,0.0,1.0,0.0,0.75,0.0,1.0,1.0,0.0
+effective_coolant_flow,0.0,0.0,1.0,1.0,1.0,0.0,0.15,0.0,0.75,0.0,1.0,1.0,0.0,0.0
+coolant_pressure,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.05,0.0,0.0
+outlet_temperature,0.0,1.0,0.0,0.0,0.0,0.0,0.9,0.5,1.0,1.0,0.05,0.0,0.35,1.0
+vibration,0.0,1.0,0.0,0.0,0.0,0.05,0.05,0.0,1.0,0.0,0.0,0.35,0.0,1.0
+bearing_temperature,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0
