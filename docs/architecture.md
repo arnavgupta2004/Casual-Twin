@@ -97,6 +97,7 @@ docs/                               specification, data dictionary, validation r
 
 * `causaltwin/estimation/` — effect estimation from observational data, compared against the paired
   simulator effects from `interventions.py` (which serve as ground truth).
-* `causaltwin/optimization/` — search over `ACTIONABLE_VARIABLES` using `compare_interventions` as the
-  oracle in the twin, or a learned model for real data.
+* `causaltwin/optimization/` (Phase 4, implemented) — decides among the seven Phase 3 action templates
+  and no intervention from a validated evidence package (see `docs/optimization_methodology.md`).
+  A continuous search over `ACTIONABLE_VARIABLES`, or a learned model for real data, remains future work.
 * Soft/shift interventions can be added in `do_operator.py` without touching the equations.

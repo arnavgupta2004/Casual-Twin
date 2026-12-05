@@ -10,6 +10,8 @@ from fastapi import APIRouter, Depends
 
 from app import __version__
 from app.core.config import Settings, get_settings
+from app.schemas.evidence import ActionStudyRequest, ActionStudyResponse
+from app.schemas.optimizer import ActionsResponse, RecommendRequest, RecommendResponse
 from app.schemas.simulator import (
     CompareRequest,
     CompareResponse,
@@ -20,12 +22,12 @@ from app.schemas.simulator import (
     InterveneResponse,
     ScenariosResponse,
 )
-from app.schemas.evidence import ActionStudyRequest, ActionStudyResponse
-from app.services import evidence_service, simulator_service
+from app.services import evidence_service, optimizer_service, simulator_service
 
 health_router = APIRouter(tags=["health"])
 simulator_router = APIRouter(prefix="/api/v1/simulator", tags=["simulator"])
 evidence_router = APIRouter(prefix="/api/v1/evidence", tags=["evidence"])
+optimizer_router = APIRouter(prefix="/api/v1/optimizer", tags=["optimizer"])
 
 
 @health_router.get("/health", response_model=HealthResponse, summary="Liveness check")
@@ -66,3 +68,15 @@ def compare(request: CompareRequest, settings: Settings = Depends(get_settings))
 def action_study(request: ActionStudyRequest, settings: Settings = Depends(get_settings)) -> ActionStudyResponse:
     """Run one synthetic action template from step 360 against its own paired baseline episodes."""
     return evidence_service.action_study(request, settings)
+
+
+@optimizer_router.get("/actions", response_model=ActionsResponse, summary="Candidate action templates")
+def optimizer_actions(settings: Settings = Depends(get_settings)) -> ActionsResponse:
+    """The finite action catalogue the optimizer chooses from, and whether an evidence package is loaded."""
+    return optimizer_service.list_actions(settings)
+
+
+@optimizer_router.post("/recommend", response_model=RecommendResponse, summary="Scenario-aware recommendation")
+def optimizer_recommend(request: RecommendRequest, settings: Settings = Depends(get_settings)) -> RecommendResponse:
+    """Decide among the action templates and no intervention from the saved evidence package."""
+    return optimizer_service.recommend_action(request, settings)

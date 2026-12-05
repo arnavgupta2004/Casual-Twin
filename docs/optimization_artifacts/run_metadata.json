@@ -1,0 +1,351 @@
+{
+  "run_id": "20261205T072859Z",
+  "started_at": "2026-12-05T07:28:59.563180+00:00",
+  "seeds": {
+    "screening": 9090,
+    "confirmation": 9191,
+    "bootstrap": 9292,
+    "chunk_seeds": {
+      "screening": 9090,
+      "confirmation": 9191,
+      "bootstrap": 9292,
+      "screening_chunks": {
+        "NORMAL_OPERATION": [
+          2746922105
+        ],
+        "COOLING_BLOCKAGE": [
+          2746922105
+        ],
+        "PUMP_DEGRADATION": [
+          2746922105
+        ],
+        "BEARING_WEAR": [
+          2746922105
+        ],
+        "OVERLOAD_CONDITION": [
+          2746922105
+        ]
+      },
+      "confirmation_chunks": {
+        "NORMAL_OPERATION": [
+          1507752784
+        ],
+        "COOLING_BLOCKAGE": [
+          1507752784
+        ],
+        "PUMP_DEGRADATION": [
+          1507752784
+        ],
+        "BEARING_WEAR": [
+          1507752784
+        ],
+        "OVERLOAD_CONDITION": [
+          1507752784
+        ]
+      }
+    }
+  },
+  "episodes": {
+    "screening": 100,
+    "confirmation": 400
+  },
+  "bootstrap_replicates": 2000,
+  "phase3_evidence": {
+    "directory": "docs/causal_evidence_artifacts",
+    "files_read": [
+      "action_effects.csv",
+      "action_effects_per_episode.csv",
+      "action_downstream_changes.csv",
+      "scenario_heterogeneity.csv",
+      "candidate_edge_audit.csv",
+      "per_scenario_edge_votes.csv",
+      "run_metadata.json",
+      "interventional_response_matrix_latent.csv.gz"
+    ],
+    "seeds": {
+      "calibration": 7001,
+      "pulse": 2026,
+      "actions": 3030,
+      "association_observational": 5050,
+      "association_sustained": 6060,
+      "bootstrap": 4040,
+      "coverage_reference_pulse": 3026
+    },
+    "episodes_per_scenario": {
+      "pulse": 50,
+      "actions": 30,
+      "calibration": 20,
+      "association_observational": 20,
+      "association_sustained": 30,
+      "coverage_reference": 400
+    },
+    "model_specification": {
+      "causaltwin_version": "0.1.0",
+      "simulation_parameters_sha256": "38d2c5e8b5bd9780"
+    },
+    "phase2_candidates": "docs/discovery_artifacts/benchmark_seed42_e50",
+    "scenario_votes_available": true
+  },
+  "optimization_configuration": {
+    "experiment": {
+      "screening_seed": 9090,
+      "screening_episodes": 100,
+      "confirmation_seed": 9191,
+      "confirmation_episodes": 400,
+      "bootstrap_seed": 9292,
+      "bootstrap_replicates": 2000,
+      "confidence": 0.95,
+      "onset": 360,
+      "evaluation_end": 720,
+      "scenarios": [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      "action_ids": [
+        "CLEAN_EXCHANGER",
+        "REPLACE_PUMP",
+        "REPLACE_BEARING",
+        "REDUCE_LOAD_065",
+        "REDUCE_LOAD_050",
+        "COOLANT_COMMAND_090",
+        "COOLANT_COMMAND_100"
+      ],
+      "run_confirmation": true,
+      "chunk_episodes": 400
+    },
+    "reliability_thresholds": {
+      "min_episodes": 30,
+      "heavy_tail_excess_kurtosis": 5.0,
+      "heavy_tail_abs_skewness": 2.0,
+      "zero_inflation_fraction": 0.05,
+      "max_t_bootstrap_disagreement_se": 0.5,
+      "wide_interval_width": 0.1,
+      "min_documented_coverage": 0.9,
+      "documented_coverage": {
+        "NORMAL_OPERATION": 0.946,
+        "COOLING_BLOCKAGE": 0.696,
+        "PUMP_DEGRADATION": 0.961,
+        "BEARING_WEAR": 0.886,
+        "OVERLOAD_CONDITION": 0.884
+      }
+    },
+    "decision_policy": {
+      "materiality_risk_reduction": 0.01,
+      "reduced_reliability_inflation": 2.0
+    },
+    "status_rules": {
+      "REJECTED_CONSTRAINT": "violates an operator-defined hard limit",
+      "INSUFFICIENT_EVIDENCE": "too few episodes, or reliability flags without the confirmation run",
+      "REJECTED_HARMFUL": "conservative upper bound of the risk reduction < 0 (confidently increases risk)",
+      "NO_BENEFIT_DETECTED": "point estimate of the risk reduction <= 0 (harm not established)",
+      "POSSIBLE_BENEFIT": "positive point estimate, but the decision lower bound is <= 0",
+      "NEGLIGIBLE_BENEFIT": "decision lower bound > 0 but point estimate below the materiality threshold",
+      "CONDITIONAL_RECOMMENDATION": "decision lower bound > 0 and material, but reliability is not HIGHER (or scenario uncertainty)",
+      "RECOMMENDED": "decision lower bound > 0, material, HIGHER reliability, all hard limits satisfied"
+    }
+  },
+  "model_references": [
+    {
+      "variable": "coolant_pressure",
+      "reference": 3.0,
+      "direction": "above",
+      "code": "MODEL_PRESSURE_REFERENCE_EXCEEDED",
+      "parameter": "risk_pressure_ref_bar"
+    },
+    {
+      "variable": "outlet_temperature",
+      "reference": 48.0,
+      "direction": "above",
+      "code": "MODEL_TEMPERATURE_REFERENCE_EXCEEDED",
+      "parameter": "risk_outlet_ref_c"
+    },
+    {
+      "variable": "bearing_temperature",
+      "reference": 80.0,
+      "direction": "above",
+      "code": "MODEL_TEMPERATURE_REFERENCE_EXCEEDED",
+      "parameter": "risk_bearing_ref_c"
+    },
+    {
+      "variable": "vibration",
+      "reference": 4.5,
+      "direction": "above",
+      "code": "MODEL_VIBRATION_REFERENCE_EXCEEDED",
+      "parameter": "risk_vibration_ref"
+    },
+    {
+      "variable": "motor_current",
+      "reference": 100.0,
+      "direction": "above",
+      "code": "MODEL_CURRENT_REFERENCE_EXCEEDED",
+      "parameter": "risk_current_ref_a"
+    },
+    {
+      "variable": "effective_coolant_flow",
+      "reference": 22.0,
+      "direction": "below",
+      "code": "MODEL_FLOW_REFERENCE_UNDERSHOT",
+      "parameter": "risk_flow_ref_lpm"
+    }
+  ],
+  "model_specification": {
+    "causaltwin_version": "0.1.0",
+    "simulation_parameters_sha256": "38d2c5e8b5bd9780"
+  },
+  "validity_statement": "Result is conditional on the CausalTwin synthetic structural causal model. It is not an engineering safety certification or a guarantee of real-world operational benefit.",
+  "search_scope": "The engine selects the best of the seven tested action templates (plus no intervention). It does not search a continuous action space, so the selected action is not claimed to be globally optimal.",
+  "finished_at": "2026-12-05T07:29:14.828846+00:00",
+  "arguments": {
+    "phase3_dir": "docs/causal_evidence_artifacts",
+    "out_dir": "data/generated/optimization",
+    "screen_episodes": 100,
+    "confirmation_episodes": 400,
+    "seed": 9090,
+    "confirmation_seed": 9191,
+    "bootstrap_seed": 9292,
+    "bootstrap_replicates": 2000,
+    "no_confirmation": false,
+    "scenarios": [
+      "NORMAL_OPERATION",
+      "COOLING_BLOCKAGE",
+      "PUMP_DEGRADATION",
+      "BEARING_WEAR",
+      "OVERLOAD_CONDITION"
+    ],
+    "min_episodes": 30,
+    "heavy_tail_kurtosis": 5.0,
+    "heavy_tail_skewness": 2.0,
+    "zero_inflation": 0.05,
+    "max_disagreement_se": 0.5,
+    "wide_interval": 0.1,
+    "min_documented_coverage": 0.9,
+    "materiality": 0.01,
+    "inflation": 2.0,
+    "robust_set": null,
+    "weights": [
+      "COOLING_BLOCKAGE=0.6,PUMP_DEGRADATION=0.4"
+    ],
+    "weights_source": "illustrative operator input",
+    "cost_profile": null,
+    "hard_limits": null,
+    "no_plots": false
+  },
+  "scenario_modes": {
+    "known": [
+      "NORMAL_OPERATION",
+      "COOLING_BLOCKAGE",
+      "PUMP_DEGRADATION",
+      "BEARING_WEAR",
+      "OVERLOAD_CONDITION"
+    ],
+    "robust_sets": [
+      [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ],
+      [
+        "NORMAL_OPERATION",
+        "COOLING_BLOCKAGE"
+      ],
+      [
+        "NORMAL_OPERATION",
+        "PUMP_DEGRADATION"
+      ],
+      [
+        "NORMAL_OPERATION",
+        "BEARING_WEAR"
+      ],
+      [
+        "NORMAL_OPERATION",
+        "OVERLOAD_CONDITION"
+      ],
+      [
+        "COOLING_BLOCKAGE",
+        "PUMP_DEGRADATION"
+      ],
+      [
+        "COOLING_BLOCKAGE",
+        "BEARING_WEAR"
+      ],
+      [
+        "COOLING_BLOCKAGE",
+        "OVERLOAD_CONDITION"
+      ],
+      [
+        "PUMP_DEGRADATION",
+        "BEARING_WEAR"
+      ],
+      [
+        "PUMP_DEGRADATION",
+        "OVERLOAD_CONDITION"
+      ],
+      [
+        "BEARING_WEAR",
+        "OVERLOAD_CONDITION"
+      ]
+    ],
+    "weighted": [
+      {
+        "probabilities": {
+          "COOLING_BLOCKAGE": 0.6,
+          "PUMP_DEGRADATION": 0.4
+        },
+        "source": "illustrative operator input"
+      }
+    ]
+  },
+  "cost_profile": null,
+  "hard_limits": [],
+  "runtime_seconds": {
+    "total": 15.3,
+    "screening_s": 4.96,
+    "confirmation_s": 8.8,
+    "total_s": 13.99,
+    "combinations_confirmed": 33
+  },
+  "peak_rss_mb": 578.9,
+  "environment": {
+    "python": "3.12.11",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "tigramite": "5.2.10.1",
+      "causal-learn": "0.1.4.8",
+      "scikit-learn": "1.9.1",
+      "dcor": "0.7",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "plots": [
+    "plot_scenario_rankings.png",
+    "plot_risk_reduction_uncertainty.png",
+    "plot_scenario_action_heatmap.png",
+    "plot_robust_min_benefit.png"
+  ],
+  "outputs": [
+    "action_effects_confirmatory.csv",
+    "action_effects_confirmatory_per_episode.csv",
+    "action_reliability_diagnostics.csv",
+    "action_rankings_by_scenario.csv",
+    "robust_action_rankings.csv",
+    "weighted_action_rankings.csv",
+    "action_feasibility.csv",
+    "model_alarm_warnings.csv",
+    "pareto_front.csv",
+    "recommendations.json",
+    "recommendation_traces.json",
+    "optimization_summary.json",
+    "run_metadata.json"
+  ]
+}

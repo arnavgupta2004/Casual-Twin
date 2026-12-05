@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -23,6 +26,14 @@ class Settings(BaseSettings):
     max_episodes: int = 200
     max_steps: int = 2880
     max_telemetry_rows: int = 20000
+
+    # Saved Phase 4 optimization package answering /api/v1/optimizer requests
+    # (relative paths are resolved against the repository root).
+    optimization_package_dir: str = "docs/optimization_artifacts"
+
+    def resolved_optimization_package_dir(self) -> Path:
+        path = Path(self.optimization_package_dir)
+        return path if path.is_absolute() else REPO_ROOT / path
 
 
 @lru_cache(maxsize=1)

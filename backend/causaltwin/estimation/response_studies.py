@@ -263,11 +263,15 @@ def run_action_study(scenario: str, action_id: str, cfg: ActionStudyConfig,
     for name in (*VARIABLE_INDEX,):
         if name == "failure_event":
             continue
-        b = comp.baseline.latent[name][window].mean(axis=0)
-        i = comp.intervened.latent[name][window].mean(axis=0)
+        bw = comp.baseline.latent[name][window]
+        iw = comp.intervened.latent[name][window]
+        b, i = bw.mean(axis=0), iw.mean(axis=0)
         down.append(pd.DataFrame({"scenario": scenario, "action_id": action.action_id, "variable": name,
                                   "unit": VARIABLE_INDEX[name].unit, "episode_id": comp.baseline.episode_ids,
                                   "baseline_window_mean": b, "intervened_window_mean": i,
-                                  "change": i - b}))
+                                  "change": i - b,
+                                  # window extremes per episode (used for operator-defined hard limits)
+                                  "baseline_window_max": bw.max(axis=0), "baseline_window_min": bw.min(axis=0),
+                                  "intervened_window_max": iw.max(axis=0), "intervened_window_min": iw.min(axis=0)}))
     return ActionStudyRun(scenario, action, per_episode, pd.concat(down, ignore_index=True),
                           time.perf_counter() - t0, worst)

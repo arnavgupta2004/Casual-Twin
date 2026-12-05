@@ -1,0 +1,80 @@
+{
+  "_comment": "Template only. Every value is null on purpose: CausalTwin has no real cost data. An operator fills in values, units and sources; the engine never invents them. Fields left null are excluded from utility and Pareto analysis. Utility weights are optional; without them only a Pareto analysis is possible. Remove this _comment key before use.",
+  "source": null,
+  "currency": null,
+  "production_unit": null,
+  "burden_unit": null,
+  "weights": null,
+  "entries": [
+    {
+      "action_id": "CLEAN_EXCHANGER",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "REPLACE_PUMP",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "REPLACE_BEARING",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "REDUCE_LOAD_065",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "REDUCE_LOAD_050",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "COOLANT_COMMAND_090",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    },
+    {
+      "action_id": "COOLANT_COMMAND_100",
+      "direct_cost": null,
+      "downtime_minutes": null,
+      "production_loss_units": null,
+      "operator_defined_burden": null,
+      "cost_source": null,
+      "assumptions": null,
+      "last_updated": null
+    }
+  ]
+}

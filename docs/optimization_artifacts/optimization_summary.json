@@ -1,0 +1,110 @@
+{
+  "decisions": {
+    "known:NORMAL_OPERATION": {
+      "decision": "NO_ACTION_SUPPORTED",
+      "selected_action": "NO_INTERVENTION",
+      "decision_lower_bound": null
+    },
+    "known:COOLING_BLOCKAGE": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "CLEAN_EXCHANGER",
+      "decision_lower_bound": 0.3851202216796981
+    },
+    "known:PUMP_DEGRADATION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REPLACE_PUMP",
+      "decision_lower_bound": 0.023052138159452024
+    },
+    "known:BEARING_WEAR": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REPLACE_BEARING",
+      "decision_lower_bound": 0.24061527152476814
+    },
+    "known:OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REDUCE_LOAD_065",
+      "decision_lower_bound": 0.3567005266571906
+    },
+    "robust:NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "CLEAN_EXCHANGER",
+      "decision_lower_bound": 9.275666238153289e-05
+    },
+    "robust:NORMAL_OPERATION;COOLING_BLOCKAGE": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "CLEAN_EXCHANGER",
+      "decision_lower_bound": 9.275666238153289e-05
+    },
+    "robust:NORMAL_OPERATION;PUMP_DEGRADATION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "COOLANT_COMMAND_090",
+      "decision_lower_bound": 0.0005447652412106713
+    },
+    "robust:NORMAL_OPERATION;BEARING_WEAR": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "COOLANT_COMMAND_090",
+      "decision_lower_bound": 0.0005447652412106713
+    },
+    "robust:NORMAL_OPERATION;OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REDUCE_LOAD_065",
+      "decision_lower_bound": 0.00014496248060822596
+    },
+    "robust:COOLING_BLOCKAGE;PUMP_DEGRADATION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "CLEAN_EXCHANGER",
+      "decision_lower_bound": 0.0025119275416897874
+    },
+    "robust:COOLING_BLOCKAGE;BEARING_WEAR": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REDUCE_LOAD_050",
+      "decision_lower_bound": 0.059688068163919056
+    },
+    "robust:COOLING_BLOCKAGE;OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REDUCE_LOAD_050",
+      "decision_lower_bound": 0.05977348229913716
+    },
+    "robust:PUMP_DEGRADATION;BEARING_WEAR": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "COOLANT_COMMAND_100",
+      "decision_lower_bound": 0.01867683061370859
+    },
+    "robust:PUMP_DEGRADATION;OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "COOLANT_COMMAND_090",
+      "decision_lower_bound": 0.007489384874859225
+    },
+    "robust:BEARING_WEAR;OVERLOAD_CONDITION": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "REDUCE_LOAD_050",
+      "decision_lower_bound": 0.059688068163919056
+    },
+    "weighted:COOLING_BLOCKAGE=0.6;PUMP_DEGRADATION=0.4": {
+      "decision": "CONDITIONAL_RECOMMENDATION",
+      "selected_action": "CLEAN_EXCHANGER",
+      "decision_lower_bound": 0.2320769040244948
+    }
+  },
+  "reliability_counts": {
+    "REDUCED_RELIABILITY": 33,
+    "HIGHER_RELIABILITY": 2
+  },
+  "combinations_confirmed": 33,
+  "combinations_total": 35,
+  "replication_vs_phase3": {
+    "same_sign": 33,
+    "final_mean_inside_phase3_envelope": 34,
+    "envelopes_overlap": 35,
+    "total": 35
+  },
+  "model_alarm_warnings": 5,
+  "cost_optimization_available": false,
+  "pareto_available": false,
+  "weighted_requests": 1,
+  "weighted_note": null,
+  "hard_limits_configured": 0,
+  "runtime_seconds": 15.3,
+  "peak_rss_mb": 578.9,
+  "validity_statement": "Result is conditional on the CausalTwin synthetic structural causal model. It is not an engineering safety certification or a guarantee of real-world operational benefit."
+}

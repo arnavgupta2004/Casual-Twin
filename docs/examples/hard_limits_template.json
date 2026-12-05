@@ -1,0 +1,11 @@
+[
+  {
+    "variable": "coolant_pressure",
+    "unit": "bar",
+    "maximum": null,
+    "minimum": null,
+    "statistic": "any_episode_peak",
+    "source": null,
+    "rationale": null
+  }
+]

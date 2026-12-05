@@ -7,7 +7,7 @@ CausalTwin goes beyond failure prediction: it is built to discover causal struct
 apart from interventional causality, simulate what-if interventions and recommend the ones that
 actually reduce failure risk.
 
-**This repository currently contains Phases 1–3.**
+**This repository currently contains Phases 1–4.**
 * **Phase 1** is the ground-truth engine that the rest of the product is evaluated against.
 * **Phase 2** is a causal-discovery engine that learns a graph from *observed* telemetry only, plus a
   benchmark that scores it against the Phase 1 ground truth
@@ -16,6 +16,11 @@ actually reduce failure risk.
   experiments, audits the Phase 2 candidate edges, contrasts correlation with intervention, and
   estimates how much each maintenance action reduces risk in each scenario
   (see [Phase 3](#phase-3-interventional-causal-evidence)).
+* **Phase 4** is a scenario-aware recommendation engine. For a known scenario, a set of plausible
+  scenarios (maximin) or operator-weighted scenarios, it chooses among the seven tested actions and
+  *no intervention*, or abstains. It uses independent confirmatory experiments, conservative
+  uncertainty bounds and a full evidence trace
+  (see [Phase 4](#phase-4-scenario-aware-intervention-recommendation)).
 
 * A **structural causal model (SCM)** of a compressor with its cooling loop: 16 variables, explicit
   nonlinear structural equations, lagged thermal/mechanical dynamics and a feedback controller.
@@ -25,7 +30,7 @@ actually reduce failure risk.
   evaluation only.
 * A real **do-operator**: interventions replace structural equations; baseline and intervened runs
   share every exogenous noise draw, so their difference is the intervention's effect on that exact episode.
-* A **FastAPI** service and **219 automated tests** that check scientific properties rather than
+* A **FastAPI** service and **301 automated tests** that check scientific properties rather than
   only checking that functions run.
 
 > All effects reported here are exact *for the synthetic twin*. They are not claims about any real
@@ -107,8 +112,11 @@ Interactive docs: <http://localhost:8000/docs> (Swagger) and <http://localhost:8
 | POST | `/api/v1/simulator/intervene` | paired baseline vs `do()` experiment |
 | POST | `/api/v1/simulator/compare` | rank candidate interventions on a shared baseline |
 | POST | `/api/v1/evidence/action-study` | Phase 3 paired action study (ARR with t and bootstrap CIs) |
+| GET | `/api/v1/optimizer/actions` | Phase 4 action catalogue and evidence-package status |
+| POST | `/api/v1/optimizer/recommend` | Phase 4 decision (known / robust / weighted) with evidence trace |
 
 ```bash
+curl -s -X POST localhost:8000/api/v1/optimizer/recommend -H 'content-type: application/json' -d '{"mode":"robust","scenarios":["COOLING_BLOCKAGE","PUMP_DEGRADATION"]}'
 curl -s -X POST localhost:8000/api/v1/simulator/intervene -H 'content-type: application/json' -d '{"scenario":"COOLING_BLOCKAGE","interventions":[{"variable":"blockage_index","value":0.03,"start_step":360}],"n_episodes":10}'
 ```
 
@@ -346,22 +354,93 @@ Method: [`docs/causal_effect_methodology.md`](docs/causal_effect_methodology.md)
 
 ---
 
+## Phase 4: scenario-aware intervention recommendation
+
+Phase 4 decides what to do from interventional evidence. It never decides from correlation, and it
+never invents costs, probabilities or limits.
+
+* **Fresh, independent evidence.** Screening uses 100 paired episodes per scenario × action (seed
+  9090). Flagged or sign-unresolved combinations are confirmed with 400 new episodes (seed 9191) and
+  decided on those alone; the two stages are never pooled. Phase 3 seeds are refused.
+* **Uncertainty that admits its limits.** Every estimate carries:
+  - a t interval, an episode-bootstrap interval and a conservative envelope of both;
+  - reliability flags: heavy tails, skew, zero inflation, t/bootstrap disagreement, wide intervals,
+    and the scenario's documented Phase 3 under-coverage;
+  - decision bounds widened 2× when reliability is reduced.
+* **Three objectives.**
+  - Known scenario: maximise the decision lower bound of the absolute risk reduction.
+  - Robust: maximin over a plausible set.
+  - Weighted: operator probabilities with a stated source, validated to sum to 1.
+  Harm in any plausible scenario is never averaged away.
+* **Explicit outcomes.** RECOMMENDED, CONDITIONAL_RECOMMENDATION, POSSIBLE_BENEFIT, REJECTED_HARMFUL,
+  REJECTED_CONSTRAINT, ABSTAIN, and NO_ACTION_SUPPORTED, which selects `NO_INTERVENTION`.
+* **Operator inputs only.**
+  - Hard limits, with unit, source and rationale, are enforced only when supplied.
+  - Model-alarm warnings are labelled as synthetic references, not safety limits.
+  - A cost profile enables utility and Pareto analysis; without one, no saving is claimed.
+* **Strict separation from evaluation.** The engine never imports the ground truth (checked by an
+  AST test). Validation re-runs everything with an independent 1,000-episode reference.
+
+```bash
+python scripts/run_optimizer.py --weights COOLING_BLOCKAGE=0.6,PUMP_DEGRADATION=0.4 \
+  --weights-source "illustrative operator input"            # ~15 s, outputs in data/generated/optimization/
+python scripts/validate_optimizer.py --reference-episodes 1000   # ~25 s, evaluation only
+```
+
+### Headline results
+
+* **The root-cause repair for each scenario is selected, as CONDITIONAL_RECOMMENDATION.**
+
+  | Scenario | Action | Risk reduction | Decision lower bound |
+  |---|---|---:|---:|
+  | Cooling blockage | CLEAN_EXCHANGER | 0.42 | 0.39 |
+  | Pump degradation | REPLACE_PUMP | 0.031 | 0.023 |
+  | Bearing wear | REPLACE_BEARING | 0.28 | 0.24 |
+  | Overload | REDUCE_LOAD_065 | 0.40 | 0.36 |
+
+  None is RECOMMENDED, because every material estimate has reduced reliability: three scenarios
+  have documented under-coverage, and pump degradation has heavy-tailed differences.
+* **Normal operation → NO_ACTION_SUPPORTED.** No action reaches the 0.01 materiality threshold.
+* **Opposite effects are never averaged away.** Forcing coolant to 90% or 100% helps in the pump
+  and bearing scenarios. It is confidently harmful in cooling blockage (−0.07 and −0.21), so it is
+  rejected in every robust or weighted request that includes blockage.
+* **Validation (independent reference, never fed back).**
+  - 16 of 16 selected actions are beneficial under the reference; maximum regret is 0.0007.
+  - 4 of 4 harmful rejections are confirmed.
+  - The decision bounds cover 100% of reference means.
+  - No action variable is a direct parent of `failure_risk`. Every recommendation works through
+    mediators, and none claims a direct edge.
+
+Method: [`docs/optimization_methodology.md`](docs/optimization_methodology.md). Results:
+[`docs/optimization_results.md`](docs/optimization_results.md). Compact outputs, traces and plots:
+[`docs/optimization_artifacts/`](docs/optimization_artifacts/). Templates with null values:
+[`docs/examples/`](docs/examples/).
+
+> Result is conditional on the CausalTwin synthetic structural causal model. It is not an
+> engineering safety certification or a guarantee of real-world operational benefit.
+
+---
+
 ## Repository layout
 
 ```
 backend/causaltwin/   scientific engine (simulator/, data/, utils/)  — no web dependencies
 backend/causaltwin/discovery/   Phase 2 discovery (observed telemetry only)
 backend/causaltwin/estimation/  Phase 3 interventional evidence (no ground-truth access)
-backend/causaltwin/evaluation/  scoring against the ground truth (Phases 2–3), benchmark runner
+backend/causaltwin/optimization/  Phase 4 recommendation engine (no ground-truth access)
+backend/causaltwin/evaluation/  scoring against the ground truth (Phases 2–4), benchmark runner
 backend/app/          FastAPI service (thin adapter)
 backend/tests/        pytest suite
 scripts/              generate_dataset.py, validate_simulator.py, run_discovery.py, benchmark_discovery.py,
-                      run_causal_evidence.py, run_cmiknn_pilot.py, regenerate_scenario_graphs.py
+                      run_causal_evidence.py, run_cmiknn_pilot.py, regenerate_scenario_graphs.py,
+                      run_optimizer.py, validate_optimizer.py
 data/samples/         committed demo telemetry (observed + latent + contexts + metadata)
 data/metadata/        ground_truth_dag.json (evaluation only)
 data/generated/       large generated datasets, validation and discovery outputs (git-ignored)
 docs/discovery_artifacts/  committed compact Phase 2 benchmark outputs
 docs/causal_evidence_artifacts/  committed compact Phase 3 outputs and plots
+docs/optimization_artifacts/  committed Phase 4 evidence package (served by the API), traces, plots
+docs/examples/        null-valued cost-profile and hard-limit templates (no invented values)
 docs/                 model_specification.md, data_dictionary.md, architecture.md, validation_report.md
 ```
 
@@ -396,4 +475,8 @@ Configuration is environment-driven (`CAUSALTWIN_*`, see `.env.example`); no sec
   baselines, benchmarked against the ground truth; see the Phase 2 section.
 * **Phase 3 (done):** interventional evidence: pulse response matrix, sustained action study,
   Phase 2 candidate audit, correlation vs intervention, interval calibration; see the Phase 3 section.
-* **Phase 4:** intervention optimisation over actionable variables, evidence reporting, and a frontend.
+* **Phase 4 (done):** scenario-aware recommendation over the seven action templates: confirmatory
+  experiments, reliability diagnostics, known / robust / weighted objectives, abstention, hard
+  limits, model-alarm warnings, operator cost and Pareto analysis, decision traces and API; see the
+  Phase 4 section.
+* **Next:** a frontend, scenario diagnosis from telemetry, and soft or continuous interventions.

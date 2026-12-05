@@ -1,0 +1,1974 @@
+{
+  "CLEAN_EXCHANGER": {
+    "intervention_variable": "blockage_index",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [],
+        "sign": null
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "BEARING_WEAR": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:blockage_index|coolant_command",
+        "tested_target": "coolant_command",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "TEMPORALLY_MISALIGNED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:blockage_index|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:blockage_index|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:blockage_index|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:blockage_index|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:blockage_index|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:blockage_index|blockage_index",
+        "tested_target": "blockage_index",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:blockage_index|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:blockage_index|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:blockage_index|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "pooled_pcmciplus;per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.0001146881631085822,
+        "ci95": [
+          5.431637353903961e-05,
+          0.0001750599526781248
+        ],
+        "bootstrap_ci95": [
+          6.17696874411949e-05,
+          0.0001768388289544467
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.3898339530168074,
+        "ci95": [
+          0.3194538142841322,
+          0.4602140917494826
+        ],
+        "bootstrap_ci95": [
+          0.3223329027417578,
+          0.45314755859404204
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.003440414324926235,
+        "ci95": [
+          0.0008659530170771379,
+          0.0060148756327753315
+        ],
+        "bootstrap_ci95": [
+          0.0014074302763289203,
+          0.00612111389258245
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.002300761627819682,
+        "ci95": [
+          0.0010857608073967084,
+          0.003515762448242655
+        ],
+        "bootstrap_ci95": [
+          0.0013067250929702896,
+          0.0035097570652158545
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.002243436736205817,
+        "ci95": [
+          0.00105513832119014,
+          0.0034317351512214937
+        ],
+        "bootstrap_ci95": [
+          0.0012181341157561153,
+          0.003430865548365709
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "REPLACE_PUMP": {
+    "intervention_variable": "pump_efficiency",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "-"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "-"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [],
+        "sign": null
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "BEARING_WEAR": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:bearing_wear|pump_efficiency",
+        "tested_target": "bearing_wear",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:blockage_index|pump_efficiency",
+        "tested_target": "blockage_index",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|pump_efficiency",
+        "tested_target": "coolant_command",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "TEMPORALLY_MISALIGNED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:coolant_pressure|pump_efficiency",
+        "tested_target": "coolant_pressure",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:effective_coolant_flow|pump_efficiency",
+        "tested_target": "effective_coolant_flow",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:heat_generation|pump_efficiency",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:outlet_temperature|pump_efficiency",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "SCENARIO_DEPENDENT",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:pump_efficiency|blockage_index",
+        "tested_target": "blockage_index",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:pump_efficiency|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:pump_efficiency|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L1:pump_efficiency|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:pump_efficiency|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 5.862759958023868e-05,
+        "ci95": [
+          1.4321266091786647e-05,
+          0.00010293393306869071
+        ],
+        "bootstrap_ci95": [
+          2.0222243066972268e-05,
+          0.00010187231346891161
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": -0.0004650133627396025,
+        "ci95": [
+          -0.001913758210288805,
+          0.0009837314848096
+        ],
+        "bootstrap_ci95": [
+          -0.0017612828581985525,
+          0.0009340456835855684
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.036178349265269354,
+        "ci95": [
+          0.01683045048976339,
+          0.055526248040775314
+        ],
+        "bootstrap_ci95": [
+          0.019844688181040446,
+          0.055898380735976146
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.0011528573825679497,
+        "ci95": [
+          0.0003740699908936268,
+          0.0019316447742422727
+        ],
+        "bootstrap_ci95": [
+          0.00040579680610885164,
+          0.0018355317399005328
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.001624768698875013,
+        "ci95": [
+          0.0003335444744057142,
+          0.0029159929233443117
+        ],
+        "bootstrap_ci95": [
+          0.0005262258305751748,
+          0.0028942546507354765
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "REPLACE_BEARING": {
+    "intervention_variable": "bearing_wear",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "heat_generation",
+        "motor_current",
+        "vibration"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "heat_generation",
+        "motor_current",
+        "vibration"
+      ],
+      "BEARING_WEAR": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:bearing_temperature|bearing_wear",
+        "tested_target": "bearing_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "SCENARIO_DEPENDENT",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:bearing_wear|motor_current",
+        "tested_target": "motor_current",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:bearing_wear|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "SCENARIO_DEPENDENT",
+        "scenarios_with_interventional_support": "BEARING_WEAR",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:bearing_wear|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:bearing_wear|vibration",
+        "tested_target": "vibration",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|bearing_temperature",
+        "tested_target": "bearing_temperature",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "SCENARIO_DEPENDENT",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 3,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|bearing_wear",
+        "tested_target": "bearing_wear",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|motor_current",
+        "tested_target": "motor_current",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|operating_load",
+        "tested_target": "operating_load",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:bearing_wear|vibration",
+        "tested_target": "vibration",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 4.383212684238025e-05,
+        "ci95": [
+          2.9448214167019453e-05,
+          5.821603951774105e-05
+        ],
+        "bootstrap_ci95": [
+          3.0854407230509954e-05,
+          5.766645832754659e-05
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.0014733394301775068,
+        "ci95": [
+          0.0007433577662831619,
+          0.0022033210940718517
+        ],
+        "bootstrap_ci95": [
+          0.0008836764927561327,
+          0.0022036994900204213
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.000634008061710168,
+        "ci95": [
+          0.00013788646565017146,
+          0.0011301296577701646
+        ],
+        "bootstrap_ci95": [
+          0.00020676834980834318,
+          0.0011307425702752252
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.2759310633408298,
+        "ci95": [
+          0.20118388445486152,
+          0.35067824222679805
+        ],
+        "bootstrap_ci95": [
+          0.20864730587203445,
+          0.3491377789782954
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.037314991939699345,
+        "ci95": [
+          0.028440254828487874,
+          0.046189729050910816
+        ],
+        "bootstrap_ci95": [
+          0.029377416855699705,
+          0.04586035289525443
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "REDUCE_LOAD_065": {
+    "intervention_variable": "operating_load",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          15,
+          30
+        ],
+        "sign": "+"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          15
+        ],
+        "sign": "-"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [
+          0
+        ],
+        "sign": "+"
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "BEARING_WEAR": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:heat_generation|operating_load",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:motor_current|operating_load",
+        "tested_target": "motor_current",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:operating_load|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:operating_load|vibration",
+        "tested_target": "vibration",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|bearing_wear",
+        "tested_target": "bearing_wear",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 3,
+        "phase2_provenance": "pooled_pcmciplus;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|coolant_command",
+        "tested_target": "coolant_command",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|motor_current",
+        "tested_target": "motor_current",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|operating_load",
+        "tested_target": "operating_load",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.00018770685354859915,
+        "ci95": [
+          7.994396653692996e-05,
+          0.0002954697405602683
+        ],
+        "bootstrap_ci95": [
+          9.75509609021851e-05,
+          0.00030104532470082054
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.009799498410179068,
+        "ci95": [
+          -0.013364069368869243,
+          0.03296306618922738
+        ],
+        "bootstrap_ci95": [
+          -0.011323380137736235,
+          0.031971150198319365
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.011944881005204,
+        "ci95": [
+          0.0014398275287769297,
+          0.02244993448163107
+        ],
+        "bootstrap_ci95": [
+          0.0034399659937373595,
+          0.023498817846306735
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.008796301494438215,
+        "ci95": [
+          -0.008428273052284982,
+          0.026020876041161413
+        ],
+        "bootstrap_ci95": [
+          -0.006688994666140101,
+          0.02629522096539071
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.4250502624071976,
+        "ci95": [
+          0.34801821449730674,
+          0.5020823103170885
+        ],
+        "bootstrap_ci95": [
+          0.35632936746614224,
+          0.4982932253207389
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "REDUCE_LOAD_050": {
+    "intervention_variable": "operating_load",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          15,
+          30
+        ],
+        "sign": "+"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          15
+        ],
+        "sign": "-"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [
+          0
+        ],
+        "sign": "+"
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          30,
+          60
+        ],
+        "sign": "+"
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "BEARING_WEAR": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_command",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "heat_generation",
+        "motor_current",
+        "outlet_temperature",
+        "vibration"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:heat_generation|operating_load",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:motor_current|operating_load",
+        "tested_target": "motor_current",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:operating_load|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:operating_load|vibration",
+        "tested_target": "vibration",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|bearing_wear",
+        "tested_target": "bearing_wear",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 3,
+        "phase2_provenance": "pooled_pcmciplus;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|coolant_command",
+        "tested_target": "coolant_command",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|motor_current",
+        "tested_target": "motor_current",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 4,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|operating_load",
+        "tested_target": "operating_load",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:operating_load|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": -0.0005045094909790023,
+        "ci95": [
+          -0.0006697304797354305,
+          -0.00033928850222257416
+        ],
+        "bootstrap_ci95": [
+          -0.0006703706200246025,
+          -0.000342867081696647
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.07694057637036288,
+        "ci95": [
+          0.05268604262555061,
+          0.10119511011517515
+        ],
+        "bootstrap_ci95": [
+          0.05446197305166016,
+          0.10085793881411843
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.009776449691826433,
+        "ci95": [
+          -0.004719962932515172,
+          0.024272862316168035
+        ],
+        "bootstrap_ci95": [
+          -0.002378146059410892,
+          0.02620415698816115
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.07052321515766205,
+        "ci95": [
+          0.0487023245716388,
+          0.0923441057436853
+        ],
+        "bootstrap_ci95": [
+          0.050779910701096366,
+          0.09031958313726479
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.42410935914865405,
+        "ci95": [
+          0.347022807769063,
+          0.5011959105282451
+        ],
+        "bootstrap_ci95": [
+          0.34958303794756024,
+          0.4946580208127731
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "COOLANT_COMMAND_090": {
+    "intervention_variable": "coolant_command",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15
+        ],
+        "sign": "-"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [
+          0,
+          1
+        ],
+        "sign": "-"
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2
+        ],
+        "sign": "-"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "sign": "-"
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "BEARING_WEAR": [
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:blockage_index|coolant_command",
+        "tested_target": "blockage_index",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:coolant_command|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|inlet_temperature",
+        "tested_target": "inlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:coolant_command|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L1:coolant_command|bearing_wear",
+        "tested_target": "bearing_wear",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|blockage_index",
+        "tested_target": "blockage_index",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|coolant_command",
+        "tested_target": "coolant_command",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.000649654383816458,
+        "ci95": [
+          0.0003877734886972794,
+          0.0009115352789356367
+        ],
+        "bootstrap_ci95": [
+          0.0004251859621870259,
+          0.0009067239341570829
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": -0.06616671786157362,
+        "ci95": [
+          -0.07778233207699257,
+          -0.05455110364615466
+        ],
+        "bootstrap_ci95": [
+          -0.07753990740224737,
+          -0.05502006682631713
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.01979517302561203,
+        "ci95": [
+          0.012109227500413738,
+          0.02748111855081032
+        ],
+        "bootstrap_ci95": [
+          0.012930189611028415,
+          0.02760853886636403
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.029390081875787743,
+        "ci95": [
+          0.024286222337157232,
+          0.03449394141441825
+        ],
+        "bootstrap_ci95": [
+          0.024505658701559265,
+          0.03422292130973362
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.008707982348678282,
+        "ci95": [
+          0.007133924948542721,
+          0.010282039748813844
+        ],
+        "bootstrap_ci95": [
+          0.007308123707492352,
+          0.010269412612957654
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  },
+  "COOLANT_COMMAND_100": {
+    "intervention_variable": "coolant_command",
+    "pulse_total_effect_on_failure_risk": {
+      "NORMAL_OPERATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5,
+          15
+        ],
+        "sign": "-"
+      },
+      "COOLING_BLOCKAGE": {
+        "detected_horizons": [
+          0,
+          1
+        ],
+        "sign": "-"
+      },
+      "PUMP_DEGRADATION": {
+        "detected_horizons": [
+          0,
+          1,
+          2
+        ],
+        "sign": "-"
+      },
+      "BEARING_WEAR": {
+        "detected_horizons": [],
+        "sign": null
+      },
+      "OVERLOAD_CONDITION": {
+        "detected_horizons": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "sign": "-"
+      }
+    },
+    "pulse_detected_downstream_variables": {
+      "NORMAL_OPERATION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "COOLING_BLOCKAGE": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "PUMP_DEGRADATION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "BEARING_WEAR": [
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ],
+      "OVERLOAD_CONDITION": [
+        "bearing_temperature",
+        "coolant_pressure",
+        "effective_coolant_flow",
+        "outlet_temperature"
+      ]
+    },
+    "phase2_candidate_relationships_from_variable": [
+      {
+        "candidate_id": "L0:blockage_index|coolant_command",
+        "tested_target": "blockage_index",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:coolant_command|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|inlet_temperature",
+        "tested_target": "inlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L0:coolant_command|outlet_temperature",
+        "tested_target": "outlet_temperature",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L0:coolant_command|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 0,
+        "tested_horizon": 0,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability"
+      },
+      {
+        "candidate_id": "L1:coolant_command|bearing_wear",
+        "tested_target": "bearing_wear",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|blockage_index",
+        "tested_target": "blockage_index",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|coolant_command",
+        "tested_target": "coolant_command",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 5,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|coolant_pressure",
+        "tested_target": "coolant_pressure",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|effective_coolant_flow",
+        "tested_target": "effective_coolant_flow",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "INTERVENTIONAL_INFLUENCE_SUPPORTED",
+        "scenarios_with_interventional_support": "NORMAL_OPERATION;COOLING_BLOCKAGE;PUMP_DEGRADATION;BEARING_WEAR;OVERLOAD_CONDITION",
+        "phase2_scenario_votes": 2,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|heat_generation",
+        "tested_target": "heat_generation",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 0,
+        "phase2_provenance": "pooled_pcmciplus"
+      },
+      {
+        "candidate_id": "L1:coolant_command|pump_efficiency",
+        "tested_target": "pump_efficiency",
+        "lag": 1,
+        "tested_horizon": 1,
+        "audit_classification": "NO_INFLUENCE_DETECTED",
+        "scenarios_with_interventional_support": null,
+        "phase2_scenario_votes": 1,
+        "phase2_provenance": "pooled_pcmciplus;episode_subsample_stability;per_scenario_pcmciplus"
+      }
+    ],
+    "evidence_types": {
+      "OBSERVATIONAL_DISCOVERY_EVIDENCE": "Phase 2 candidate edges and per-scenario votes (supplementary)",
+      "INTERVENTIONAL_TOTAL_EFFECT_EVIDENCE": "Phase 3 one-step pulse responses (supplementary)",
+      "ACTION_LEVEL_RISK_REDUCTION_EVIDENCE": "sustained action experiments (primary)"
+    },
+    "direct_edge_to_failure_risk_claimed": false,
+    "note": "failure_risk is not a discovery variable; the action's effect on risk is a total effect through mediators, measured by the sustained action experiments.",
+    "phase3_exploratory_estimates": {
+      "NORMAL_OPERATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": -0.00031036496942831083,
+        "ci95": [
+          -0.0007635129940880065,
+          0.00014278305523138485
+        ],
+        "bootstrap_ci95": [
+          -0.0007619571320116486,
+          7.988189064729267e-05
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "COOLING_BLOCKAGE": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": -0.2206414251568462,
+        "ci95": [
+          -0.2465596116418603,
+          -0.1947232386718321
+        ],
+        "bootstrap_ci95": [
+          -0.24446024984252804,
+          -0.19727856200192093
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "PUMP_DEGRADATION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.027479674188267737,
+        "ci95": [
+          0.014793024098085144,
+          0.04016632427845033
+        ],
+        "bootstrap_ci95": [
+          0.016928990744270535,
+          0.039653235275063904
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "BEARING_WEAR": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.026398585861406625,
+        "ci95": [
+          0.020801988413030638,
+          0.03199518330978261
+        ],
+        "bootstrap_ci95": [
+          0.021229288154660263,
+          0.03169260865219083
+        ],
+        "role": "exploratory (not used for the decision)"
+      },
+      "OVERLOAD_CONDITION": {
+        "n_episodes": 30,
+        "seed": 3030,
+        "absolute_risk_reduction": 0.0013367697800523437,
+        "ci95": [
+          -0.00295205044062438,
+          0.005625590000729068
+        ],
+        "bootstrap_ci95": [
+          -0.0029843309034683486,
+          0.005357906903248273
+        ],
+        "role": "exploratory (not used for the decision)"
+      }
+    }
+  }
+}

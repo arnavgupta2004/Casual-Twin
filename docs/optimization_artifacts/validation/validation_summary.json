@@ -1,0 +1,113 @@
+{
+  "reference": {
+    "seed": 9393,
+    "episodes_per_combination": 1000
+  },
+  "interval_coverage": {
+    "overall": {
+      "cells": 35,
+      "expected_if_calibrated_mean": 0.9044290811884029,
+      "t_coverage": 0.9714285714285714,
+      "bootstrap_coverage": 0.9714285714285714,
+      "envelope_coverage": 0.9714285714285714,
+      "decision_coverage": 1.0
+    },
+    "by_reliability": {
+      "HIGHER_RELIABILITY": {
+        "cells": 2,
+        "expected_if_calibrated_mean": 0.9383427209587465,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      },
+      "REDUCED_RELIABILITY": {
+        "cells": 33,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 0.9696969696969697,
+        "bootstrap_coverage": 0.9696969696969697,
+        "envelope_coverage": 0.9696969696969697,
+        "decision_coverage": 1.0
+      }
+    },
+    "by_scenario": {
+      "BEARING_WEAR": {
+        "cells": 7,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      },
+      "COOLING_BLOCKAGE": {
+        "cells": 7,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 0.8571428571428571,
+        "bootstrap_coverage": 0.8571428571428571,
+        "envelope_coverage": 0.8571428571428571,
+        "decision_coverage": 1.0
+      },
+      "NORMAL_OPERATION": {
+        "cells": 7,
+        "expected_if_calibrated_mean": 0.9126505696175771,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      },
+      "OVERLOAD_CONDITION": {
+        "cells": 7,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      },
+      "PUMP_DEGRADATION": {
+        "cells": 7,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      }
+    },
+    "by_evidence_stage": {
+      "confirmation": {
+        "cells": 33,
+        "expected_if_calibrated_mean": 0.9023737090811093,
+        "t_coverage": 0.9696969696969697,
+        "bootstrap_coverage": 0.9696969696969697,
+        "envelope_coverage": 0.9696969696969697,
+        "decision_coverage": 1.0
+      },
+      "screening": {
+        "cells": 2,
+        "expected_if_calibrated_mean": 0.9383427209587465,
+        "t_coverage": 1.0,
+        "bootstrap_coverage": 1.0,
+        "envelope_coverage": 1.0,
+        "decision_coverage": 1.0
+      }
+    },
+    "note": "reference = independent larger experiment with its own seed; intervals reflect Monte Carlo variation only"
+  },
+  "decisions": {
+    "total": 17,
+    "with_selected_action": 16,
+    "selected_beneficial_in_all_scenarios": 16,
+    "max_regret": 0.0007274127184242905,
+    "mean_regret": 8.286737998543399e-05,
+    "decisions_with_regret_above_0.01": []
+  },
+  "harmful_rejections": {
+    "total": 4,
+    "reference_confirms_harm": 4
+  },
+  "causal_pathways": {
+    "actions_with_direct_edge_to_failure_risk": 0,
+    "actions_with_directed_path": 7
+  },
+  "runtime_seconds": 24.5,
+  "note": "evaluation only; uses an independent reference simulation and the synthetic ground-truth graph"
+}
